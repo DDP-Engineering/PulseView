@@ -66,8 +66,11 @@ packet types.
 - `uart` samples each bit at `sample_point` percent of
   `samplerate / baudrate`; RX and TX are independent state machines.
 - `spi` samples only while CS# is asserted (or always with no CS channel).
-- `i2c` reports addresses without the R/W bit when `address_format` is
-  `shifted` (the default).
+  With no CS channel it publishes one `['CS-CHANGE', None, None]`; `cc1101`,
+  `nrf24l01`, `nrf905` and `st25r39xx_spi` raise "CS# pin required" on it.
+- `i2c` annotates addresses without the R/W bit when `address_format` is
+  `shifted` (the default) and with it when `unshifted`; OUTPUT_PYTHON always
+  carries the 7-bit address.
 - `onewire_link` switches to overdrive after ROM command 0x3C or 0x69.
 
 ## Change map

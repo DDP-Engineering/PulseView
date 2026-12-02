@@ -67,6 +67,9 @@ sample; timing decoders raise a local `SamplerateError`.
 - `can` switches to `fast_bitrate` after BRS in FD frames; destuffing is
   dynamic.
 - `dmx512` flushes a packet only when the next break arrives.
+- `modbus` shows each address with its Modicon reference number from
+  `reference()`: coils 0xxxx, discrete inputs 1xxxx, input registers 3xxxx,
+  holding registers 4xxxx, address + 1, six digits above address 9998.
 - `pjdl` requires at least 1 MHz sampling.
 - `xfp` decodes by a running byte counter from the first read, not from the
   I2C address pointer.

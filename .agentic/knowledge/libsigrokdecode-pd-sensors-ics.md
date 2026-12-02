@@ -36,13 +36,17 @@ physical values. None publishes OUTPUT_PYTHON, META or binary; `pca9571` and
 
 Shared patterns:
 
-- I2C register decoders (`ds1307`, `rtc8564`, `lm75`, `ltc26x7`,
+- I2C register decoders (`ds1307`, `rtc8564`, `ltc26x7`,
   `mxc6225xu`, `nunchuk`, `tca6408a`, `mcp230xx`) use one copied string
   state machine: IDLE -> GET SLAVE ADDR -> GET REG ADDR (first DATA WRITE is
   the pointer) -> WRITE REGS, or START REPEAT -> READ REGS; each byte goes to
   `handle_reg_0x%02x` and the pointer auto-increments without wrap or bounds
   check. Most have no slave-address filter (`ds1307` filters 0x68,
-  `pca9571` 0x25, `tca6408a` 0x20/0x21; `lm75`, `mcp230xx` only warn).
+  `pca9571` 0x25, `tca6408a` 0x20/0x21; `mcp230xx` only warns).
+- `lm75` keeps the chip's pointer register instead: the first byte of a
+  write sets it, it starts at 0 and persists across transactions, and it
+  never auto-increments; temperatures are 9-bit two's complement. It has
+  no slave-address filter and only warns outside 0x48-0x4F.
 - SPI decoders either rebuild a word from `BITS` (`ad5626`, `ad79x0`,
   `ltc242x`) or gather `DATA` bytes into command plus payload (`ade77xx`,
   `adns5020`, `adxl345`), keyed on CS-CHANGE; only `ad79x0` copes with a

@@ -24,6 +24,16 @@ RX = 0
 TX = 1
 rxtx_channels = ('RX', 'TX')
 
+# Leading digit of the Modicon reference number of each Modbus table.
+COILS, DISCRETE_INPUTS, INPUT_REGISTERS, HOLDING_REGISTERS = 0, 1, 3, 4
+
+def reference(table, address):
+    '''Return the Modicon reference number of a protocol address, as many
+    device manuals list it: holding register 0 is 40001. Above address 9998
+    the six-digit form (410000 and up) is used.'''
+    number = address + 1
+    return '{}{:0{}d}'.format(table, number, 4 if number <= 9999 else 5)
+
 class No_more_data(Exception):
     '''This exception is a signal that we should stop parsing an ADU as there
     is no more data to parse.'''
@@ -188,7 +198,7 @@ class Modbus_ADU:
 
         address = self.half_word(2)
         self.puti(3, 'address',
-            'Address 0x{:X} / {:d}'.format(address, address + 10000))
+            'Address 0x{:X} / {}'.format(address, reference(COILS, address)))
 
         raw_value = self.half_word(4)
         value = 'Invalid Coil Value'
@@ -208,7 +218,8 @@ class Modbus_ADU:
 
         address = self.half_word(2)
         self.puti(3, 'address',
-            'Address 0x{:X} / {:d}'.format(address, address + 30000))
+            'Address 0x{:X} / {}'.format(address,
+                                      reference(HOLDING_REGISTERS, address)))
 
         value = self.half_word(4)
         value_formatted = 'Register Value 0x{0:X} / {0:d}'.format(value)
@@ -261,7 +272,8 @@ class Modbus_ADU:
 
         address = self.half_word(2)
         self.puti(3, 'address',
-            'Address 0x{:X} / {:d}'.format(address, address + 30001))
+            'Address 0x{:X} / {}'.format(address,
+                                      reference(HOLDING_REGISTERS, address)))
 
         self.half_word(4) # To make sure we don't oveflow data.
         and_mask_1 = data[4].data
@@ -470,11 +482,11 @@ class Modbus_ADU_SC(Modbus_ADU):
         if function == 15:
             data_unit = 'Coils'
             max_outputs = 0x07B0
-            long_address_offset = 10001
+            table = COILS
         elif function == 16:
             data_unit = 'Registers'
             max_outputs = 0x007B
-            long_address_offset = 30001
+            table = HOLDING_REGISTERS
 
         self.puti(1, 'function',
             'Function {}: Write Multiple {}'.format(function, data_unit))
@@ -482,9 +494,9 @@ class Modbus_ADU_SC(Modbus_ADU):
         starting_address = self.half_word(2)
         # Some instruction manuals use a long form name for addresses, this is
         # listed here for convienience.
-        address_name = long_address_offset + starting_address
+        address_name = reference(table, starting_address)
         self.puti(3, 'address',
-            'Start at address 0x{:X} / {:d}'.format(starting_address,
+            'Start at address 0x{:X} / {}'.format(starting_address,
                                                     address_name))
 
         quantity_of_outputs = self.half_word(4)
@@ -648,10 +660,12 @@ class Modbus_ADU_CS(Modbus_ADU):
         starting_address = self.half_word(2)
         # Some instruction manuals use a long form name for addresses, this is
         # listed here for convienience.
-        # Example: holding register 60 becomes 30061.
-        address_name = 10000 * function + 1 + starting_address
+        # Example: holding register 60 becomes 40061.
+        table = {1: COILS, 2: DISCRETE_INPUTS, 3: HOLDING_REGISTERS,
+                 4: INPUT_REGISTERS}[function]
+        address_name = reference(table, starting_address)
         self.puti(3, 'address',
-            'Start at address 0x{:X} / {:d}'.format(starting_address,
+            'Start at address 0x{:X} / {}'.format(starting_address,
                                                     address_name))
 
         self.puti(5, 'length',
@@ -681,12 +695,12 @@ class Modbus_ADU_CS(Modbus_ADU):
             data_unit = 'Coils'
             max_outputs = 0x07B0
             ratio_bytes_data = 1/8
-            long_address_offset = 10001
+            table = COILS
         elif function == 16:
             data_unit = 'Registers'
             max_outputs = 0x007B
             ratio_bytes_data = 2
-            long_address_offset = 30001
+            table = HOLDING_REGISTERS
 
         self.puti(1, 'function',
             'Function {}: Write Multiple {}'.format(function, data_unit))
@@ -694,9 +708,9 @@ class Modbus_ADU_CS(Modbus_ADU):
         starting_address = self.half_word(2)
         # Some instruction manuals use a long form name for addresses, this is
         # listed here for convienience.
-        address_name = long_address_offset + starting_address
+        address_name = reference(table, starting_address)
         self.puti(3, 'address',
-            'Start at address 0x{:X} / {:d}'.format(starting_address,
+            'Start at address 0x{:X} / {}'.format(starting_address,
                                                     address_name))
 
         quantity_of_outputs = self.half_word(4)
@@ -780,18 +794,19 @@ class Modbus_ADU_CS(Modbus_ADU):
         starting_address = self.half_word(2)
         # Some instruction manuals use a long form name for addresses, this is
         # listed here for convienience.
-        # Example: holding register 60 becomes 30061.
-        address_name = 30001 + starting_address
+        # Example: holding register 60 becomes 40061.
+        address_name = reference(HOLDING_REGISTERS, starting_address)
         self.puti(3, 'address',
-            'Read starting at address 0x{:X} / {:d}'.format(starting_address,
+            'Read starting at address 0x{:X} / {}'.format(starting_address,
                                                             address_name))
 
         self.puti(5, 'length', 'Read {:d} units of data'.format(self.half_word(4)))
 
         starting_address = self.half_word(6)
+        address_name = reference(HOLDING_REGISTERS, starting_address)
         self.puti(7, 'address',
-            'Write starting at address 0x{:X} / {:d}'.format(starting_address,
-                                                             address_name))
+            'Write starting at address 0x{:X} / {}'.format(starting_address,
+                                                           address_name))
 
         quantity_of_outputs = self.half_word(8)
         self.puti(9, 'length',

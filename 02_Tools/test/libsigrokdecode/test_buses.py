@@ -93,7 +93,10 @@ def test_spi_without_cs():
     res = run('spi:clk=0:mosi=1:miso=2', samples, samplerate=RATE)
     expect_seq(res, ['81', '7E'], cls='mosi-data')
     cs = [p for p in res.python('spi-1') if 'CS-CHANGE' in p]
-    expect(cs == ["['CS-CHANGE', None, None]"], f'pinned: one CS-CHANGE without cs {cs}', res)
+    expect(cs == ["['CS-CHANGE', None, None]"], f'one CS-CHANGE without cs {cs}', res)
+    # Chip decoders that need CS# learn from that packet that it is missing.
+    res = run('spi:clk=0:mosi=1:miso=2,nrf24l01', samples, samplerate=RATE)
+    expect_log(res, r'CS# pin required')
 
 
 def i2c_write_read() -> list:
@@ -169,13 +172,25 @@ def test_ds1307_write_and_read_summary():
     expect(all('15.06.2026' in t and '12:45:30' in t for t in summaries), f'{summaries}', res)
 
 
-def test_lm75_decodes_pointer_byte_as_temperature():
-    bus = I2C().write(0x48, bytes([0x00]), stop=False).read(0x48, bytes([0x19, 0x80]))
+def test_lm75_pointer_selects_register_for_reads():
+    # The pointer write selects the temperature register; the later reads
+    # have no pointer write and still read it. The one-byte read is dropped
+    # at the next START instead of pairing with 0xFF. 0xFF80 is -0.5 degrees.
+    bus = I2C().write(0x48, b'\x00', stop=False).read(0x48, b'\x19\x80').read(0x48, b'\x19')
+    bus = bus.read(0x48, b'\xff\x80')
     res = run('i2c,lm75', bus.samples(), samplerate=RATE)
-    # Pinned defect: the pointer write is shown as a temperature and the
-    # two temperature bytes that are read back produce no annotation.
-    expect_seq(res, ['Temperature: 0.0 \u00b0C'], inst='lm75-1', cls='celsius')
-    expect_seq(res, ['Temperature: 273.1 K'], inst='lm75-1', cls='kelvin')
+    expect_seq(res, ['Temperature: 25.5 \u00b0C', 'Temperature: -0.5 \u00b0C'],
+               inst='lm75-1', cls='celsius')
+    expect_seq(res, ['Temperature: 298.6 K', 'Temperature: 272.6 K'], inst='lm75-1', cls='kelvin')
+    expect(not res.of('A', 'lm75-1', 'warning'), 'no read-only warning for a pointer write', res)
+
+
+def test_lm75_pointer_write_with_data():
+    bus = I2C().write(0x48, b'\x03\x50\x00').read(0x48, b'\x50\x00').write(0x48, b'\x01\x02')
+    res = run('i2c,lm75', bus.samples(), samplerate=RATE)
+    expect_seq(res, ['T_OS trip temperature: 80.0 \u00b0C'] * 2, inst='lm75-1', cls='celsius')
+    config = res.texts('lm75-1', 'text')
+    expect(len(config) == 1 and 'CMP/INT = interrupt' in config[0], f'config {config}', res)
 
 
 def test_pca9571_and_tca6408a_logic_output():
@@ -244,11 +259,34 @@ def test_modbus_read_holding_registers():
                    1: uart(rsp + modbus_crc(rsp), spb, gap=0, idle=3000)})
     res = run('uart:tx=0:rx=1:baudrate=40000,modbus', lines, samplerate=RATE)
     texts = res.texts('modbus-1')
-    # Pinned: holding registers (function 3) are numbered from 30001.
     expect(texts == ['Slave ID: 1', 'Function 3: Read Holding Registers',
-                     'Start at address 0x0 / 30001', 'Read 2 units of data', 'CRC correct',
+                     'Start at address 0x0 / 40001', 'Read 2 units of data', 'CRC correct',
                      'Slave ID: 1', 'Function 3: Read Holding Registers', 'Byte count: 4',
                      '0x1234 / 4660', '0x5678 / 22136', 'CRC correct'], f'modbus {texts}', res)
+
+
+def test_modbus_modicon_reference_numbers():
+    # One request per function at protocol address 0, then Read/Write
+    # Multiple writing at 5 and reads at 9998 and 9999, where the six-digit
+    # form starts.
+    frames = [[1, 1, 0, 0, 0, 8], [1, 2, 0, 0, 0, 8], [1, 3, 0, 0, 0, 1], [1, 4, 0, 0, 0, 1],
+              [1, 5, 0, 0, 0xFF, 0], [1, 6, 0, 0, 0x12, 0x34], [1, 15, 0, 0, 0, 8, 1, 0xFF],
+              [1, 16, 0, 0, 0, 1, 2, 0x12, 0x34], [1, 22, 0, 0, 0xFF, 0xF0, 0, 0x0F],
+              [1, 23, 0, 0, 0, 1, 0, 5, 0, 1, 2, 0x12, 0x34], [1, 3, 0x27, 0x0E, 0, 1],
+              [1, 3, 0x27, 0x0F, 0, 1]]
+    line = []
+    for f in frames:
+        line += uart(bytes(f) + modbus_crc(bytes(f)), 25, gap=0, idle=1000)
+    res = run('uart:tx=0:baudrate=40000,modbus', line + [1] * 1000, samplerate=RATE)
+    refs = [t.rsplit(' / ', 1)[1] for t in res.texts('modbus-1') if 'ddress 0x' in t]
+    expect(refs == ['00001', '10001', '40001', '30001', '00001', '40001', '00001', '40001',
+                    '40001', '40001', '40006', '49999', '410000'], f'reference numbers {refs}', res)
+    # A server echoes a Write Single Register request; the reply is numbered alike.
+    rsp = bytes([1, 6, 0, 0, 0x12, 0x34])
+    line = uart(rsp + modbus_crc(rsp), 25, gap=0, idle=1000) + [1] * 1000
+    res = run('uart:rx=0:baudrate=40000,modbus', line, samplerate=RATE)
+    refs = [t.rsplit(' / ', 1)[1] for t in res.texts('modbus-1') if 'ddress 0x' in t]
+    expect(bool(refs) and set(refs) == {'40001'}, f'echoed reply reference {refs}', res)
 
 
 def test_lin_frame_checksum():

@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-ebf58dbd"
+
+title = "Show Modbus addresses with Modicon reference numbers"
+
+status = "active"
+
+requirement = """
+When modbus annotates a coil or register address in a request or in the echoed reply to a write, it shall show the protocol address in hex and the Modicon reference number of the addressed table, coils from 00001 (functions 1, 5 and 15), discrete inputs from 10001 (function 2), input registers from 30001 (function 4) and holding registers from 40001 (functions 3, 6, 16, 22 and 23), written as the table digit followed by address + 1 in four digits up to address 9998 and in five digits above it.
+"""
+
+verification = "Decode generated RTU requests for functions 1, 2, 3, 4, 5, 6, 15, 16, 22 and 23 at address 0 and see 00001, 10001, 40001, 30001, 00001, 40001, 00001, 40001, 40001 and 40001; function 3 requests at addresses 9998 and 9999 show 49999 and 410000, and an echoed function 6 reply shows 40001."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/modbus/pd.py",
+]
+
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_modbus_modicon_reference_numbers",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_modbus_read_holding_registers",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Device manuals list Modbus registers by Modicon reference number (RULING-003 of TASK-6e06181c)."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

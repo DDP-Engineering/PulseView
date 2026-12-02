@@ -7,7 +7,7 @@ title = "Decode register accesses of I2C sensor and RTC chips"
 status = "active"
 
 requirement = """
-When an I2C chip decoder of the sensor group (ds1307, rtc8564, lm75, ltc26x7, mcp230xx, mlx90614, mxc6225xu, nunchuk, pca9571, tca6408a) is stacked on i2c, it shall take the first DATA WRITE after the slave address as the register pointer, decode each following written or read byte with the handler of the current register while auto-incrementing the pointer, and annotate register names, field values and converted physical values (time and date, temperature in degrees Celsius and kelvin, DAC voltage, acceleration, joystick and button states, port states).
+When an I2C chip decoder of the sensor group (ds1307, rtc8564, ltc26x7, mcp230xx, mlx90614, mxc6225xu, nunchuk, pca9571, tca6408a) is stacked on i2c, it shall take the first DATA WRITE after the slave address as the register pointer, decode each following written or read byte with the handler of the current register while auto-incrementing the pointer, and annotate register names, field values and converted physical values (time and date, temperature, DAC voltage, acceleration, joystick and button states, port states).
 """
 
 verification = "Untested. A settling test per decoder decodes a generated pointer write plus read of known register values and asserts the register and value annotations."
@@ -15,7 +15,6 @@ verification = "Untested. A settling test per decoder decodes a generated pointe
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/ds1307/pd.py",
     "05_Software/libsigrokdecode/decoders/rtc8564/pd.py",
-    "05_Software/libsigrokdecode/decoders/lm75/pd.py",
     "05_Software/libsigrokdecode/decoders/ltc26x7/pd.py",
     "05_Software/libsigrokdecode/decoders/mcp230xx/pd.py",
     "05_Software/libsigrokdecode/decoders/mlx90614/pd.py",
@@ -27,7 +26,6 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_buses.py::test_ds1307_write_and_read_summary",
-    "02_Tools/test/libsigrokdecode/test_buses.py::test_lm75_decodes_pointer_byte_as_temperature",
     "02_Tools/test/libsigrokdecode/test_buses.py::test_pca9571_and_tca6408a_logic_output",
 ]
 

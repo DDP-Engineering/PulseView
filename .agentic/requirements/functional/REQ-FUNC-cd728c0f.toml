@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-cd728c0f"
+
+title = "Decode LM75 register accesses with the stored pointer"
+
+status = "active"
+
+requirement = """
+When lm75 is stacked on i2c, it shall take the first byte written after ADDRESS WRITE as the register pointer (its two low bits), starting from pointer 0 (temperature) and keeping the pointer for later transactions until the next pointer write, decode each following written or read byte with the handler of the pointed register, drop an incomplete two-byte value at the next START, and annotate the temperature, T_HYST and T_OS registers as a 9-bit two's complement value in 0.5 degree steps in degrees Celsius and kelvin.
+"""
+
+verification = "Decode a generated pointer write of 0x00 and a repeated-start read of 0x19 0x80 and see 25.5 degrees Celsius; a later read without a pointer write of 0xFF 0x80 shows -0.5 degrees, and a one-byte read before it is dropped; a pointer write of 0x03 with two data bytes is annotated as T_OS, not as a temperature read."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/lm75/pd.py",
+]
+
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_lm75_pointer_selects_register_for_reads",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_lm75_pointer_write_with_data",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The LM75 pointer register persists across transactions and does not auto-increment (RULING-002 of TASK-6e06181c)."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

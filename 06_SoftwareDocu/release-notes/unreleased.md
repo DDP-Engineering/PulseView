@@ -22,3 +22,5 @@
 - The ARP decoder ignores frames that carry no ARP packet instead of stopping with an error.
 - The 1-Wire decoder no longer drops a time slot that starts right as the previous one ends.
 - Decoders stacked on I2C work when I2C addresses are shown unshifted.
+- The LM75 decoder shows the temperatures read back, including those below zero.
+- The Modbus decoder numbers coils and registers the way device manuals do.

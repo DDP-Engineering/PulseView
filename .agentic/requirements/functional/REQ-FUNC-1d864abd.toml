@@ -7,10 +7,10 @@ title = "Decode SPI words according to the selected mode"
 status = "active"
 
 requirement = """
-When the spi decoder runs, it shall sample MOSI and MISO on the clock edge selected by cpol and cpha only while the optional chip select is asserted per cs_polarity (or always when no chip select is connected), assemble wordsize-bit words in bitorder, restart a partial word on a chip-select change, annotate bits and words, and publish OUTPUT_PYTHON ['CS-CHANGE', old, new], ['BITS', mosi_bits, miso_bits], ['DATA', mosi, miso] and ['TRANSFER', mosi_words, miso_words] packets for stacked decoders.
+When the spi decoder runs, it shall sample MOSI and MISO on the clock edge selected by cpol and cpha only while the optional chip select is asserted per cs_polarity (or always when no chip select is connected), assemble wordsize-bit words in bitorder, restart a partial word on a chip-select change, annotate bits and words, and publish OUTPUT_PYTHON ['CS-CHANGE', old, new] (first ['CS-CHANGE', None, initial], or a single ['CS-CHANGE', None, None] when no chip select is connected), ['BITS', mosi_bits, miso_bits], ['DATA', mosi, miso] and ['TRANSFER', mosi_words, miso_words] packets for stacked decoders.
 """
 
-verification = "Untested. A settling test decodes generated mode 0 and mode 3 captures with and without CS and asserts the DATA values and the packet sequence a stacked probe decoder receives."
+verification = "Decode generated mode 0 and mode 3 captures with and without CS and assert the DATA values and the packets a stacked decoder receives; without CS exactly one ['CS-CHANGE', None, None] arrives and nrf24l01 stacked on it reports that the CS# pin is required."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/spi/pd.py",

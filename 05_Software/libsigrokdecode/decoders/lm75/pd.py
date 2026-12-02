@@ -67,7 +67,8 @@ class Decoder(srd.Decoder):
 
     def reset(self):
         self.state = 'IDLE'
-        self.reg = 0x00 # Currently selected register
+        self.reg = 0x00 # Pointer register; 0 (temperature) after power-up.
+        self.expect_pointer = False
         self.databytes = []
 
     def start(self):
@@ -91,8 +92,11 @@ class Decoder(srd.Decoder):
 
     def output_temperature(self, s, rw):
         # TODO: Support for resolutions other than 9 bit.
-        before, after = self.databytes[0], (self.databytes[1] >> 7) * 5
-        celsius = float('%d.%d' % (before, after))
+        # 9-bit two's complement in D15..D7, 0.5 °C per step.
+        raw = ((self.databytes[0] << 8) | self.databytes[1]) >> 7
+        if raw & 0x100:
+            raw -= 0x200
+        celsius = raw / 2
         kelvin = celsius + 273.15
         self.putb([0, ['%s: %.1f °C' % (s, celsius)]])
         self.putb([1, ['%s: %.1f K' % (s, kelvin)]])
@@ -163,24 +167,24 @@ class Decoder(srd.Decoder):
         # Store the start/end samples of this I²C packet.
         self.ss, self.es = ss, es
 
-        # State machine.
-        if self.state == 'IDLE':
-            # Wait for an I²C START condition.
-            if cmd != 'START':
-                return
+        # State machine. A (repeated) START begins a new transfer and drops
+        # an incomplete 16-bit value; the pointer survives until rewritten.
+        if cmd in ('START', 'START REPEAT'):
             self.state = 'GET SLAVE ADDR'
+            self.databytes = []
+        elif cmd == 'STOP':
+            self.state = 'IDLE'
         elif self.state == 'GET SLAVE ADDR':
             # Wait for an address read/write operation.
             if cmd in ('ADDRESS READ', 'ADDRESS WRITE'):
                 self.warn_upon_invalid_slave(databyte)
                 self.state = cmd[8:] + ' REGS' # READ REGS / WRITE REGS
+                # The first byte of a write sets the pointer register.
+                self.expect_pointer = cmd == 'ADDRESS WRITE'
         elif self.state in ('READ REGS', 'WRITE REGS'):
-            if cmd in ('DATA READ', 'DATA WRITE'):
+            if cmd == 'DATA WRITE' and self.expect_pointer:
+                self.reg = databyte & 0x03
+                self.expect_pointer = False
+            elif cmd in ('DATA READ', 'DATA WRITE'):
                 handle_reg = getattr(self, 'handle_reg_0x%02x' % self.reg)
                 handle_reg(databyte, cmd[5:]) # READ / WRITE
-            elif cmd == 'STOP':
-                # TODO: Any output?
-                self.state = 'IDLE'
-            else:
-                # self.putx([0, ['Ignoring: %s (data=%s)' % (cmd, databyte)]])
-                pass

@@ -7,10 +7,10 @@ title = "Decode I2C transactions and publish them to stacked decoders"
 status = "active"
 
 requirement = """
-When the i2c decoder runs on scl and sda, it shall detect START, repeated START and STOP, read bytes on rising SCL with their ACK or NACK, decode 7-bit and 10-bit addresses with the read/write bit, report addresses shifted (7-bit value) or unshifted per address_format, annotate them, and publish OUTPUT_PYTHON [ptype, pdata] packets (START, START REPEAT, STOP, ACK, NACK, ADDRESS READ, ADDRESS WRITE, DATA READ, DATA WRITE, BITS) for stacked decoders.
+When the i2c decoder runs on scl and sda, it shall detect START, repeated START and STOP, read bytes on rising SCL with their ACK or NACK, decode 7-bit and 10-bit addresses with the read/write bit, annotate addresses shifted (7-bit value) or unshifted per address_format while always publishing the 7-bit address, and publish OUTPUT_PYTHON [ptype, pdata] packets (START, START REPEAT, STOP, ACK, NACK, ADDRESS READ, ADDRESS WRITE, DATA READ, DATA WRITE, BITS) for stacked decoders.
 """
 
-verification = "Untested. A settling test decodes a generated capture with a write, a repeated-start read and a NACK and asserts the annotations and the packet sequence a stacked probe decoder receives."
+verification = "Decode a generated write, repeated-start read and NACK and assert the annotations and packet sequence; with address_format=unshifted the annotations show Address write: A0 and Address read: A1 while the packets still carry 80, and eeprom24xx stacked on it still decodes."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/i2c/pd.py",
