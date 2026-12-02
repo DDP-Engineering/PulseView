@@ -87,6 +87,10 @@ public:
 Q_SIGNALS:
 	void completed();
 
+private:
+	bool current_chunk_is_shrunk() const;
+	void restore_full_chunk();
+
 protected:
 	void append_single_sample(void *data);
 	void append_samples(void *data, uint64_t samples);

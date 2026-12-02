@@ -270,6 +270,11 @@ vector<string> split_string(string text, string separator)
 	vector<string> result;
 	size_t pos;
 
+	// An empty separator is found at every position; splitting on it
+	// would never consume the text.
+	if (separator.empty())
+		return vector<string>({text});
+
 	while ((pos = text.find(separator)) != std::string::npos) {
 		result.push_back(text.substr(0, pos));
 		text = text.substr(pos + separator.length());

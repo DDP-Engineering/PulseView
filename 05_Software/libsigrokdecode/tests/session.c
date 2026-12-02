@@ -269,7 +269,7 @@ static void count_output(struct srd_proto_data *pdata, void *cb_data)
 
 /*
  * A started session with one uart instance whose rx is input channel 0.
- * With NULL options the instance keeps no option defaults at all.
+ * With NULL options the instance gets every option's default.
  */
 static struct srd_session *uart_session(int *outputs, gboolean null_options)
 {
@@ -368,11 +368,10 @@ START_TEST(test_session_reset_after_data)
 END_TEST
 
 /*
- * Pinned defect: srd_inst_new() with NULL options never calls
- * srd_inst_option_set(), so the decoder's self.options stays the class
- * tuple and uart's decode() fails on its first chunk.
+ * srd_inst_new() with NULL options still applies the option defaults, so
+ * uart decodes its first chunk.
  */
-START_TEST(test_session_null_options_terminate)
+START_TEST(test_session_null_options_decode)
 {
 	struct srd_session *sess;
 	uint8_t idle[8];
@@ -381,7 +380,7 @@ START_TEST(test_session_null_options_terminate)
 	memset(idle, 0xff, sizeof(idle));
 	sess = uart_session(&outputs, TRUE);
 	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
-	fail_unless(ret == SRD_ERR_TERM_REQ, "NULL options decoded: %d.", ret);
+	fail_unless(ret == SRD_OK, "NULL options decode failed: %d.", ret);
 	srd_session_destroy(sess);
 	srd_exit();
 }
@@ -417,7 +416,7 @@ Suite *suite_session(void)
 	tc = tcase_create("send");
 	tcase_add_checked_fixture(tc, srdtest_setup, srdtest_teardown);
 	tcase_add_test(tc, test_session_send_bogus);
-	tcase_add_test(tc, test_session_null_options_terminate);
+	tcase_add_test(tc, test_session_null_options_decode);
 	suite_add_tcase(s, tc);
 
 	return s;

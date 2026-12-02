@@ -201,7 +201,8 @@ START_TEST(test_serialcomm)
 {
 	static const char *bad[] = {
 		"abc", "0", "9600x", "9600/8n1/rts=2", "9600/8n1/dtr=x",
-		"9600/8n1/flow=3", "9600/8n1/rts=",
+		"9600/8n1/flow=3", "9600/8n1/rts=", "9600/8n1/rts",
+		"9600/8n1/dtr", "9600/8n1/flow",
 	};
 	unsigned i;
 
@@ -222,6 +223,35 @@ START_TEST(test_serialcomm)
 	for (i = 0; i < ARRAY_SIZE(bad); i++)
 		ck_assert_msg(paramstr(bad[i]) == SR_ERR_ARG, "%s", bad[i]);
 	ck_assert_int_eq(set_calls, 0);
+}
+END_TEST
+
+static int failing_init(struct sr_transform *t, GHashTable *options)
+{
+	(void)t;
+	(void)options;
+
+	return SR_ERR;
+}
+
+/* A transform whose init fails is not added to the session. */
+START_TEST(test_failed_transform_init)
+{
+	static const struct sr_transform_module failing = {
+		.id = "failing",
+		.name = "Failing",
+		.desc = "Init always fails",
+		.init = failing_init,
+	};
+	struct sr_session *session;
+	struct sr_dev_inst sdi;
+
+	ck_assert_int_eq(sr_session_new(srtest_ctx, &session), SR_OK);
+	memset(&sdi, 0, sizeof(sdi));
+	sdi.session = session;
+	ck_assert_ptr_null(sr_transform_new(&failing, NULL, &sdi));
+	ck_assert_ptr_null(session->transforms);
+	sr_session_destroy(session);
 }
 END_TEST
 
@@ -352,6 +382,7 @@ Suite *suite_core_internal(void)
 	tcase_add_test(tc, test_feed_queue);
 	tcase_add_test(tc, test_usb_find);
 	tcase_add_test(tc, test_serialcomm);
+	tcase_add_test(tc, test_failed_transform_init);
 	tcase_add_test(tc, test_scpi_idn);
 	tcase_add_test(tc, test_scpi_block);
 	suite_add_tcase(s, tc);

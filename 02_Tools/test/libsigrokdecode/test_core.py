@@ -110,7 +110,7 @@ def test_send_after_decode_returned_is_term_req():
     samples = ([0] * 5 + [1] * 5) * 5
     res = run('probe_out:stop_after=12', samples, chunk=10, path=PROBES)
     expect_texts(res, ['returning'], inst='probe_out-1')
-    expect(res.errors[:1] == ['send unknown error code -7'], f'errors {res.errors}', res)
+    expect(res.errors[:1] == ['send SRD_ERR_TERM_REQ -7'], f'errors {res.errors}', res)
 
 
 def test_chunk_size_does_not_change_decoding():

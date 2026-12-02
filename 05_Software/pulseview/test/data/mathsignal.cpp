@@ -54,7 +54,6 @@ vector<float> generate(DemoSession& d, const QString& expression, uint64_t sampl
 	d.session.add_generated_signal(math);
 	math->set_expression(expression);
 	BOOST_CHECK_EQUAL(math->get_error_message(), QString());
-	test::let_workers_idle();
 
 	d.configure(samples, 0);
 	d.capture();
@@ -64,7 +63,6 @@ vector<float> generate(DemoSession& d, const QString& expression, uint64_t sampl
 		return (segments.size() == 1) && segments.front()->is_complete();
 	});
 	BOOST_REQUIRE(complete);
-	test::let_workers_idle();
 
 	return samples_of(math);
 }
@@ -114,7 +112,6 @@ BOOST_AUTO_TEST_CASE(unknown_or_logic_symbol_is_not_a_valid_analog_signal)
 
 	math.set_expression("A0 + 1");
 	BOOST_CHECK_EQUAL(math.get_error_message(), QString());
-	test::let_workers_idle();
 }
 
 BOOST_AUTO_TEST_CASE(compile_error_names_line_and_column)
@@ -215,7 +212,7 @@ BOOST_AUTO_TEST_CASE(sample_function_reads_neighbours_and_zero_outside)
 		BOOST_CHECK_EQUAL(math[i], a0[i - 1]);
 }
 
-BOOST_AUTO_TEST_CASE(sample_function_keeps_first_signal_it_resolved)
+BOOST_AUTO_TEST_CASE(sample_function_resolves_each_signal_it_names)
 {
 	DemoSession d(0, 2);
 	d.session.set_device(d.device);
@@ -226,11 +223,9 @@ BOOST_AUTO_TEST_CASE(sample_function_keeps_first_signal_it_resolved)
 	const vector<float> a1 = samples_of(analog_named(d, "A1"));
 	BOOST_REQUIRE(a0 != a1);
 
-	// Both calls share one sample() function object, which keeps the
-	// first signal it looked up, so the difference is always zero.
 	BOOST_REQUIRE_EQUAL(math.size(), 1000U);
-	for (float value : math)
-		BOOST_CHECK_EQUAL(value, 0.0f);
+	for (size_t i = 0; i < math.size(); i++)
+		BOOST_CHECK_SMALL(math[i] - (a0[i] - a1[i]), 1e-4f);
 }
 
 BOOST_AUTO_TEST_CASE(new_expression_discards_generated_data)
@@ -240,12 +235,10 @@ BOOST_AUTO_TEST_CASE(new_expression_discards_generated_data)
 	auto math = make_shared<MathSignal>(d.session);
 	d.session.add_generated_signal(math);
 	math->set_expression("A0");
-	test::let_workers_idle();
 	d.configure(1000, 0);
 	d.capture();
 	BOOST_REQUIRE(test::wait_until([&]() {
 		return !math->analog_data()->analog_segments().empty(); }));
-	test::let_workers_idle();
 
 	math->set_expression("");
 	BOOST_CHECK(math->analog_data()->analog_segments().empty());
@@ -287,7 +280,6 @@ BOOST_AUTO_TEST_CASE(settings_round_trip)
 
 	MathSignal source(d.session);
 	source.set_expression("sin(2 * pi * t)");
-	test::let_workers_idle();
 	source.save_settings(saved);
 
 	BOOST_CHECK_EQUAL(saved.value("name").toString(), QString("Math1"));
@@ -312,6 +304,18 @@ BOOST_AUTO_TEST_CASE(settings_round_trip)
 	BOOST_CHECK_EQUAL(again.value("custom_sample_count").toULongLong(), 4096U);
 	BOOST_CHECK(again.value("use_custom_sample_rate").toBool());
 	BOOST_CHECK(!again.value("use_custom_sample_count").toBool());
+}
+
+BOOST_AUTO_TEST_CASE(expression_restarts_never_hang)
+{
+	// Each new expression stops the worker, often before it reaches its
+	// wait for a sample rate; a lost stop would hang join() here.
+	DemoSession d(0, 1);
+	d.session.set_device(d.device);
+	MathSignal math(d.session);
+	for (int i = 0; i < 500; i++)
+		math.set_expression((i % 2) ? "A0 * 2" : "A0");
+	BOOST_CHECK_EQUAL(math.get_error_message(), QString());
 }
 
 BOOST_AUTO_TEST_SUITE_END()

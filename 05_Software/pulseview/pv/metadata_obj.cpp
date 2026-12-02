@@ -31,7 +31,7 @@ const char* MetadataObjectNames[MetadataObjectTypeCount] = {
 
 const char* MetadataValueNames[MetadataValueTypeCount] = {
 	"start_sample",
-	"end_sample"
+	"end_sample",
 	"text"
 };
 

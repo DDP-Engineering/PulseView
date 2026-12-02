@@ -21,7 +21,7 @@ linked_tests = [
     "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/time_follows_sample_rate",
     "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/interval_constant_is_compiled_before_rate_is_known",
     "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/sample_function_reads_neighbours_and_zero_outside",
-    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/sample_function_keeps_first_signal_it_resolved",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/sample_function_resolves_each_signal_it_names",
 ]
 
 spec = ""

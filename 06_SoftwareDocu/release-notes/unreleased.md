@@ -11,3 +11,8 @@
 ## Improved
 
 ## Fixed
+
+- PulseView no longer freezes when a math signal, conversion or decoder restarts quickly.
+- Math expressions that read two different signals with sample() now get both signals.
+- A serial connection string with an option missing its value is rejected instead of crashing.
+- Running out of memory during a long capture no longer corrupts memory.

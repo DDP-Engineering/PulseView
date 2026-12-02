@@ -37,6 +37,7 @@ using std::make_shared;
 using std::out_of_range;
 using std::shared_ptr;
 using std::tie;
+using std::lock_guard;
 using std::unique_lock;
 
 namespace pv {
@@ -271,10 +272,10 @@ QString SignalBase::get_error_message() const
 void SignalBase::set_data(shared_ptr<pv::data::SignalData> data)
 {
 	if (data_) {
-		disconnect(data.get(), SIGNAL(samples_cleared()),
+		disconnect(data_.get(), SIGNAL(samples_cleared()),
 			this, SLOT(on_samples_cleared()));
-		disconnect(data.get(), SIGNAL(samples_added(shared_ptr<Segment>, uint64_t, uint64_t)),
-			this, SLOT(on_samples_added(shared_ptr<Segment>, uint64_t, uint64_t)));
+		disconnect(data_.get(), SIGNAL(samples_added(SharedPtrToSegment, uint64_t, uint64_t)),
+			this, SLOT(on_samples_added(SharedPtrToSegment, uint64_t, uint64_t)));
 
 		shared_ptr<Analog> analog = analog_data();
 		if (analog)
@@ -777,7 +778,8 @@ void SignalBase::conversion_thread_proc()
 
 		if (analog_data->analog_segments().size() == 0) {
 			unique_lock<mutex> input_lock(conversion_input_mutex_);
-			conversion_input_cond_.wait(input_lock);
+			if (!conversion_interrupt_)
+				conversion_input_cond_.wait(input_lock);
 		}
 
 	} else
@@ -836,10 +838,9 @@ void SignalBase::conversion_thread_proc()
 			lsegment = logic_data->logic_segments().back();
 		} else {
 			// No more samples/segments to process, wait for data or interrupt
-			if (!conversion_interrupt_) {
-				unique_lock<mutex> input_lock(conversion_input_mutex_);
+			unique_lock<mutex> input_lock(conversion_input_mutex_);
+			if (!conversion_interrupt_)
 				conversion_input_cond_.wait(input_lock);
-			}
 		}
 	} while (!conversion_interrupt_);
 
@@ -875,8 +876,12 @@ void SignalBase::set_error_message(QString msg)
 
 void SignalBase::stop_conversion()
 {
-	// Stop conversion so we can restart it from the beginning
-	conversion_interrupt_ = true;
+	// Stop conversion so we can restart it from the beginning. Set under the
+	// lock, so the worker cannot miss it between its check and its wait.
+	{
+		lock_guard<mutex> input_lock(conversion_input_mutex_);
+		conversion_interrupt_ = true;
+	}
 	conversion_input_cond_.notify_one();
 	if (conversion_thread_.joinable())
 		conversion_thread_.join();

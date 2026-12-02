@@ -628,6 +628,7 @@ SR_PRIV int serial_set_paramstr(struct sr_serial_dev_inst *serial,
 	GMatchInfo *match;
 	int speed, databits, parity, stopbits, flow, rts, dtr, i;
 	char *mstr, **opts, **kv;
+	const char *val;
 
 	speed = flow = 0;
 	databits = 8;
@@ -669,33 +670,35 @@ SR_PRIV int serial_set_paramstr(struct sr_serial_dev_inst *serial,
 				opts = g_strsplit(mstr + 1, "/", 0);
 				for (i = 0; opts[i]; i++) {
 					kv = g_strsplit(opts[i], "=", 2);
+					/* An option without '=' has no value. */
+					val = kv[1] ? kv[1] : "";
 					if (!strncmp(kv[0], "rts", 3)) {
-						if (kv[1][0] == '1')
+						if (val[0] == '1')
 							rts = 1;
-						else if (kv[1][0] == '0')
+						else if (val[0] == '0')
 							rts = 0;
 						else {
-							sr_dbg("invalid value for rts: %c", kv[1][0]);
+							sr_dbg("invalid value for rts: %c", val[0]);
 							speed = 0;
 						}
 					} else if (!strncmp(kv[0], "dtr", 3)) {
-						if (kv[1][0] == '1')
+						if (val[0] == '1')
 							dtr = 1;
-						else if (kv[1][0] == '0')
+						else if (val[0] == '0')
 							dtr = 0;
 						else {
-							sr_dbg("invalid value for dtr: %c", kv[1][0]);
+							sr_dbg("invalid value for dtr: %c", val[0]);
 							speed = 0;
 						}
 					} else if (!strncmp(kv[0], "flow", 4)) {
-						if (kv[1][0] == '0')
+						if (val[0] == '0')
 							flow = 0;
-						else if (kv[1][0] == '1')
+						else if (val[0] == '1')
 							flow = 1;
-						else if (kv[1][0] == '2')
+						else if (val[0] == '2')
 							flow = 2;
 						else {
-							sr_dbg("invalid value for flow: %c", kv[1][0]);
+							sr_dbg("invalid value for flow: %c", val[0]);
 							speed = 0;
 						}
 					}

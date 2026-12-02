@@ -177,6 +177,16 @@ START_TEST(test_log_default_stderr)
 }
 END_TEST
 
+/* Every error code, including SRD_ERR_TERM_REQ, has a name and a text. */
+START_TEST(test_strerror_term_req)
+{
+	fail_unless(!strcmp(srd_strerror_name(SRD_ERR_TERM_REQ),
+		"SRD_ERR_TERM_REQ"), "no name for SRD_ERR_TERM_REQ.");
+	fail_unless(!strcmp(srd_strerror(SRD_ERR_TERM_REQ),
+		"termination requested"), "no text for SRD_ERR_TERM_REQ.");
+}
+END_TEST
+
 Suite *suite_core(void)
 {
 	Suite *s;
@@ -194,6 +204,7 @@ Suite *suite_core(void)
 	tc = tcase_create("log");
 	tcase_add_test(tc, test_log_level_filter);
 	tcase_add_test(tc, test_log_default_stderr);
+	tcase_add_test(tc, test_strerror_term_req);
 	suite_add_tcase(s, tc);
 
 	return s;

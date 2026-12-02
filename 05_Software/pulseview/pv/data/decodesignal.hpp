@@ -216,6 +216,7 @@ private:
 	void decode_data(const int64_t abs_start_samplenum, const int64_t sample_count,
 		const shared_ptr<const LogicSegment> input_segment);
 	void decode_proc();
+	void stop_decode_threads();
 
 	void start_srd_session();
 	void terminate_srd_session();

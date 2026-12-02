@@ -32,6 +32,7 @@
 using std::dynamic_pointer_cast;
 using std::make_shared;
 using std::min;
+using std::lock_guard;
 using std::unique_lock;
 
 namespace pv {
@@ -56,8 +57,7 @@ struct fnc_sample : public exprtk::igeneric_function<T>
 
 	fnc_sample(MathSignal& owner) :
 		exprtk::igeneric_function<T>("ST"),  // Require channel name and sample number
-		owner_(owner),
-		sig_data(nullptr)
+		owner_(owner)
 	{
 	}
 
@@ -72,8 +72,10 @@ struct fnc_sample : public exprtk::igeneric_function<T>
 		if (sample_num < 0)
 			return 0;
 
-		if (!sig_data)
-			sig_data = owner_.signal_from_name(str_sig_name);
+		// Look the name up on every call: this one function object serves
+		// every sample() call in the expression, and each may name another
+		// signal
+		signal_data* sig_data = owner_.signal_from_name(str_sig_name);
 
 		if (!sig_data)
 			// There doesn't actually exist a signal with that name
@@ -86,7 +88,6 @@ struct fnc_sample : public exprtk::igeneric_function<T>
 
 	MathSignal& owner_;
 	uint32_t current_segment;
-	signal_data* sig_data;
 };
 
 
@@ -255,7 +256,12 @@ void MathSignal::update_completeness(uint32_t segment_id, uint64_t output_sample
 void MathSignal::reset_generation()
 {
 	if (gen_thread_.joinable()) {
-		gen_interrupt_ = true;
+		{
+			// Set under the lock, so the worker cannot miss it between its
+			// check and its wait
+			lock_guard<mutex> gen_input_lock(input_mutex_);
+			gen_interrupt_ = true;
+		}
 		gen_input_cond_.notify_one();
 		gen_thread_.join();
 	}
@@ -438,7 +444,8 @@ void MathSignal::generation_proc()
 
 		if (data_->get_samplerate() == 1) {
 			unique_lock<mutex> gen_input_lock(input_mutex_);
-			gen_input_cond_.wait(gen_input_lock);
+			if (!gen_interrupt_)
+				gen_input_cond_.wait(gen_input_lock);
 		}
 	} while ((!gen_interrupt_) && (data_->get_samplerate() == 1));
 
@@ -492,7 +499,8 @@ void MathSignal::generation_proc()
 		if (!gen_interrupt_ && (samples_to_process == 0)) {
 			// Wait for more input
 			unique_lock<mutex> gen_input_lock(input_mutex_);
-			gen_input_cond_.wait(gen_input_lock);
+			if (!gen_interrupt_)
+				gen_input_cond_.wait(gen_input_lock);
 		}
 	} while (!gen_interrupt_);
 }

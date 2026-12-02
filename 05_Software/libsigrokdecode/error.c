@@ -83,6 +83,9 @@ SRD_API const char *srd_strerror(int error_code)
 	case SRD_ERR_DECODERS_DIR:
 		str = "decoders directory access error";
 		break;
+	case SRD_ERR_TERM_REQ:
+		str = "termination requested";
+		break;
 	default:
 		str = "unknown error";
 		break;
@@ -140,6 +143,9 @@ SRD_API const char *srd_strerror_name(int error_code)
 		break;
 	case SRD_ERR_DECODERS_DIR:
 		str = "SRD_ERR_DECODERS_DIR";
+		break;
+	case SRD_ERR_TERM_REQ:
+		str = "SRD_ERR_TERM_REQ";
 		break;
 	default:
 		str = "unknown error code";

@@ -340,7 +340,9 @@ SRD_API struct srd_decoder_inst *srd_inst_new(struct srd_session *sess,
 	struct srd_decoder *dec;
 	struct srd_decoder_inst *di;
 	char *inst_id;
+	GHashTable *no_options;
 	PyGILState_STATE gstate;
+	int ret;
 
 	i = 1;
 
@@ -409,7 +411,15 @@ SRD_API struct srd_decoder_inst *srd_inst_new(struct srd_session *sess,
 
 	PyGILState_Release(gstate);
 
-	if (options && srd_inst_option_set(di, options) != SRD_OK) {
+	/* Without options the decoder still gets its default values. */
+	if (options) {
+		ret = srd_inst_option_set(di, options);
+	} else {
+		no_options = g_hash_table_new(g_str_hash, g_str_equal);
+		ret = srd_inst_option_set(di, no_options);
+		g_hash_table_destroy(no_options);
+	}
+	if (ret != SRD_OK) {
 		g_free(di->dec_channelmap);
 		g_free(di);
 		return NULL;

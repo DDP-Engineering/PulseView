@@ -212,6 +212,52 @@ BOOST_AUTO_TEST_CASE(failed_memory_probe_drops_new_chunk_and_rethrows)
 	BOOST_CHECK_EQUAL(s.get_sample_count(), 0U);
 }
 
+BOOST_AUTO_TEST_CASE(failed_chunk_allocation_keeps_earlier_chunk)
+{
+	ProbeSegment s(1);
+	const uint64_t half = s.samples_per_chunk() / 2;
+	vector<uint8_t> first = pattern(half, 1);
+	s.append_samples(first.data(), half);
+
+	// The full chunk stays owned by the segment; it is freed once, by the
+	// segment's destructor, not by the failed append.
+	vector<uint8_t> rest = pattern(half + 10, 1);
+	fail_array_allocation_of_size = s.chunk_bytes() + 7;
+	BOOST_CHECK_THROW(s.append_samples(rest.data(), half + 10), std::bad_alloc);
+	fail_array_allocation_of_size = 0;
+
+	BOOST_CHECK(s.current_chunk() == nullptr);
+	BOOST_CHECK_EQUAL(s.chunk_count(), 1U);
+	BOOST_CHECK_EQUAL(s.get_sample_count(), half);
+
+	vector<uint8_t> out(half);
+	s.get_raw_samples(0, half, out.data());
+	BOOST_CHECK(out == first);
+}
+
+BOOST_AUTO_TEST_CASE(append_after_free_unused_memory_restores_chunk)
+{
+	ProbeSegment s(1);
+	const uint64_t spc = s.samples_per_chunk();
+	vector<uint8_t> data = pattern(spc + 1500, 1);
+
+	s.append_samples(data.data(), 1000);
+	s.free_unused_memory();
+	s.append_samples(data.data() + 1000, spc);
+	s.free_unused_memory();
+	s.append_single_sample(data.data() + 1000 + spc);
+	s.free_unused_memory();
+	s.free_unused_memory();
+	s.append_samples(data.data() + 1001 + spc, 499);
+
+	BOOST_CHECK_EQUAL(s.get_sample_count(), spc + 1500);
+	BOOST_CHECK_EQUAL(s.chunk_count(), 2U);
+
+	vector<uint8_t> out(spc + 1500);
+	s.get_raw_samples(0, spc + 1500, out.data());
+	BOOST_CHECK(out == data);
+}
+
 BOOST_AUTO_TEST_CASE(completion_is_flagged_and_signalled)
 {
 	ProbeSegment s(1);

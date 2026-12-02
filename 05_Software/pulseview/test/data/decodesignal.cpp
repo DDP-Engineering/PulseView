@@ -96,14 +96,12 @@ struct DecodeFixture
 		QObject::connect(signal.get(), &DecodeSignal::decode_finished,
 			[&]() { finished++; });
 		signal->stack_decoder(srd_decoder_get_by_id(id));
-		test::let_workers_idle();
 		return signal;
 	}
 
 	bool wait_for_decode()
 	{
 		const bool done = test::wait_until([&]() { return finished > 0; });
-		test::let_workers_idle();
 		return done;
 	}
 
@@ -332,6 +330,18 @@ BOOST_AUTO_TEST_CASE(removing_the_decoder_drops_its_channels)
 	signal->remove_decoder(0);
 	BOOST_CHECK(signal->decoder_stack().empty());
 	BOOST_CHECK(signal->get_channels().empty());
+}
+
+BOOST_AUTO_TEST_CASE(decode_restarts_without_input_never_hang)
+{
+	// Each restart stops both workers, often before they reach their wait
+	// for input; a lost stop would hang join() here.
+	DecodeFixture f;
+	f.add_logic("rx", {});
+	auto signal = f.add_decoder("uart");
+	for (int i = 0; i < 500; i++)
+		signal->begin_decode();
+	BOOST_CHECK_EQUAL(signal->get_error_message(), QString("No input data"));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

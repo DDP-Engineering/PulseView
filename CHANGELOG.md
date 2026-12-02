@@ -26,6 +26,13 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 
 - README names the 100BASE-FX decoders as imported from ATK-Logic, not first-party.
 - `networking_stack_decode_smoke.sh` no longer aborts on an unset variable when run with `BUILDER_TAG`.
+- PulseView: math, conversion and decode workers no longer hang when stopped right after they start.
+- PulseView: `sample()` in a math expression reads each signal it names, not only the first one.
+- PulseView: a failed chunk allocation no longer double-frees; appending after a memory trim is safe.
+- PulseView: replacing a signal's data stops forwarding the old data; `split_string("")` no longer loops.
+- PulseView: metadata value names list `end_sample` and `text` separately.
+- libsigrok: a serialcomm option without `=` is rejected instead of crashing; a failed transform init adds nothing.
+- libsigrokdecode: `srd_inst_new()` with NULL options applies the defaults; `SRD_ERR_TERM_REQ` has a name.
 
 ### Added - September 2026
 

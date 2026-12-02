@@ -56,11 +56,10 @@ BOOST_AUTO_TEST_CASE(type_and_value_names)
 		"mouse_pos");
 	BOOST_CHECK_EQUAL(string(pv::MetadataValueNames[pv::MetadataValueStartSample]),
 		"start_sample");
-	// A missing comma in metadata_obj.cpp joins the last two names and
-	// leaves the text entry null.
 	BOOST_CHECK_EQUAL(string(pv::MetadataValueNames[pv::MetadataValueEndSample]),
-		"end_sampletext");
-	BOOST_CHECK(pv::MetadataValueNames[pv::MetadataValueText] == nullptr);
+		"end_sample");
+	BOOST_CHECK_EQUAL(string(pv::MetadataValueNames[pv::MetadataValueText]),
+		"text");
 }
 
 BOOST_AUTO_TEST_CASE(observers_see_create_change_and_delete)

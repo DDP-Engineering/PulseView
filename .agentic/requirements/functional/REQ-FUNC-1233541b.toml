@@ -20,6 +20,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/free_unused_memory_reallocates_last_chunk",
     "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/free_unused_memory_waits_for_last_iterator",
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/append_after_free_unused_memory_restores_chunk",
 ]
 
 spec = ""

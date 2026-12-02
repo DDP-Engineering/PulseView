@@ -129,7 +129,32 @@ void Segment::free_unused_memory()
 
 		data_chunks_.pop_back();
 		data_chunks_.push_back(resized_chunk);
+
+		// The chunk has no room left; an append must restore it first
+		unused_samples_ = 0;
 	}
+}
+
+bool Segment::current_chunk_is_shrunk() const
+{
+	return current_chunk_ && (unused_samples_ == 0) &&
+		(used_samples_ < chunk_size_ / unit_size_);
+}
+
+void Segment::restore_full_chunk()
+{
+	// Sample lookup assumes every chunk but the last one is full, so a chunk
+	// shrunk by free_unused_memory() gets its full size back before it is
+	// appended to
+	uint8_t* full_chunk = new uint8_t[chunk_size_ + 7];  /* FIXME +7 is workaround for #1284 */
+	memcpy(full_chunk, current_chunk_, used_samples_ * unit_size_);
+
+	delete[] current_chunk_;
+	current_chunk_ = full_chunk;
+
+	data_chunks_.pop_back();
+	data_chunks_.push_back(full_chunk);
+	unused_samples_ = chunk_size_ / unit_size_ - used_samples_;
 }
 
 void Segment::append_single_sample(void *data)
@@ -137,7 +162,10 @@ void Segment::append_single_sample(void *data)
 	lock_guard<recursive_mutex> lock(mutex_);
 
 	// There will always be space for at least one sample in
-	// the current chunk, so we do not need to test for space
+	// the current chunk, unless free_unused_memory() shrunk it
+
+	if (current_chunk_is_shrunk())
+		restore_full_chunk();
 
 	memcpy(current_chunk_ + (used_samples_ * unit_size_), data, unit_size_);
 	used_samples_++;
@@ -161,6 +189,9 @@ void Segment::append_samples(void* data, uint64_t samples)
 	uint64_t remaining_samples = samples;
 	uint64_t data_offset = 0;
 
+	if (current_chunk_is_shrunk())
+		restore_full_chunk();
+
 	do {
 		uint64_t copy_count = 0;
 
@@ -182,6 +213,8 @@ void Segment::append_samples(void* data, uint64_t samples)
 		data_offset += (copy_count * unit_size_);
 
 		if (unused_samples_ == 0) {
+			uint8_t* new_chunk = nullptr;
+
 			try {
 				// If we're out of memory, allocating a chunk will throw
 				// std::bad_alloc. To give the application some usable memory
@@ -190,18 +223,19 @@ void Segment::append_samples(void* data, uint64_t samples)
 				// This way, memory allocation will fail early enough to let
 				// PV remain alive. Otherwise, PV will crash in a random
 				// memory-allocating part of the application.
-				current_chunk_ = new uint8_t[chunk_size_ + 7];  /* FIXME +7 is workaround for #1284 */
+				new_chunk = new uint8_t[chunk_size_ + 7];  /* FIXME +7 is workaround for #1284 */
 
 				const int dummy_size = 2 * chunk_size_;
 				auto dummy_chunk = new uint8_t[dummy_size];
 				memset(dummy_chunk, 0xFF, dummy_size);
 				delete[] dummy_chunk;
 			} catch (bad_alloc&) {
-				delete[] current_chunk_;  // The new may have succeeded
+				delete[] new_chunk;  // The new may have succeeded
 				current_chunk_ = nullptr;
 				throw;
 			}
 
+			current_chunk_ = new_chunk;
 			data_chunks_.push_back(current_chunk_);
 			used_samples_ = 0;
 			unused_samples_ = chunk_size_ / unit_size_;

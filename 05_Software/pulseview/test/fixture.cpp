@@ -83,11 +83,6 @@ bool test::wait_until(std::function<bool()> condition, int timeout_ms)
 	return true;
 }
 
-void test::let_workers_idle()
-{
-	wait_until([]() { return false; }, 200);
-}
-
 shared_ptr<sigrok::HardwareDevice> test::scan_demo(int logic_channels,
 	int analog_channels)
 {

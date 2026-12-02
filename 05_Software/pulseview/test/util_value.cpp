@@ -73,6 +73,7 @@ BOOST_AUTO_TEST_CASE(split_string_keeps_empty_fields)
 	BOOST_CHECK(split_string("", ":") == vector<string>({""}));
 	BOOST_CHECK(split_string("a--b--c", "--") == vector<string>({"a", "b", "c"}));
 	BOOST_CHECK(split_string("plain", ":") == vector<string>({"plain"}));
+	BOOST_CHECK(split_string("a:b", "") == vector<string>({"a:b"}));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

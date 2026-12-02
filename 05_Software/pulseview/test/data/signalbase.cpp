@@ -73,7 +73,6 @@ shared_ptr<LogicSegment> convert(SignalBase& signal,
 			logic->logic_segments().front()->is_complete();
 	});
 	BOOST_REQUIRE(done);
-	test::let_workers_idle();
 
 	return signal.logic_data()->logic_segments().front();
 }
@@ -204,7 +203,6 @@ BOOST_AUTO_TEST_CASE(settings_round_trip)
 	source->set_conversion_option("threshold_value", 1.25);
 	source->set_conversion_preset(SignalBase::NoPreset);
 	source->set_conversion_type(SignalBase::A2LConversionByThreshold);
-	test::let_workers_idle();
 	source->save_settings(settings);
 
 	BOOST_CHECK_EQUAL(settings.value("name").toString(), QString("Probe"));
@@ -220,7 +218,6 @@ BOOST_AUTO_TEST_CASE(settings_round_trip)
 
 	auto restored = analog_signal();
 	restored->restore_settings(settings);
-	test::let_workers_idle();
 	BOOST_CHECK_EQUAL(restored->name(), QString("Probe"));
 	BOOST_CHECK_EQUAL(restored->color().rgba(), QColor(10, 20, 30, 40).rgba());
 	BOOST_CHECK_EQUAL(restored->get_conversion_type(),
@@ -304,14 +301,12 @@ BOOST_AUTO_TEST_CASE(presets_are_listed_for_the_active_conversion_only)
 	BOOST_CHECK(signal->get_conversion_presets().empty());
 
 	signal->set_conversion_type(SignalBase::A2LConversionByThreshold);
-	test::let_workers_idle();
 	auto presets = signal->get_conversion_presets();
 	BOOST_REQUIRE_EQUAL(presets.size(), 5U);
 	BOOST_CHECK_EQUAL(presets[0].first, QString("Signal average"));
 	BOOST_CHECK_EQUAL(presets[4].first, QString("1.5V (for TTL)"));
 
 	signal->set_conversion_type(SignalBase::A2LConversionBySchmittTrigger);
-	test::let_workers_idle();
 	presets = signal->get_conversion_presets();
 	BOOST_REQUIRE_EQUAL(presets.size(), 5U);
 	BOOST_CHECK_EQUAL(presets[0].first, QString("Signal average +/- 15%"));
@@ -415,6 +410,38 @@ BOOST_AUTO_TEST_CASE(signal_group_membership)
 	group.clear();
 	BOOST_CHECK(group.signals().empty());
 	BOOST_CHECK(b->group() == nullptr);
+}
+
+BOOST_AUTO_TEST_CASE(replaced_data_is_no_longer_forwarded)
+{
+	auto signal = analog_signal();
+	shared_ptr<Analog> old_data = signal->analog_data();
+	auto new_data = make_shared<Analog>();
+	signal->set_data(new_data);
+
+	int added = 0;
+	QObject::connect(signal.get(), &SignalBase::samples_added,
+		[&](uint64_t, uint64_t, uint64_t) { added++; });
+
+	auto old_segment = make_shared<AnalogSegment>(*old_data, 0, 1000);
+	old_data->notify_samples_added(old_segment, 0, 10);
+	BOOST_CHECK_EQUAL(added, 0);
+
+	auto new_segment = make_shared<AnalogSegment>(*new_data, 0, 1000);
+	new_data->notify_samples_added(new_segment, 0, 10);
+	BOOST_CHECK_EQUAL(added, 1);
+}
+
+BOOST_AUTO_TEST_CASE(conversion_restarts_without_input_never_hang)
+{
+	// Each type change stops the worker, often before it reaches its wait
+	// for input; a lost stop would hang join() here.
+	auto signal = analog_signal();
+	for (int i = 0; i < 500; i++)
+		signal->set_conversion_type((i % 2) ? SignalBase::A2LConversionBySchmittTrigger :
+			SignalBase::A2LConversionByThreshold);
+	signal->set_conversion_type(SignalBase::NoConversion);
+	BOOST_CHECK(signal->analog_data()->analog_segments().empty());
 }
 
 BOOST_AUTO_TEST_SUITE_END()
