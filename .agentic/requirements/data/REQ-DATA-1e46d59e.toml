@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-1e46d59e"
+
+title = "Convert Python configuration values by the key's data type"
+
+status = "active"
+
+requirement = """
+When Configurable.config_set or Driver.scan receives a Python value, the Python bindings shall build a variant whose type matches the configuration key's data type, raising ValueError for a value that does not fit that type.
+"""
+
+verification = "On the demo driver, set one accepted and one rejected value for an integer, string, boolean, float and rational key and compare the results."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/python/sigrok/core/classes.i",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

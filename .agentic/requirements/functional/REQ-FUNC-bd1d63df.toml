@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-bd1d63df"
+
+title = "Mark DSO-3062L logic pattern triggers in software"
+
+status = "active"
+
+requirement = """
+When a one-shot DSO-3062L acquisition is started with single-stage logic trigger conditions on D0 to D15, the hantek-dso3062l driver shall emit a trigger packet at the first captured sample where all conditions hold, preceded by at most the capture ratio share of the record.
+"""
+
+verification = "Manual: with a square wave on D9, capture 100000 samples with trigger D9=r into an .sr file or in PulseView and see the trigger marker on a D9 rising edge."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

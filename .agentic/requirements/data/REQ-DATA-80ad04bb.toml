@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-DATA-80ad04bb"
+
+title = "Generate the default demo analog waveforms"
+
+status = "active"
+
+requirement = """
+While a demo analog channel with default amplitude and offset acquires, the demo driver shall emit its selected waveform: a square of plus and minus 10 with a 10-sample period, or a sine, triangle or sawtooth of plus and minus 10 with a 20-sample period.
+"""
+
+verification = "Run sigrok-cli -d demo:logic_channels=0:analog_channels=4 --samples 40 -O analog and check the default square, sine, triangle and sawtooth on A0 to A3."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/protocol.c",
+    "05_Software/libsigrok/src/hardware/demo/protocol.h",
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

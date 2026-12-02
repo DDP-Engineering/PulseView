@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-NFR-4c17c2b4"
+
+title = "Pace demo data at the configured sample rate in wall-clock time"
+
+status = "active"
+
+requirement = """
+While the demo driver acquires, it shall emit at each poll the number of samples that the wall-clock time elapsed since the acquisition start covers at the current sample rate, minus the samples already sent.
+"""
+
+verification = "Time sigrok-cli -d demo -c samplerate=1000 --samples 2000; it takes about 2 seconds."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/protocol.c",
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

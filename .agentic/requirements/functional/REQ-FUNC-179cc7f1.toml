@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-179cc7f1"
+
+title = "Arm DL16 captures by waking the resident FPGA"
+
+status = "active"
+
+requirement = """
+When an ATK DL16 acquisition starts, the atk-dl16 driver shall wake the FPGA with MCU command 0x87 01, drain the IN endpoint, and then send the parameter setting and trigger commands, without uploading any firmware or bitstream.
+"""
+
+verification = "Manual: with a freshly plugged DL16, run sigrok-cli -d atk-dl16 --samples 100000 -l 5 twice back to back; both runs log the armed state and complete with the full sample count."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

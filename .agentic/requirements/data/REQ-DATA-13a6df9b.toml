@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-13a6df9b"
+
+title = "Capture deep DSO-3062L records contiguously"
+
+status = "active"
+
+requirement = """
+When a one-shot DSO-3062L acquisition without a logic pattern trigger completes, the hantek-dso3062l driver shall forward exactly the configured number of contiguous samples from a single read of the instrument memory, for every feasible limit up to 16000000.
+"""
+
+verification = "Manual: with the 1 kHz compensation output on CH1, capture 16000000 samples at 10 MHz into an .sr file and check, from the .sr payload rather than CSV, 16000000 samples and 1599 consecutive periods without anomalies; repeat 6000000 samples at 2 MHz."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

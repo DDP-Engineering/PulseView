@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-1f3be4a9"
+
+title = "Invoke Java log and datafeed callback interfaces from native threads"
+
+status = "active"
+
+requirement = """
+When Java code registers a LogCallback with Context.add_log_callback or a DatafeedCallback with Session.add_datafeed_callback, the Java bindings shall invoke its run method for each event, attaching the calling native thread to the JVM for the call when it is not attached.
+"""
+
+verification = "Run a Java demo-driver program with -Xcheck:jni and count the log and datafeed callbacks received without JNI warnings."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/java/org/sigrok/core/classes/classes.i",
+    "05_Software/libsigrok/bindings/java/org/sigrok/core/interfaces/LogCallback.java",
+    "05_Software/libsigrok/bindings/java/org/sigrok/core/interfaces/DatafeedCallback.java",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-98cc2786"
+
+title = "Stop demo acquisitions at the sample or time limit"
+
+status = "active"
+
+requirement = """
+When the demo acquisition reaches its sample limit or time limit, the demo driver shall stop the acquisition having sent no more samples than the sample limit, and setting either limit shall clear the other.
+"""
+
+verification = "Run sigrok-cli -d demo --samples 1000 -O csv and count 1000 sample rows; run sigrok-cli -d demo --time 200 and see it end after about 200 ms."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/protocol.c",
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

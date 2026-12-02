@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-f6d22366"
+
+title = "Group demo channels into logic, analog and per-channel groups"
+
+status = "active"
+
+requirement = """
+When the demo device is scanned, the demo driver shall create a Logic group with all logic channels when there are any, an Analog group with all analog channels when there are any, and one group per analog channel named after that channel.
+"""
+
+verification = "Run sigrok-cli -d demo --show and see the groups Logic, Analog and A0 to A4."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

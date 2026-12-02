@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-PLAT-e6adfb7d"
+
+title = "Install the sigrok session file MIME type"
+
+status = "active"
+
+requirement = """
+When libsigrok is installed, it shall install the application/vnd.sigrok.session MIME definition matching *.sr files together with its 48x48 PNG and scalable SVG icons.
+"""
+
+verification = "Run make install DESTDIR=<dir> and check share/mime/packages/vnd.sigrok.session.xml and the hicolor 48x48 and scalable mimetypes icons."
+
+affected_paths = [
+    "05_Software/libsigrok/contrib/vnd.sigrok.session.xml",
+    "05_Software/libsigrok/contrib/libsigrok.png",
+    "05_Software/libsigrok/contrib/libsigrok.svg",
+    "05_Software/libsigrok/Makefile.am",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-15c74a32"
+
+title = "Return configuration variants as native Python objects"
+
+status = "active"
+
+requirement = """
+When a wrapped method returns a Glib::VariantBase or Glib::VariantContainerBase, the Python bindings shall return the native Python object produced by unpacking the corresponding GLib.Variant.
+"""
+
+verification = "On the demo device, config_get(ConfigKey.SAMPLERATE) returns an int and config_list of a list key returns a Python container."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/python/sigrok/core/classes.i",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

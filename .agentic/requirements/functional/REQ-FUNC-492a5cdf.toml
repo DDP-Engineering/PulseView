@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-492a5cdf"
+
+title = "Accept only the DL16 sample rate table"
+
+status = "active"
+
+requirement = """
+When a sample rate is set on an ATK DL16 device, the atk-dl16 driver shall accept only 1, 2, 4, 5, 10, 20, 25, 40, 50, 100, 200, 250 or 500 MHz and reject any other value with SR_ERR_ARG.
+"""
+
+verification = "Manual: feed a 1 MHz 3 V square into D8, capture 100000 samples at 10 MHz and see a 10-sample period on D8; request 3 MHz and see it rejected; spot-check 1 MHz and 500 MHz against the reference period."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

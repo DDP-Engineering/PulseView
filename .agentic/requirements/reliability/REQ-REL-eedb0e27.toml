@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-eedb0e27"
+
+title = "Refuse explicitly enabled drivers whose dependencies are missing"
+
+status = "active"
+
+requirement = """
+If a hardware driver is explicitly enabled and a dependency named in its driver declaration is missing, then the libsigrok configure script shall stop with an error naming the driver and the missing dependencies.
+"""
+
+verification = "Run ./configure --enable-asix-sigma without the libftdi1 development package and observe the error naming asix-sigma and libftdi."
+
+affected_paths = [
+    "05_Software/libsigrok/configure.ac",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

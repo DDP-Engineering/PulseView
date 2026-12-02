@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-3f4722c2"
+
+title = "Report DSO-3062L analog samples in volts using the factory offset calibration"
+
+status = "active"
+
+requirement = """
+While the factory offset calibration read at open is valid, the hantek-dso3062l driver shall set each DC-coupled channel's offset DAC from that calibration for the selected range and report the channel's samples in volts as the ADC count minus 128 multiplied by the range's volts per count.
+"""
+
+verification = "Manual: with the CH1 probe grounded and DC coupling, capture at each of the nine ranges and see 0 V within 0.1 V, with the log reporting the factory calibration loaded."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

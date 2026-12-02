@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-cd9b6208"
+
+title = "Trigger DSO-3062L captures on an edge of CH1, CH2 or EXT"
+
+status = "active"
+
+requirement = """
+When a one-shot DSO-3062L acquisition is armed, the hantek-dso3062l driver shall configure the instrument to trigger on the configured rising or falling slope of the configured source CH1, CH2 or EXT at the configured level in volts.
+"""
+
+verification = "Manual: with the 1 kHz compensation output on CH1, capture six times at 200 kHz with source CH1, slope r and level 1.0 V and see the first rising edge at the same sample within 2; slope f gives the inverse phase; repeat with the signal on CH2 and source CH2; with a 3 V square on EXT and source EXT, captures fire without a forced trigger."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.h",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

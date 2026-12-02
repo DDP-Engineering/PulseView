@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-PLAT-af988abb"
+
+title = "Register the Hantek DSO-3062L driver in libsigrok"
+
+status = "active"
+
+requirement = """
+When libsigrok is built with libusb available, it shall register a hardware driver with the id hantek-dso3062l and the long name Hantek DSO-3062L.
+"""
+
+verification = "Run the staged sigrok-cli -L and find a line starting with hantek-dso3062l, as the linked stage and AppImage scripts do."
+
+affected_paths = [
+    "05_Software/libsigrok/configure.ac",
+    "05_Software/libsigrok/Makefile.am",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+]
+
+linked_tests = [
+    "02_Tools/build/verify_linux_stage.sh",
+    "02_Tools/test/appimage_runtime_smoke.sh",
+    "02_Tools/test/arm64_appimage_runtime_smoke.sh",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

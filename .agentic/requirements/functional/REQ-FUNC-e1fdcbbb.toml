@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-e1fdcbbb"
+
+title = "Expose the Python bindings as the sigrok.core package"
+
+status = "active"
+
+requirement = """
+When the Python bindings are built, the sigrok.core package shall expose every wrapped libsigrokcxx class by re-exporting the SWIG module sigrok.core.classes backed by the extension sigrok.core._classes.
+"""
+
+verification = "After a build with Python bindings enabled, run python3 -c 'from sigrok.core import Context; Context.create()' with the build directory on PYTHONPATH."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/python/setup.py",
+    "05_Software/libsigrok/bindings/python/sigrok/core/__init__.py",
+    "05_Software/libsigrok/bindings/python/sigrok/core/classes.i",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

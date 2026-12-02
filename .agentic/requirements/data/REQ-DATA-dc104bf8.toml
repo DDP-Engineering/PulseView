@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-dc104bf8"
+
+title = "Encode the DL16 comparator threshold in tenths of a volt"
+
+status = "active"
+
+requirement = """
+When a voltage threshold is set on an ATK DL16 device, the atk-dl16 driver shall send it to the device as the absolute value rounded to tenths of a volt with the sign in bit 7.
+"""
+
+verification = "Manual: hold D0 at 1.4 V DC, capture with voltage_threshold=1.6-1.6 and then 1.2-1.2, and see D0 read 0 and then 1; optionally confirm threshold bytes 0x10 and 0x0C in the debug log."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

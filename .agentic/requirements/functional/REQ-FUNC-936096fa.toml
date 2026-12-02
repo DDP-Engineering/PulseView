@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-936096fa"
+
+title = "Limit DL16 sample counts to the supported range"
+
+status = "active"
+
+requirement = """
+If a sample limit below 1024 or above 256000000 is set on an ATK DL16 device, then the atk-dl16 driver shall reject it with SR_ERR_ARG.
+"""
+
+verification = "Manual: with a DL16 on USB, run sigrok-cli -d atk-dl16 --samples 300000000 and --samples 100 and see both rejected; --samples 1024 is accepted."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

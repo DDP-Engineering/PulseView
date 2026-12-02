@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-3ba8c454"
+
+title = "Transpose DL16 channel bitstreams into logic samples"
+
+status = "active"
+
+requirement = """
+When per-channel bitstream frames arrive from an ATK DL16, the atk-dl16 driver shall transpose them least significant bit first into 16-bit little-endian logic samples with channel n in bit n.
+"""
+
+verification = "Manual: feed a 1 MHz square into D8 with the other inputs at fixed levels and capture 100000 samples at 10 MHz; only D8 toggles, with an exact 10-sample period."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

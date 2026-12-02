@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-8f31cd8e"
+
+title = "Create the configured demo logic and analog channels"
+
+status = "active"
+
+requirement = """
+When the demo driver is scanned with logic_channels N and analog_channels M, defaulting to 8 and 5, it shall create enabled logic channels D0 to D(N-1) at indices 0 to N-1 and enabled analog channels A0 to A(M-1) at indices N to N+M-1.
+"""
+
+verification = "Run sigrok-cli -d demo:logic_channels=4:analog_channels=2 --show and sigrok-cli -d demo --show and compare the channel lists and indices."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

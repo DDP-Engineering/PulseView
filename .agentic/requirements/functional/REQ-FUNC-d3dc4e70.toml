@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-d3dc4e70"
+
+title = "Program the DL16 PWM generators from frequency and duty cycle"
+
+status = "active"
+
+requirement = """
+While an ATK DL16 device is open, when the enabled state, output frequency of at most 20 MHz or duty cycle between 0 and 100 percent of channel group PWM0 or PWM1 changes, the atk-dl16 driver shall program that generator with a period of 200 MHz divided by the frequency and a high time of the period multiplied by the duty cycle, both rounded to whole ticks.
+"""
+
+verification = "Manual: with a scope on the PWM0 pin, set enabled=1, output_frequency=1000000 and duty_cycle=25 on group PWM0 and measure 1 MHz at 25 percent; repeat on PWM1 at 2 MHz and 50 percent; output_frequency=30000000 is rejected."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

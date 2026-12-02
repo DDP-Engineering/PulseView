@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-PLAT-4b2d837c"
+
+title = "Publish libsigrok pkg-config metadata"
+
+status = "active"
+
+requirement = """
+When the libsigrok configure script completes, the generated libsigrok.pc shall state the package version, require glib-2.0, and list libzip and every detected optional pkg-config dependency as private requirements.
+"""
+
+verification = "Run pkg-config --modversion --print-requires --print-requires-private libsigrok against the build and compare with the configure summary."
+
+affected_paths = [
+    "05_Software/libsigrok/libsigrok.pc.in",
+    "05_Software/libsigrok/configure.ac",
+    "05_Software/libsigrok/Makefile.am",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

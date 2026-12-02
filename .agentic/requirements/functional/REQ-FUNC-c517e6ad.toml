@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-c517e6ad"
+
+title = "Expose sixteen logic channels and two PWM generator groups"
+
+status = "active"
+
+requirement = """
+When an ATK DL16 device is discovered, the atk-dl16 driver shall expose enabled logic channels D0 to D15, channel n being bit n of the sample word, in the group Logic, and disabled channels PWM0 and PWM1 each in its own channel group.
+"""
+
+verification = "Manual: with a DL16 on USB, run sigrok-cli -d atk-dl16 --show and check channels D0 to D15, PWM0 and PWM1 and the channel groups Logic, PWM0 and PWM1."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

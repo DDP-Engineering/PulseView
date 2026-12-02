@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-7ebab736"
+
+title = "Force a DSO-3062L trigger when none occurs"
+
+status = "active"
+
+requirement = """
+While a one-shot DSO-3062L acquisition is armed and no trigger has occurred for about one second, the hantek-dso3062l driver shall force a trigger once the estimated write position lies inside the readable window.
+"""
+
+verification = "Manual: with nothing connected and the trigger level at 1.0 V, capture 10240 samples at 200 kHz; the capture completes within a few seconds with 10240 samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

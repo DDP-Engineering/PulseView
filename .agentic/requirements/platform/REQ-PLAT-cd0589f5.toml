@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-PLAT-cd0589f5"
+
+title = "Grant non-root access to USB devices listed in the libsigrok udev rules"
+
+status = "active"
+
+requirement = """
+Where 60-libsigrok.rules is installed together with one of the 61-libsigrok access-policy rules, udev shall grant non-root access through the plugdev group or the logged-in seat user to each USB device that 60-libsigrok.rules tags as a sigrok device.
+"""
+
+verification = "Install the rules on a Linux host, plug in a listed device, and confirm with udevadm info that ID_SIGROK is set and the device node carries the plugdev group or the user ACL."
+
+affected_paths = [
+    "05_Software/libsigrok/contrib/60-libsigrok.rules",
+    "05_Software/libsigrok/contrib/61-libsigrok-plugdev.rules",
+    "05_Software/libsigrok/contrib/61-libsigrok-uaccess.rules",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

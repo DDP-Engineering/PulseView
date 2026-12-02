@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-e3692e37"
+
+title = "Generate the libsigrok version header from the configured versions"
+
+status = "active"
+
+requirement = """
+When the libsigrok configure script runs, it shall write include/libsigrok/version.h with the package version and the libtool library version set in configure.ac as the SR_PACKAGE_VERSION and SR_LIB_VERSION macros.
+"""
+
+verification = "Inspect the generated version.h for 0.6.0 and 4:0:0, and run make check, whose version test compares the macros with the runtime version API."
+
+affected_paths = [
+    "05_Software/libsigrok/configure.ac",
+    "05_Software/libsigrok/m4/sigrok.m4",
+    "05_Software/libsigrok/include/libsigrok/version.h.in",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/version.c::test_version_numbers",
+    "05_Software/libsigrok/tests/version.c::test_version_strings",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

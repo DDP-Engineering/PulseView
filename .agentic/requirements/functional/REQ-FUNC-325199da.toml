@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-325199da"
+
+title = "Frame demo samples when a frame limit is set"
+
+status = "active"
+
+requirement = """
+When a demo acquisition starts with a frame limit F greater than zero, the demo driver shall enclose each 1000 consecutive samples in frame begin and frame end packets and stop after F frames.
+"""
+
+verification = "Run sigrok-cli -d demo --frames 2 with a datafeed dump and count two frame begin and end pairs of 1000 samples each."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/protocol.c",
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+    "05_Software/libsigrok/src/hardware/demo/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

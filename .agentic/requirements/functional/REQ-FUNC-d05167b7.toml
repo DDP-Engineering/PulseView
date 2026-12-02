@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-d05167b7"
+
+title = "Provide nine volts-per-division ranges and three couplings per channel"
+
+status = "active"
+
+requirement = """
+The hantek-dso3062l driver shall provide for each of the CH1 and CH2 channel groups the nine volts-per-division ranges from 10 mV to 5 V in a 1-2-5 sequence and the couplings DC, AC and GND.
+"""
+
+verification = "Manual: with the 2 Vpp compensation square on CH1, capture at vdiv 500 mV with DC coupling and see about 2.0 V amplitude; step the ranges where the signal fits; GND gives a flat trace near 0 V and AC moves the mean near 0 V; repeat on CH2."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-0b631d2b"
+
+title = "Map sigrok errors to language exceptions in the SWIG bindings"
+
+status = "active"
+
+requirement = """
+When a wrapped libsigrokcxx call throws sigrok::Error, the SWIG bindings shall raise the target language's memory error for SR_ERR_MALLOC, its value error for SR_ERR_ARG and its runtime error for any other code, carrying the error message.
+"""
+
+verification = "In Python, call config_set on the demo device with a wrongly typed value and catch ValueError; provoke another libsigrok failure and catch RuntimeError."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/swig/classes.i",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

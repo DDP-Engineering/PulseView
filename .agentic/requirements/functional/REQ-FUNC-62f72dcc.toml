@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-62f72dcc"
+
+title = "Build only individually enabled drivers when all drivers are disabled"
+
+status = "active"
+
+requirement = """
+When the libsigrok configure script runs with --disable-all-drivers, it shall build only the hardware drivers individually enabled with their own --enable option.
+"""
+
+verification = "Run ./configure --disable-all-drivers --enable-demo, build, and observe that the summary and sigrok-cli -L list demo as the only driver."
+
+affected_paths = [
+    "05_Software/libsigrok/configure.ac",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

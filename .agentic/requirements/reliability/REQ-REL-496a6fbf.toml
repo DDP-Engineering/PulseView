@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-REL-496a6fbf"
+
+title = "Refuse infeasible DSO-3062L depth and rate pairs before arming"
+
+status = "active"
+
+requirement = """
+If a one-shot DSO-3062L acquisition is started with a sample limit and sample rate for which no reachable trigger window exists in the instrument's sample ring, then the hantek-dso3062l driver shall refuse the start with SR_ERR_ARG before sending any acquisition command.
+"""
+
+verification = "Manual: request 16000000 samples at 50 MHz and see an immediate refusal naming the too narrow trigger window; 16000000 samples at 20 MHz start and complete."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

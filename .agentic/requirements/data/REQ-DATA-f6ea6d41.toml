@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-f6ea6d41"
+
+title = "Deliver exactly the configured sample count in buffered mode"
+
+status = "active"
+
+requirement = """
+While an ATK DL16 acquisition runs in buffered mode, the atk-dl16 driver shall deliver exactly the configured sample limit.
+"""
+
+verification = "Manual: with a DL16 on USB, run sigrok-cli -d atk-dl16 --config samplerate=10m --samples 100000 -o a.sr and check that sigrok-cli -i a.sr --show reports 100000 samples; optionally repeat with 256000000 samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

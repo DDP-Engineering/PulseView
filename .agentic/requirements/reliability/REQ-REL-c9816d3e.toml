@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-c9816d3e"
+
+title = "Report short DL16 captures against the announced byte counts"
+
+status = "active"
+
+requirement = """
+If, in buffered mode, an ATK DL16 ends the capture before every channel has delivered the byte count it announced, then the atk-dl16 driver shall log an error stating the received and expected byte and sample counts.
+"""
+
+verification = "Manual: run sigrok-cli -d atk-dl16 --config samplerate=10m --samples 200000 about 20 times; every run either returns 200000 samples or prints the short-capture error with both counts."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

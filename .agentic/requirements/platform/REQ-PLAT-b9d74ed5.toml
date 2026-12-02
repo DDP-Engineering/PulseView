@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-PLAT-b9d74ed5"
+
+title = "Register the ATK DL16 driver in libsigrok"
+
+status = "active"
+
+requirement = """
+The libsigrok build shall register a hardware driver with the id atk-dl16 and the long name ALIENTEK ATK DL16.
+"""
+
+verification = "Run the staged sigrok-cli -L and find a line starting with atk-dl16, as the linked stage and AppImage scripts do."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+    "05_Software/libsigrok/configure.ac",
+    "05_Software/libsigrok/Makefile.am",
+]
+
+linked_tests = [
+    "02_Tools/build/verify_linux_stage.sh",
+    "02_Tools/test/appimage_runtime_smoke.sh",
+    "02_Tools/test/arm64_appimage_runtime_smoke.sh",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

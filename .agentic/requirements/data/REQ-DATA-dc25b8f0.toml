@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-dc25b8f0"
+
+title = "Expose logic and analog payloads as numpy arrays"
+
+status = "active"
+
+requirement = """
+When Python code reads Logic.data or Analog.data, the Python bindings shall return a numpy array over the payload buffer without copying, of type uint8 and shape samples by unit size for logic and of type float32 and shape channels by samples for analog.
+"""
+
+verification = "Inside a demo-driver datafeed callback, assert dtype and shape of each payload's data against unit_size, num_samples and the channel count."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/python/sigrok/core/classes.i",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

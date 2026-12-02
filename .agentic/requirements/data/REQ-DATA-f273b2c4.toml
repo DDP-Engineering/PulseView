@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-f273b2c4"
+
+title = "Default the demo sample rate to 200 kHz with a 1 Hz to 1 GHz range"
+
+status = "active"
+
+requirement = """
+The demo driver shall report a default sample rate of 200 kHz and list sample rates as a range from 1 Hz to 1 GHz in 1 Hz steps.
+"""
+
+verification = "Run sigrok-cli -d demo --show and sigrok-cli -d demo --get samplerate."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/demo/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
