@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-db3cd3da"
+
+title = "Decode stepper motor motion and XY2-100 galvo commands"
+
+status = "active"
+
+requirement = """
+When stepper_motor runs on step and dir, it shall count the position on each rising step edge in the direction given by dir, in steps or millimetres per steps_per_mm, and show the speed when a samplerate is known; when xy2-100 runs on clk, sync and data (and optional status), it shall decode 20-bit frames ended by sync low into 16-bit position, 18-bit position or command frames with a parity verdict.
+"""
+
+verification = "Untested. A settling test feeds generated step/dir pulses and XY2-100 position frames and asserts positions and parity."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/stepper_motor/pd.py",
+    "05_Software/libsigrokdecode/decoders/stepper_motor/__init__.py",
+    "05_Software/libsigrokdecode/decoders/xy2-100/pd.py",
+    "05_Software/libsigrokdecode/decoders/xy2-100/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Motion control signals."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

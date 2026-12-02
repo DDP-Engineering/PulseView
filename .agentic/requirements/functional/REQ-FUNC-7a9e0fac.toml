@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-FUNC-7a9e0fac"
+
+title = "Decode 125 kHz RFID tags and Wiegand readers"
+
+status = "active"
+
+requirement = """
+When em4100 runs with a samplerate on data, it shall derive the bit width from coilfreq and datarate, decode the 9-bit header, 10 data rows with row parity, column parity and stop bit, and annotate the 40-bit tag; when em4305 or t55xx runs with a samplerate, it shall classify gaps and bits by the field-clock thresholds of their options and decode reader commands (login, write, configuration and password, and EM4100 data when em4100_decode is on); when wiegand runs with a samplerate on d0 and d1, it shall annotate each bit and frame, ending a frame after one bit time of inactivity; each of these four decoders shall raise SamplerateError without a samplerate.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated tag response or reader command and a 26-bit Wiegand frame and asserts the decoded values; a run without samplerate expects SamplerateError."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/em4100/pd.py",
+    "05_Software/libsigrokdecode/decoders/em4100/__init__.py",
+    "05_Software/libsigrokdecode/decoders/em4305/pd.py",
+    "05_Software/libsigrokdecode/decoders/em4305/__init__.py",
+    "05_Software/libsigrokdecode/decoders/t55xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/t55xx/__init__.py",
+    "05_Software/libsigrokdecode/decoders/wiegand/pd.py",
+    "05_Software/libsigrokdecode/decoders/wiegand/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Access-control and tag debugging."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

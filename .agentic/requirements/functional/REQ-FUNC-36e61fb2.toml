@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-36e61fb2"
+
+title = "Decode FlexRay frames and verify their CRCs"
+
+status = "active"
+
+requirement = """
+When flexray runs with a samplerate on channel at the configured bitrate, it shall remove byte start sequences, decode the frame header and payload, and annotate the header CRC11 and frame CRC24 verdicts (frame CRC initialised for channel A or B per channel_type), plus FES, DTS, CID and CAS symbols.
+"""
+
+verification = "Untested. A settling test decodes a generated static-segment frame on channel A and asserts header fields, payload and both CRC verdicts."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/flexray/pd.py",
+    "05_Software/libsigrokdecode/decoders/flexray/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "FlexRay networks in vehicles need CRC verdicts to separate wiring from protocol faults."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

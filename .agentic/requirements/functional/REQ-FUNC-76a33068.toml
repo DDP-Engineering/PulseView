@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-76a33068"
+
+title = "Decode LIN and SAE J1850 VPW vehicle buses"
+
+status = "active"
+
+requirement = """
+When lin is stacked on uart, it shall decode break, sync (checked against 0x55), protected identifier with parity, data bytes and the checksum, computing the enhanced checksum (including the PID except for IDs 60 and 61) when version is 2 and the classic checksum otherwise; when sae_j1850_vpw runs with a samplerate on data, it shall classify pulses at 1x or 4x speed from the start-of-frame length and annotate header fields, data bytes and end of frame.
+"""
+
+verification = "Untested. A settling test decodes a generated LIN 2.x frame with a correct and a wrong checksum and a J1850 VPW frame, and asserts the field and checksum annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/lin/pd.py",
+    "05_Software/libsigrokdecode/decoders/lin/__init__.py",
+    "05_Software/libsigrokdecode/decoders/sae_j1850_vpw/pd.py",
+    "05_Software/libsigrokdecode/decoders/sae_j1850_vpw/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Body-electronics and OBD buses."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,38 @@
+schema = 1
+
+id = "REQ-FUNC-d42a30ac"
+
+title = "Decode MDIO management and network module registers"
+
+status = "active"
+
+requirement = """
+When mdio runs on mdc and mdio, it shall decode Clause 22 and Clause 45 frames with preamble, opcode, port and device addresses, turnaround and data, track Clause 45 addresses with post-read increment, and publish [(clause45, clause45_addr, is_read, portad, devad, data)] for read and write frames; cfp stacked on mdio shall name the CFP register area of each access; xfp stacked on i2c shall decode sequential reads of the XFP lower memory and serial ID page using the common.plugtrx tables; enc28j60 stacked on spi shall decode its SPI commands and register names, tracking the register bank from ECON1.
+"""
+
+verification = "Untested. A settling test decodes a generated Clause 22 read, a Clause 45 address-plus-read, an XFP serial ID read and an ENC28J60 register write, and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/mdio/pd.py",
+    "05_Software/libsigrokdecode/decoders/mdio/__init__.py",
+    "05_Software/libsigrokdecode/decoders/cfp/pd.py",
+    "05_Software/libsigrokdecode/decoders/cfp/__init__.py",
+    "05_Software/libsigrokdecode/decoders/xfp/pd.py",
+    "05_Software/libsigrokdecode/decoders/xfp/__init__.py",
+    "05_Software/libsigrokdecode/decoders/enc28j60/pd.py",
+    "05_Software/libsigrokdecode/decoders/enc28j60/lists.py",
+    "05_Software/libsigrokdecode/decoders/enc28j60/__init__.py",
+    "05_Software/libsigrokdecode/decoders/common/plugtrx/mod.py",
+    "05_Software/libsigrokdecode/decoders/common/plugtrx/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "PHY and optical module management traffic."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

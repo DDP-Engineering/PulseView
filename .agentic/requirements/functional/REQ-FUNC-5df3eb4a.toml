@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-5df3eb4a"
+
+title = "Decode PJDL links and PJON packets"
+
+status = "active"
+
+requirement = """
+When pjdl runs with a samplerate of at least 1 MHz on data, it shall classify pad and data bits with the tolerances of the selected mode, decode frame initialisation, sync pads and LSB-first data bytes, and publish them as OUTPUT_PYTHON [ptype, value] packets (PAD_BIT, SHORT_BIT, DATA_BIT, SYNC_PAD, FRAME_INIT, SYNC_RESP_WAIT, DATA_BYTE, FRAME_DATA); when pjon is stacked on pjdl, it shall parse the header configuration, the fields it enables, the payload and the CRC8 or CRC32 verdicts, and annotate the acknowledgement.
+"""
+
+verification = "Untested. A settling test decodes a generated PJDL mode 1 frame carrying a PJON packet and asserts the header fields and CRC verdicts."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/pjdl/pd.py",
+    "05_Software/libsigrokdecode/decoders/pjdl/__init__.py",
+    "05_Software/libsigrokdecode/decoders/pjon/pd.py",
+    "05_Software/libsigrokdecode/decoders/pjon/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "PJON single-wire networking stack."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

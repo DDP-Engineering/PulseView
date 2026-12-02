@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-f41459c2"
+
+title = "Decode UART-based fieldbus and RC protocols"
+
+status = "active"
+
+requirement = """
+When modbus is stacked on uart, it shall split RTU frames by the inter-frame gap, decode client and server ADUs per function code and annotate the CRC16 verdict; when dmx512 is stacked on uart, it shall annotate break, mark-after-break, start code and slot values with timing warnings and publish ['PACKET', [(ss, es, value, valid), ...]] at the next break; when sbus_futaba is stacked on uart, it shall decode the 25-byte frame into 16 proportional channels, 2 digital channels and the frame-lost and failsafe flags and publish them as ['HEADER', v], ['PROPORTIONAL', (n, v)], ['DIGITAL', (n, v)], ['FLAG', (name, v)] and ['FOOTER', v].
+"""
+
+verification = "Untested. A settling test decodes a generated Modbus Read Holding Registers request and response, a DMX512 packet followed by a break, and an S.BUS frame, and asserts the annotations and published packets."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/modbus/pd.py",
+    "05_Software/libsigrokdecode/decoders/modbus/__init__.py",
+    "05_Software/libsigrokdecode/decoders/dmx512/pd.py",
+    "05_Software/libsigrokdecode/decoders/dmx512/__init__.py",
+    "05_Software/libsigrokdecode/decoders/sbus_futaba/pd.py",
+    "05_Software/libsigrokdecode/decoders/sbus_futaba/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Modbus RTU is the most common industrial serial protocol; DMX512 and S.BUS ride on UART too."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

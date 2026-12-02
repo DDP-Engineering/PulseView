@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-b14cfc86"
+
+title = "Decode DALI and DSI lighting control"
+
+status = "active"
+
+requirement = """
+When dali runs with a samplerate on the dali line, it shall decode Manchester forward frames (address type and command) and backward frames (reply), tracking the device type selected by command 0xC1; when dsi runs with a samplerate, it shall decode each 9-bit frame as a level in percent.
+"""
+
+verification = "Untested. A settling test decodes a generated DALI broadcast DAPC command and a DSI level frame and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/dali/pd.py",
+    "05_Software/libsigrokdecode/decoders/dali/lists.py",
+    "05_Software/libsigrokdecode/decoders/dali/__init__.py",
+    "05_Software/libsigrokdecode/decoders/dsi/pd.py",
+    "05_Software/libsigrokdecode/decoders/dsi/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Building lighting buses."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

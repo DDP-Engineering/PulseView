@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-2ba96b83"
+
+title = "Decode retro computing buses and the NES controller"
+
+status = "active"
+
+requirement = """
+When z80 runs on the Z80 data, control and optional address lines, it shall classify each bus cycle from M1, RD, WR, MREQ and IORQ and disassemble the fetched instructions with their operands; when mcs48 runs on the MCS48 bus, it shall latch address on ALE and data on PSEN and emit address:data records as binary class romdata; when maple_bus runs on sdcka and sdckb, it shall decode frames with size, source, destination, command, data and an XOR checksum verdict, each field also as binary; when nes_gamepad is stacked on spi, it shall list the pressed buttons from the active-low MISO byte, reporting no buttons for 0xFF and not connected for 0x00.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated capture of known bus activity (a short Z80 program, an MCS48 fetch, a Maple Bus device request, a button press) and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/z80/pd.py",
+    "05_Software/libsigrokdecode/decoders/z80/tables.py",
+    "05_Software/libsigrokdecode/decoders/z80/__init__.py",
+    "05_Software/libsigrokdecode/decoders/mcs48/pd.py",
+    "05_Software/libsigrokdecode/decoders/mcs48/__init__.py",
+    "05_Software/libsigrokdecode/decoders/maple_bus/pd.py",
+    "05_Software/libsigrokdecode/decoders/maple_bus/__init__.py",
+    "05_Software/libsigrokdecode/decoders/nes_gamepad/pd.py",
+    "05_Software/libsigrokdecode/decoders/nes_gamepad/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Retro-computing users rely on these for bus analysis."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

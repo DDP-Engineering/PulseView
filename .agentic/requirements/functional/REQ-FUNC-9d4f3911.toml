@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-9d4f3911"
+
+title = "Decode on-off keyed radio data and publish bits"
+
+status = "active"
+
+requirement = """
+When ook runs on data, it shall recover the bit clock from preamlen preamble pulses, decode the data as NRZ, Manchester or differential Manchester per decodeas (choosing the Manchester variant with fewer errors when set to auto), annotate bits and errors, emit pulse lengths in microseconds as binary class pulse-lengths, and publish frames with fewer than 5 errors as OUTPUT_PYTHON lists of [ss, es, state] with state '0', '1' or 'E'; when ook_oregon is stacked on ook, it shall detect Oregon Scientific v1, v2.1 and v3 framing and annotate sensor ID, channel, readings and checksum; when ook_vis is stacked on ook, it shall show the frame as nibbles or bytes in hex or BCD aligned on the sync position, compare it with a reference frame when refsample is set, and republish the received list unchanged.
+"""
+
+verification = "Untested. A settling test decodes a generated Manchester OOK frame through ook, ook_vis and ook_oregon and asserts bits, nibbles and the sensor reading."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ook/pd.py",
+    "05_Software/libsigrokdecode/decoders/ook/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ook_oregon/pd.py",
+    "05_Software/libsigrokdecode/decoders/ook_oregon/lists.py",
+    "05_Software/libsigrokdecode/decoders/ook_oregon/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ook_vis/pd.py",
+    "05_Software/libsigrokdecode/decoders/ook_vis/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Generic 433 MHz sensor and remote decoding from a receiver's data pin."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

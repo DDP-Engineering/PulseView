@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-e9c90f1b"
+
+title = "Refuse timing-based vehicle and lighting decoding without a samplerate"
+
+status = "active"
+
+requirement = """
+If can, flexray, sae_j1850_vpw, dali or dsi starts decoding without a samplerate, then the decoder shall raise SamplerateError and emit no annotations.
+"""
+
+verification = "Untested. A settling test runs each decoder through the engine without srd_session_metadata_set and expects the SamplerateError message in the log and no annotation output."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/can/pd.py",
+    "05_Software/libsigrokdecode/decoders/flexray/pd.py",
+    "05_Software/libsigrokdecode/decoders/sae_j1850_vpw/pd.py",
+    "05_Software/libsigrokdecode/decoders/dali/pd.py",
+    "05_Software/libsigrokdecode/decoders/dsi/pd.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "These decoders derive bit timing from the samplerate."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-FUNC-6831d9b8"
+
+title = "Measure signal timing, duty cycle and jitter"
+
+status = "active"
+
+requirement = """
+When run with a samplerate, timing shall annotate the time between the selected edges (with optional running average and delta), pwm the duty cycle, period and frequency of each cycle with the running average duty as OUTPUT_META and one byte per cycle as binary, jitter the delay from each clock edge to the next signal edge with missed-clock and missed-signal counts as OUTPUT_META and the delays as ASCII binary, and guess_bitrate the bit rate implied by the shortest edge gap seen so far; timing, pwm, jitter, dcf77 and rgb_led_ws281x shall raise SamplerateError when no samplerate is set.
+"""
+
+verification = "Untested. A settling test feeds a generated square wave of known frequency and duty and a clock/signal pair with known delay, and asserts the reported values; a run without samplerate expects SamplerateError for each listed decoder."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/timing/pd.py",
+    "05_Software/libsigrokdecode/decoders/timing/__init__.py",
+    "05_Software/libsigrokdecode/decoders/pwm/pd.py",
+    "05_Software/libsigrokdecode/decoders/pwm/__init__.py",
+    "05_Software/libsigrokdecode/decoders/jitter/pd.py",
+    "05_Software/libsigrokdecode/decoders/jitter/__init__.py",
+    "05_Software/libsigrokdecode/decoders/guess_bitrate/pd.py",
+    "05_Software/libsigrokdecode/decoders/guess_bitrate/__init__.py",
+    "05_Software/libsigrokdecode/decoders/dcf77/pd.py",
+    "05_Software/libsigrokdecode/decoders/rgb_led_ws281x/pd.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "These are the measurement tools users apply to any unknown signal."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

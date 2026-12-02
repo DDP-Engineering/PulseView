@@ -1,0 +1,40 @@
+schema = 1
+
+id = "REQ-FUNC-102c6d84"
+
+title = "Decode infrared remote-control protocols"
+
+status = "active"
+
+requirement = """
+When an IR decoder runs on the ir (or data) line, it shall measure pulse and space widths against its protocol timing and annotate the decoded frames: ir_nec (leader, repeat code, address and command with inverse checks, extended 16-bit address, optional carrier detection at cd_freq), ir_rc5 (14-bit frames, standard or extended command), ir_rc6 (mode 0 and mode 6A/6B frames, automatic polarity), ir_sirc (12, 15 and 20-bit frames, LSB first) and rc_encode (SC5262/HX2262 trit and EV1527 style codes classified by pulse length ratios); ir_rc5 and ir_rc6 shall raise SamplerateError without a samplerate.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated frame with known address and command and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ir_nec/pd.py",
+    "05_Software/libsigrokdecode/decoders/ir_nec/lists.py",
+    "05_Software/libsigrokdecode/decoders/ir_nec/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ir_rc5/pd.py",
+    "05_Software/libsigrokdecode/decoders/ir_rc5/lists.py",
+    "05_Software/libsigrokdecode/decoders/ir_rc5/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ir_rc6/pd.py",
+    "05_Software/libsigrokdecode/decoders/ir_rc6/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ir_sirc/pd.py",
+    "05_Software/libsigrokdecode/decoders/ir_sirc/lists.py",
+    "05_Software/libsigrokdecode/decoders/ir_sirc/__init__.py",
+    "05_Software/libsigrokdecode/decoders/rc_encode/pd.py",
+    "05_Software/libsigrokdecode/decoders/rc_encode/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Pure-Python IR decoders; ir_irmp covers further protocols through libirmp."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

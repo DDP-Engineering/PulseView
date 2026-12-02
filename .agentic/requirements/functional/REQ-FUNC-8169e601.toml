@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-8169e601"
+
+title = "Count edges and decode Gray-code encoders"
+
+status = "active"
+
+requirement = """
+When counter runs on data (and optional reset), it shall count the selected data edges, and words of divider edges when divider is set, honoring edge_off, word_off, dead_cycles and start_with_reset; when graycode runs on up to 8 contiguous channels, it shall decode the Gray-code phase, increment, count and, when edges is set, turns, and add interval, average period and rpm when a samplerate is known.
+"""
+
+verification = "Untested. A settling test feeds generated edge trains and a 2-bit quadrature sequence and asserts the counts and phase values."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/counter/pd.py",
+    "05_Software/libsigrokdecode/decoders/counter/__init__.py",
+    "05_Software/libsigrokdecode/decoders/graycode/pd.py",
+    "05_Software/libsigrokdecode/decoders/graycode/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Encoder and event counting from logic lines."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

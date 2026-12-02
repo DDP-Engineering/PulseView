@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-FUNC-62c554be"
+
+title = "Decode LED, segment and TFT display traffic"
+
+status = "active"
+
+requirement = """
+Each display decoder shall annotate what its display is told to show: max72xx the register and digit writes per chained driver while chip select is asserted, rgb_led_spi each MOSI byte triplet as #rrggbb, rgb_led_ws281x (with a samplerate) each bit from its high/low ratio, each LED's colour split by wireorder and shown in textorder, and RESET after a low period over 50 us, seven_segment the character shown by segments A-G (and DP) for the selected polarity, and st7735 each command byte with its description and its data bytes.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated capture with known display content and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/max72xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/max72xx/__init__.py",
+    "05_Software/libsigrokdecode/decoders/rgb_led_spi/pd.py",
+    "05_Software/libsigrokdecode/decoders/rgb_led_spi/__init__.py",
+    "05_Software/libsigrokdecode/decoders/rgb_led_ws281x/pd.py",
+    "05_Software/libsigrokdecode/decoders/rgb_led_ws281x/__init__.py",
+    "05_Software/libsigrokdecode/decoders/seven_segment/pd.py",
+    "05_Software/libsigrokdecode/decoders/seven_segment/__init__.py",
+    "05_Software/libsigrokdecode/decoders/st7735/pd.py",
+    "05_Software/libsigrokdecode/decoders/st7735/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Leaf decoders; their annotations are the user-visible result."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

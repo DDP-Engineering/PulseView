@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-8db207fe"
+
+title = "Decode PAN1321 Bluetooth AT command exchanges"
+
+status = "active"
+
+requirement = """
+When pan1321 is stacked on uart, it shall collect each direction's bytes up to CR LF, annotate TX lines as host AT+J commands with their parameters and RX lines as module replies (ROK, OK, ERR and data).
+"""
+
+verification = "Untested. A settling test decodes a generated AT+JSEC command and its OK reply and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/pan1321/pd.py",
+    "05_Software/libsigrokdecode/decoders/pan1321/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Leaf decoder for one Bluetooth module."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

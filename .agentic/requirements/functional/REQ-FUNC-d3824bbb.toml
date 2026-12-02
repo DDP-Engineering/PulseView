@@ -1,0 +1,44 @@
+schema = 1
+
+id = "REQ-FUNC-d3824bbb"
+
+title = "Decode SPI radio transceiver and synthesizer commands"
+
+status = "active"
+
+requirement = """
+When a radio chip decoder of the RF group is stacked on spi, it shall decode each chip-select transaction into the chip's command and register accesses and annotate register names and field values: cc1101 (read/write, burst, strobes, status byte), mrf24j40 (short and long address registers, TX/RX FIFO frames, TX status), nrf24l01 (full command set, plus the XN297 calibration registers when chip is xn297), nrf905 (configuration registers, payload and address, channel configuration, status), rfm12 (16-bit commands with per-field values and changes against earlier values), adf435x (32-bit register words R0-R5) and st25r39xx_spi (register spaces A, B and Test, FIFO, PT memory and direct commands).
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated SPI transaction writing and reading a known register and asserts the register and field annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/cc1101/pd.py",
+    "05_Software/libsigrokdecode/decoders/cc1101/lists.py",
+    "05_Software/libsigrokdecode/decoders/cc1101/__init__.py",
+    "05_Software/libsigrokdecode/decoders/mrf24j40/pd.py",
+    "05_Software/libsigrokdecode/decoders/mrf24j40/lists.py",
+    "05_Software/libsigrokdecode/decoders/mrf24j40/__init__.py",
+    "05_Software/libsigrokdecode/decoders/nrf24l01/pd.py",
+    "05_Software/libsigrokdecode/decoders/nrf24l01/__init__.py",
+    "05_Software/libsigrokdecode/decoders/nrf905/pd.py",
+    "05_Software/libsigrokdecode/decoders/nrf905/__init__.py",
+    "05_Software/libsigrokdecode/decoders/rfm12/pd.py",
+    "05_Software/libsigrokdecode/decoders/rfm12/__init__.py",
+    "05_Software/libsigrokdecode/decoders/adf435x/pd.py",
+    "05_Software/libsigrokdecode/decoders/adf435x/__init__.py",
+    "05_Software/libsigrokdecode/decoders/st25r39xx_spi/pd.py",
+    "05_Software/libsigrokdecode/decoders/st25r39xx_spi/lists.py",
+    "05_Software/libsigrokdecode/decoders/st25r39xx_spi/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Radio bring-up is debugged by reading the register configuration the MCU writes."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
