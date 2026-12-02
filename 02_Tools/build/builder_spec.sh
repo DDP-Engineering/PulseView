@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Compatibility shell entry point for separated builder lifecycle identities.
 # Recipe identity covers selected image-content inputs. Contract and validation
 # policy have independent identities and can be requested explicitly.

@@ -1,13 +1,3 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # Testing
 
 The suite lives in `02_Tools/test/`. It tests **built artifacts**, not source:
@@ -132,9 +122,8 @@ file matching that pattern is picked up with no registration step.
 
 - **Name it `<subject>_smoke.sh` or `<subject>_test.sh`**, in `02_Tools/test/`.
   Every project-owned script lives under `02_Tools/`, without exception.
-- **Carry the licence header.** Copy the six-line block from the top of any
-  existing test; the exact wording is at the top of
-  [Code_Style.md](Code_Style.md).
+- **No licence header.** `REUSE.toml` declares the licence of every test;
+  see [Code_Style.md](Code_Style.md).
 - **Derive paths from the script's own location**, never from the working
   directory:
   ```bash

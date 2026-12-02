@@ -1,8 +1,3 @@
-# Copyright (c) 2026 DDP Engineering
-# This software is licensed under the PolyForm Noncommercial License 1.0.0.
-# Commercial use requires a separate commercial license.
-# See the LICENSE-PolyForm.txt file for full license details.
-# SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
 """Recover the DSO3062L command vocabulary from HTHardDLL.dll.
 
 Interoperability analysis. The DLL is parsed and disassembled, never loaded

@@ -1,15 +1,14 @@
 # Documentation
 
-Project-level documentation and reference material.
+Project-wide rules and documentation. Software documentation and release notes live in
+`06_SoftwareDocu/`.
 
-## Documents
-
-- [Environment_Setup.md](Environment_Setup.md) - prerequisites, the two host
-  roles, the toolchain image, and every build command.
-- [Testing.md](Testing.md) - running the test suite, what each test proves, and
-  how to write a new one.
-- [Code_Style.md](Code_Style.md) - code and documentation style, and the
-  copyright header every new first-party file carries.
+| File | Read it for |
+|---|---|
+| [Code_Style.md](Code_Style.md) | code rules that no tool checks; read before writing code |
+| [Releases.md](Releases.md) | versions, `CHANGELOG.md`, release notes and cutting a release |
+| [Environment_Setup.md](Environment_Setup.md) | prerequisites, the two host roles, the toolchain image, and every build command |
+| [Testing.md](Testing.md) | running the test suite, what each test proves, and how to write a new one |
 
 ## Reference material
 

@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Turn the verified Raspberry Pi AppImage payload into a native arm64 Debian
 # package. The installed package uses the extracted AppDir, so it has no FUSE
 # runtime dependency and no second dependency-closure implementation.
@@ -33,7 +25,8 @@ Options:
   --appdir DIR      Use an already-extracted AppDir (test/development seam).
   --out DIR         Artifact directory. Default: 07_Delivery.
   --stage-only DIR  Assemble the Debian package root there, but do not archive.
-  --version VALUE   PulseView version. Default: read CMakeLists.txt.
+  --version VALUE   Product version. Default: the AppImage README's Version
+                    line, or the root VERSION file with --appdir.
   --rev VALUE       Source revision. Default: source_revision.sh.
   -h, --help        Show this text.
 EOF
@@ -84,14 +77,25 @@ if [ -z "${APPDIR}" ] && { [ "$(uname -m)" != aarch64 ] || [ ! -x /usr/local/bin
         "${INNER_ARGS[@]}"
 fi
 
-[ -n "${VERSION}" ] || VERSION="$(sed -n 's/^[[:space:]]*set(PV_VERSION_STRING "\([^"]*\)").*/\1/p' \
-    "${REPO}/05_Software/pulseview/CMakeLists.txt" | head -n 1)"
-[ -n "${VERSION}" ] || die "could not determine PulseView version"
+# Version and revision come from the AppImage this package is made of, so the
+# two cannot disagree; an AppDir has no provenance file and takes the tree's.
+APPIMAGE_README="$(dirname "${APPIMAGE}")/README-AppImage-aarch64.txt"
+if [ -z "${SUPPLIED_APPDIR}" ] && { [ -z "${VERSION}" ] || [ -z "${REV}" ]; }; then
+    [ -f "${APPIMAGE_README}" ] \
+        || die "missing AppImage provenance file: ${APPIMAGE_README}"
+fi
+if [ -z "${VERSION}" ]; then
+    if [ -z "${SUPPLIED_APPDIR}" ]; then
+        VERSION="$(sed -n 's/^Version: //p' "${APPIMAGE_README}" | head -n 1)"
+        [ -n "${VERSION}" ] || die "no Version line in ${APPIMAGE_README}; rebuild the AppImage"
+    else
+        VERSION="$(bash "${SCRIPT_DIR}/product_version.sh" "${REPO}")"
+    fi
+fi
+DEB_UPSTREAM="$(bash "${SCRIPT_DIR}/product_version.sh" --debian --value "${VERSION}")" \
+    || die "not a product version: ${VERSION}"
 if [ -z "${REV}" ]; then
     if [ -z "${SUPPLIED_APPDIR}" ]; then
-        APPIMAGE_README="$(dirname "${APPIMAGE}")/README-AppImage-aarch64.txt"
-        [ -f "${APPIMAGE_README}" ] \
-            || die "missing AppImage provenance file: ${APPIMAGE_README}"
         REV="$(sed -n \
             -e 's/^Source revision: //p' \
             -e 's/^Linux aarch64 AppImage - built //p' \
@@ -103,11 +107,15 @@ if [ -z "${REV}" ]; then
 fi
 
 # Debian versions allow letters, digits, plus, dot and tilde. A dirty Git
-# suffix becomes dotted local-version metadata, e.g. 0.5.0+gitabc123.dirty.
+# suffix becomes dotted local-version metadata, e.g. 0.1.0+gitabc123.dirty.
 SAFE_REV="$(printf '%s' "${REV}" | tr '[:upper:]_-' '[:lower:]..' \
     | sed 's/[^a-z0-9.+~]/./g; s/\.\{2,\}/./g; s/^\.//; s/\.$//')"
 [ -n "${SAFE_REV}" ] || die "revision normalizes to an empty Debian version"
-DEB_VERSION="${VERSION}+git${SAFE_REV}"
+# Epoch 1: earlier packages carried the upstream PulseView version
+# (0.5.0+git...), which would otherwise outrank every 0.x product version and
+# make apt refuse the upgrade. The file name leaves the epoch out, as Debian does.
+DEB_FILE_VERSION="${DEB_UPSTREAM}+git${SAFE_REV}"
+DEB_VERSION="1:${DEB_FILE_VERSION}"
 
 WORK_ROOT=""
 PACKAGE_ROOT=""
@@ -245,7 +253,7 @@ fi
 
 command -v dpkg-deb >/dev/null 2>&1 || die "dpkg-deb is required in the builder"
 mkdir -p "${OUT}"
-DEB="${OUT}/pulseview-ddp_${DEB_VERSION}_arm64.deb"
+DEB="${OUT}/pulseview-ddp_${DEB_FILE_VERSION}_arm64.deb"
 rm -f -- "${DEB}" "${DEB}.sha256"
 dpkg-deb --build --root-owner-group "${ROOT}" "${DEB}" >/dev/null
 dpkg-deb --info "${DEB}" >/dev/null
@@ -260,6 +268,7 @@ PulseView for Raspberry Pi 4/5 - Debian installer
 =================================================
 
 Package: $(basename "${DEB}")
+Version: ${VERSION}
 Source revision: ${REV}
 Architecture: arm64 (64-bit Raspberry Pi OS only)
 

@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Native Linux x86_64 build of the sigrok stack with the DSO-3062L driver.
 #
 # Unlike the Windows path (MXE cross-compile from a baked image), this builds
@@ -280,7 +272,8 @@ bash /work/02_Tools/build/verify_linux_stage.sh "${STAGE}"
 
 note "packaging tarball"
 REV="${HDRIVER_REV:-unknown}"
-TAR="/work/07_Delivery/pulseview-$(date +%Y%m%d)-${REV}-${SR_TARBALL_SUFFIX}.tar.gz"
+PRODUCT_VERSION="$(bash /work/02_Tools/build/product_version.sh /work)"
+TAR="/work/07_Delivery/pulseview-${PRODUCT_VERSION}-${REV}-${SR_TARBALL_SUFFIX}.tar.gz"
 ( cd "${STAGE}/.." && tar czf "${TAR}" "${STAGE_NAME}" )
 ( cd "${STAGE}" && find . -type f ! -name SHA256SUMS -exec sha256sum {} + > SHA256SUMS )
 ( cd "$(dirname "${TAR}")" && sha256sum "$(basename "${TAR}")" > "$(basename "${TAR}").sha256" )

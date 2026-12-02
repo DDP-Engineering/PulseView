@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Linux x86_64 AppImage: a delivery that runs on another machine with ZERO
 # extra downloads, installs, or `apt` commands - not even the runtime
 # libraries build_linux.sh's plain tarball still requires the target machine
@@ -88,6 +80,7 @@ JOBS="$(nproc)"
 note() { printf '\n==> %s\n' "$*"; }
 
 REV="$(bash /work/02_Tools/build/source_revision.sh "${REPO}")"
+PRODUCT_VERSION="$(bash /work/02_Tools/build/product_version.sh "${REPO}")"
 
 mkdir -p "${BUILD}" "${PREFIX}"
 export PKG_CONFIG_PATH="${PREFIX}/lib/pkgconfig:${PREFIX}/lib/${SR_LIBDIR}/pkgconfig"
@@ -173,7 +166,7 @@ cp "${APPDIR}/usr/share/icons/hicolor/48x48/apps/pulseview.png" "${APPDIR}/pulse
 # the builder image installs the one matching its own platform.
 # --------------------------------------------------------------------------
 note "running linuxdeployqt"
-export VERSION="${REV}"
+export VERSION="${PRODUCT_VERSION}-${REV}"
 cd "${APPDIR}"
 QMAKE_BIN="$(command -v qmake)"
 [ -n "${QMAKE_BIN}" ] || { echo "qmake not found on PATH" >&2; exit 1; }
@@ -371,7 +364,7 @@ chmod +x "${OUT}/${NAME}"
 README_NAME="README-AppImage.txt"
 [ "${SR_ARCH}" = "x86_64" ] || README_NAME="README-AppImage-${SR_ARCH}.txt"
 bash /work/02_Tools/build/write_appimage_readme.sh \
-    "${OUT}/${README_NAME}" "${SR_ARCH}" "${NAME}" "${REV}"
+    "${OUT}/${README_NAME}" "${SR_ARCH}" "${NAME}" "${REV}" "${PRODUCT_VERSION}"
 ( cd "${OUT}" && sha256sum "${NAME}" > "${NAME}.sha256" )
 # Both instruments. The DL16 rule was missing from the earlier Linux
 # delivery, which would have left it root-only.

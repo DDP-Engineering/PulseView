@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-
 set -euo pipefail
 
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -38,7 +30,7 @@ chmod +x "${APPDIR}/AppRun" "${APPDIR}/usr/bin/pulseview" \
 bash "${BUILDER}" \
     --appdir "${APPDIR}" \
     --stage-only "${STAGE}" \
-    --version 0.5.0 \
+    --version 1.2.0-beta.1 \
     --rev abc123-dirty
 
 CONTROL="${STAGE}/DEBIAN/control"
@@ -46,7 +38,7 @@ DESKTOP="${STAGE}/usr/share/applications/pulseview-ddp.desktop"
 
 assert_file "${CONTROL}"
 assert_contains "${CONTROL}" 'Package: pulseview-ddp'
-assert_contains "${CONTROL}" 'Version: 0.5.0+gitabc123.dirty'
+assert_contains "${CONTROL}" 'Version: 1:1.2.0~beta.1+gitabc123.dirty'
 assert_contains "${CONTROL}" 'Architecture: arm64'
 assert_contains "${CONTROL}" 'Depends: libc6 (>= 2.35), libstdc++6, libgl1, libegl1'
 assert_contains "${CONTROL}" 'Conflicts: pulseview, sigrok-cli'

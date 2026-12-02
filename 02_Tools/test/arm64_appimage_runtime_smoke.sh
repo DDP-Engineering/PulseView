@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # REQ-PLAT-aa8d5d46: execute the aarch64 delivery, both project drivers and
 # one Python protocol decoder. Native arm64 runs the pristine AppImage;
 # x86_64 may replay the same checks in a known-local bare arm64 container.

@@ -1,16 +1,8 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-
 set -euo pipefail
 
-[ "$#" -eq 4 ] || {
-    echo "usage: write_appimage_readme.sh OUT_FILE ARCH APPIMAGE_NAME REVISION" >&2
+[ "$#" -eq 5 ] || {
+    echo "usage: write_appimage_readme.sh OUT_FILE ARCH APPIMAGE_NAME REVISION VERSION" >&2
     exit 2
 }
 
@@ -18,6 +10,7 @@ OUT_FILE="$1"
 ARCH="$2"
 NAME="$3"
 REV="$4"
+VERSION="$5"
 
 case "${ARCH}" in
     x86_64)
@@ -40,6 +33,7 @@ PulseView / sigrok-cli for the Hantek DSO-3062L and ALIENTEK ATK DL16
 Linux ${ARCH} AppImage - built ${REV}
 ======================================================================
 
+Version: ${VERSION}
 Source revision: ${REV}
 
 Fully self-contained: Qt5, glib, boost, libftdi, libusb, hidapi, libzip and

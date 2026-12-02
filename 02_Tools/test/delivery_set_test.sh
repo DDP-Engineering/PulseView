@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-
 set -euo pipefail
 
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,6 +7,8 @@ VERIFY="${REPO}/02_Tools/build/verify_delivery_set.sh"
 COORDINATOR="${REPO}/02_Tools/build/build_delivery_set.ps1"
 REV="abc123-dirty"
 DEB_REV="abc123.dirty"
+VERSION="1.2.0-beta.1"
+DEB_VERSION="1.2.0~beta.1"
 
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 
@@ -70,18 +64,18 @@ trap 'rm -rf -- "${TMP}"' EXIT
 make_complete_set() {
     local dir="$1"
     mkdir -p "${dir}"
-    printf 'windows\n' > "${dir}/pulseview-20260831-${REV}-windows-x64.zip"
+    printf 'windows\n' > "${dir}/pulseview-${VERSION}-${REV}-windows-x64.zip"
     printf 'linux appimage\n' > "${dir}/PulseView-x86_64.AppImage"
-    printf 'linux tar\n' > "${dir}/pulseview-20260831-${REV}-linux-x64.tar.gz"
+    printf 'linux tar\n' > "${dir}/pulseview-${VERSION}-${REV}-linux-x64.tar.gz"
     printf 'pi appimage\n' > "${dir}/PulseView-aarch64.AppImage"
-    printf 'pi deb\n' > "${dir}/pulseview-ddp_0.5.0+git${DEB_REV}_arm64.deb"
-    printf 'Source revision: %s\n' "${REV}" > "${dir}/README-AppImage.txt"
-    printf 'Source revision: %s\n' "${REV}" > "${dir}/README-AppImage-aarch64.txt"
+    printf 'pi deb\n' > "${dir}/pulseview-ddp_${DEB_VERSION}+git${DEB_REV}_arm64.deb"
+    printf 'Version: %s\nSource revision: %s\n' "${VERSION}" "${REV}" > "${dir}/README-AppImage.txt"
+    printf 'Version: %s\nSource revision: %s\n' "${VERSION}" "${REV}" > "${dir}/README-AppImage-aarch64.txt"
 }
 
 GOOD="${TMP}/good"
 make_complete_set "${GOOD}"
-bash "${VERIFY}" --revision "${REV}" "${GOOD}"
+bash "${VERIFY}" --revision "${REV}" --version "${VERSION}" "${GOOD}"
 
 [ -f "${GOOD}/SHA256SUMS" ] || fail "complete set did not produce SHA256SUMS"
 [ "$(wc -l < "${GOOD}/SHA256SUMS" | tr -d ' ')" = 5 ] \
@@ -94,7 +88,7 @@ for missing in "${REQUIRED[@]}"; do
     CASE="${TMP}/missing-$(basename "${missing}" | tr '+.' '__')"
     make_complete_set "${CASE}"
     rm -f -- "${CASE}/${missing#\*}"
-    if bash "${VERIFY}" --revision "${REV}" "${CASE}" >/dev/null 2>&1; then
+    if bash "${VERIFY}" --revision "${REV}" --version "${VERSION}" "${CASE}" >/dev/null 2>&1; then
         fail "verifier accepted a set missing ${missing}"
     fi
     [ ! -e "${CASE}/SHA256SUMS" ] \
@@ -103,8 +97,8 @@ done
 
 DUPLICATE="${TMP}/duplicate"
 make_complete_set "${DUPLICATE}"
-printf 'duplicate\n' > "${DUPLICATE}/pulseview-20260901-${REV}-windows-x64.zip"
-if bash "${VERIFY}" --revision "${REV}" "${DUPLICATE}" >/dev/null 2>&1; then
+printf 'duplicate\n' > "${DUPLICATE}/pulseview-1.1.0-${REV}-windows-x64.zip"
+if bash "${VERIFY}" --revision "${REV}" --version "${VERSION}" "${DUPLICATE}" >/dev/null 2>&1; then
     fail "verifier accepted two Windows packages"
 fi
 [ ! -e "${DUPLICATE}/SHA256SUMS" ] \
@@ -112,9 +106,28 @@ fi
 
 WRONG_REV="${TMP}/wrong-revision"
 make_complete_set "${WRONG_REV}"
-printf 'Source revision: stale\n' > "${WRONG_REV}/README-AppImage-aarch64.txt"
-if bash "${VERIFY}" --revision "${REV}" "${WRONG_REV}" >/dev/null 2>&1; then
+printf 'Version: %s\nSource revision: stale\n' "${VERSION}" > "${WRONG_REV}/README-AppImage-aarch64.txt"
+if bash "${VERIFY}" --revision "${REV}" --version "${VERSION}" "${WRONG_REV}" >/dev/null 2>&1; then
     fail "verifier accepted mismatched AppImage provenance"
 fi
 
-printf 'PASS: complete delivery set is five exact same-revision packages with verified hashes\n'
+WRONG_VERSION="${TMP}/wrong-version"
+make_complete_set "${WRONG_VERSION}"
+mv "${WRONG_VERSION}/pulseview-${VERSION}-${REV}-linux-x64.tar.gz" \
+    "${WRONG_VERSION}/pulseview-1.1.0-${REV}-linux-x64.tar.gz"
+if bash "${VERIFY}" --revision "${REV}" --version "${VERSION}" "${WRONG_VERSION}" >/dev/null 2>&1; then
+    fail "verifier accepted a package of another version"
+fi
+
+STALE_README="${TMP}/stale-readme-version"
+make_complete_set "${STALE_README}"
+printf 'Version: 1.1.0\nSource revision: %s\n' "${REV}" > "${STALE_README}/README-AppImage.txt"
+if bash "${VERIFY}" --revision "${REV}" --version "${VERSION}" "${STALE_README}" >/dev/null 2>&1; then
+    fail "verifier accepted an AppImage README of another version"
+fi
+
+if bash "${VERIFY}" --revision "${REV}" --version "1.2" "${GOOD}" >/dev/null 2>&1; then
+    fail "verifier accepted a version that is not SemVer"
+fi
+
+printf 'PASS: complete delivery set is five exact same-version, same-revision packages with verified hashes\n'

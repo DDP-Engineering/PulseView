@@ -1,13 +1,3 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # 2026 PulseView
 
 **PulseView and the sigrok stack, restructured as an agent-developed project.**
@@ -65,8 +55,8 @@ python .agentic/aegis.py status
 ```
 
 Then read [`AGENTS.md`](AGENTS.md), which carries the rules AEGIS does not: the
-repository layout contract, the code style and licence header every new
-first-party file needs, and the changelog convention.
+repository layout contract, the code style and licensing rule, and how changes,
+versions and release notes are recorded.
 
 ## Why a fork, and not a plugin
 
@@ -90,7 +80,7 @@ details, including what is not solved, are in
 | | |
 |---|---|
 | Drivers | 84 - 82 upstream, plus `hantek-dso3062l` and `atk-dl16` |
-| Decoders | 137, including a first-party 100BASE-FX networking stack |
+| Decoders | 137, including a 100BASE-FX networking stack imported from ATK-Logic |
 | Python | CPython 3.13.15, embedded in the Windows build |
 | Deliverables | Windows x86_64 ZIP; Linux x86_64 AppImage and tarball; Raspberry Pi aarch64 AppImage and Debian package |
 
@@ -231,7 +221,9 @@ licence.
 Manufacturer-supplied reference material under `04_HardwareDocu/` is under its
 originator's terms and under neither of the above.
 
-[`LICENSING.md`](LICENSING.md) is the authoritative path-by-path map;
+Licensing is declared once, in [`REUSE.toml`](REUSE.toml); first-party files
+carry no licence header. [`LICENSING.md`](LICENSING.md) explains the
+path-by-path map;
 [`upstreams.lock.toml`](02_Tools/upstream/upstreams.lock.toml) is the provenance
 record. *sigrok* and *PulseView* are the upstream project's names; this is an
 unaffiliated fork, not endorsed by it.

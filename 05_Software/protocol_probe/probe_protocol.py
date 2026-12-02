@@ -1,8 +1,3 @@
-# Copyright (c) 2026 DDP Engineering
-# This software is licensed under the PolyForm Noncommercial License 1.0.0.
-# Commercial use requires a separate commercial license.
-# See the LICENSE-PolyForm.txt file for full license details.
-# SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
 """Test whether the DSO3062L answers libsigrok's hantek-dso protocol.
 
 Status queries only. Nothing here arms a capture, writes calibration,

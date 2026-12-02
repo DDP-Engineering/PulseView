@@ -1,20 +1,27 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # Changelog
 
-All notable changes to this project are documented in this file. It began as a
-Hantek DSO-3062L PulseView integration and now covers two instruments and the
-whole vendored sigrok stack.
+Notable changes to the project. Format: Keep a Changelog; versions: Semantic Versioning, from the
+root `VERSION`. Every version below 1.0.0 is a pre-release. Rules: `01_Documentation/Releases.md`.
+It began as a Hantek DSO-3062L PulseView integration and now covers two instruments and the whole
+vendored sigrok stack. Entries before December 2026 keep their original form.
 
 ## [Unreleased]
+
+### Added
+
+- AEGIS adoption of pulseview, libsigrok and libsigrokdecode: 54 knowledge pages, 483 requirements.
+- `REUSE.toml` declares every path's licence; `VERSION` and SemVer; release notes in `06_SoftwareDocu/release-notes/`.
+- Packages are named `pulseview-<version>-<rev>-*` from `VERSION`; the verifier rejects a set with another version.
+
+### Changed
+
+- The Debian package version is `1:<version>+git<rev>`; epoch 1 lets apt upgrade over the `0.5.0+git` packages.
+- Licence headers removed from 109 first-party files; the 5 builder-recipe inputs keep them until the next image change.
+- `Code_Style.md` rewritten as the rules no tool checks: no banners, section or end-of-file markers in new code.
+
+### Fixed
+
+- README names the 100BASE-FX decoders as imported from ATK-Logic, not first-party.
 
 ### Added - September 2026
 

@@ -1,8 +1,3 @@
-# Copyright (c) 2026 DDP Engineering
-# This software is licensed under the PolyForm Noncommercial License 1.0.0.
-# Commercial use requires a separate commercial license.
-# See the LICENSE-PolyForm.txt file for full license details.
-# SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
 """Find out which 0x16 channel selector actually drives which stream slot.
 
 Byte 5's high nibble is documented as choosing the DAC: 0x10, 0x50, 0x90 and

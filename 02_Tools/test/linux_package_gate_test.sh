@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # REQ-REL-dc0ff39f: a thin Linux package is emitted only after the staged
 # CLI starts and exposes both project drivers. A device-specific --show
 # remains informational because no USB instrument is required on a build host.

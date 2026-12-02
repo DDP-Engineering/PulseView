@@ -1,99 +1,53 @@
-﻿<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
+﻿# Code style
 
-# Code Style
+Only the rules no tool checks. `bash -n` and `py_compile` catch syntax, the tests in
+`02_Tools/test/` check behavior (`bash 02_Tools/test/run_tests.sh`), and the upstream trees bring
+their own style. Write code that an agent can read in as few lines as possible.
 
-## Purpose
+## All code
 
-This document defines the code style, documentation style, and related
-implementation readability rules for AEGIS.
+- Simple, direct code; no speculative abstraction, wrapper layers or options nobody uses.
+- One responsibility per file. Split a file that grows past about 400 lines, so a reader opens only
+  what it needs. Existing upstream files are exempt.
+- Explicit names over comments. A comment says why, never what; no commented-out code.
+- No file banners, license headers, section markers or end-of-file markers in first-party files
+  (`AGENTS.md`, "Code style and license"). Existing markers and Doxygen docstrings in `02_Tools`
+  stay until the file is reworked; new code does not add them.
+- Fail closed at trust boundaries (USB replies, capture files, lock files, manifests, downloads,
+  program output): validate, report a clear error and stop; never guess or continue with partial
+  data.
+- Never write calibration, flash or EEPROM on an instrument. The protocol references in
+  `04_HardwareDocu/<device>/` say which opcodes are safe; leave the others alone.
+- English for identifiers, comments, log messages and test names. Text files use LF; only `*.ps1`,
+  `*.bat` and `*.cmd` use CRLF (`.gitattributes`).
 
-## General Code Style
+## Upstream trees (`05_Software/`)
 
-- Code must be clear, simple, and easily maintainable by a human developer.
-- Prefer small, composable modules.
-- Avoid unnecessary abstraction, wrapper classes, and speculative architecture.
-- Keep implementation sufficiently documented so intent, contracts, and
-  non-obvious logic remain understandable during maintenance.
-- Keep responsibilities separated across parsing, processing, orchestration,
-  export, and UI.
-- Avoid host-specific assumptions in reusable code.
-- Prefer deterministic local configuration and storage paths.
-- Preserve public interfaces unless change is explicitly requested.
+- Code inside an upstream tree follows that tree's style: the Linux kernel style for libsigrok,
+  libsigrokdecode and PulseView C/C++ (each tree's `HACKING`), PEP 8 with single quotes and no
+  double blank lines for decoders.
+- Keep the diff against upstream as small as the change allows, so the tree can still be compared
+  and rebased against its pinned commit (`02_Tools/upstream/upstreams.lock.toml`).
+- A new driver lives in `libsigrok/src/hardware/<name>/` with `api.c`, `protocol.c` and
+  `protocol.h`, like every other driver.
 
-## Python Documentation Style
+## Shell (`02_Tools/`)
 
-For Python source and test files, use a consistent engineering-style header and
-Doxygen-like documentation pattern.
+- Bash only. An entry-point script starts with `set -euo pipefail`; a sourced helper does not.
+- Scripts are run as `bash <script>`, never through the executable bit, and never assume a working
+  directory: they find the repository from `${BASH_SOURCE[0]}`.
+- A test is `02_Tools/test/<name>_test.sh` or `*_smoke.sh`, exits 0 on pass, 77 when it cannot run
+  on this host, anything else on failure. A test that verifies a requirement names its
+  `REQ-...` id in its first comment line.
 
-Required file prologue:
+## Python
 
-1. shebang: `#!/usr/bin/env python3`
-2. encoding line: `# -*- coding: utf-8 -*-`
-3. copyright/license banner using dashed separator lines
-4. module docstring with aligned tags. The following are required:
-   - `@file`
-   - `@brief`
-   - `@details`
-   Optional only when relevant:
-   - `@example`
+- Standard library in `02_Tools`; a script with dependencies declares them in its project's
+  `pyproject.toml` and runs with `uv run` (`protocol_probe`).
+- PEP 8, type hints on functions, one-line module docstring.
+- Write files with `newline="\n"`.
 
-Docstrings carry no authorship or version tags (no `@author`, `@date`, or
-`@version`) at module, function, method, class, or nested-helper level. The
-file-top copyright/license banner is the sole in-file attribution. Versioning
-is project-level only, tracked in the AEGIS payload version and the existing
-changelog.
+## PowerShell
 
-The banner to copy is the GPL one at the top of this file, which is correct for
-almost everywhere. Three paths take the PolyForm banner instead - `.agentic/`,
-`00_Planning/` and `05_Software/protocol_probe/`; copy it from an existing file
-there. Inside the vendored trees under `05_Software/`, use that project's own
-per-file header, not this one. [`LICENSING.md`](../LICENSING.md) is the map, and
-governs if anything disagrees.
-
-Required section markers where meaningful:
-
-- `IMPORTS`
-- `CONSTANTS`
-- `DATA MODELS / TYPEDEFINITIONS`
-- `HELPER FUNCTIONS` or `LOCAL HELPERS`
-- `PUBLIC API` or `EXPORTED FUNCTIONS / PUBLIC API`
-- `END OF FILE`
-
-Function, method, class, and nested-helper docstrings should use Doxygen-like
-tags whenever the callable or type is non-trivial, part of the public API,
-implements important logic, or benefits from an explicit contract.
-
-Required when applicable:
-
-- `@brief`
-- `@param[in]`
-- `@param[out]`
-- `@param[in,out]`
-- `@return`
-
-Use when applicable:
-
-- `@exception`
-- `@note`
-- `@todo`
-- `@retval`
-- `@example`
-
-Guidance:
-
-- trivial one-line helpers may omit docstrings if the intent is already obvious
-- public API functions should normally have docstrings
-- classes should have a class-level docstring
-- nested wrappers and decorator helpers should be documented when they carry
-  non-obvious behavior
-
-Keep these comments concise and engineering-focused. Avoid placeholder prose or
-casual commentary.
+- Only for entry points that run on the Windows host (`check_host.ps1`, `run_tests.ps1`,
+  `build_delivery_set.ps1`); build and packaging logic stays in Bash and runs in WSL or a builder.

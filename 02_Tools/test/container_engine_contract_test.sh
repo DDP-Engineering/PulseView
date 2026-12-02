@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Every entry point that runs a container must obey the same engine selection.
 # build_image.sh, ensure_build_environment.sh, run_in_builder.sh, load_image.sh
 # and save_image_parts.sh have always offered --engine docker|podman; the host

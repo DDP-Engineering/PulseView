@@ -1,18 +1,13 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # Licensing
 
 This repository is **GPL-3.0-or-later by default**. Three paths are exceptions.
-This file is the authoritative map; where a stray file header disagrees with the
-table below, the table governs.
+
+Licensing is declared once, in [`REUSE.toml`](REUSE.toml), and not in file
+headers: first-party files carry no copyright or licence banner. This file
+explains that declaration; the two must agree, and a change to one changes the
+other in the same commit. Files that arrived with their own notice - the
+vendored upstream trees, the decoders imported from ATK-Logic, the AEGIS files
+in `.agentic/` - keep it, and that notice wins over the declaration.
 
 ## The default: GPL-3.0-or-later
 
@@ -35,7 +30,15 @@ LICENSE.txt          the GNU General Public License, version 3
 | `07_Delivery/` | Built packages. Each is a GPL-3.0 combined work; the corresponding source is this repository at the revision named in the package. |
 
 Each vendored upstream keeps its own `COPYING` file, and per-file headers govern
-within those trees. Nothing in this repository relicenses upstream code.
+within those trees. `REUSE.toml` covers only the upstream files without a
+notice of their own, under the licence of their tree's `COPYING`. Where a tree
+mixes GPL-2.0-or-later and GPL-3.0-or-later files, those files are declared
+GPL-3.0-or-later, which grants nothing their authors did not. Nothing in this
+repository relicenses upstream code.
+
+Known gaps in upstream provenance, recorded rather than guessed: PulseView's
+two dark-theme style sheets (QDarkStyleSheet, DarkStyle) and the `__init__.py`
+files of the six imported decoders carry no notice.
 Provenance — upstream URLs, pinned commits and licenses — is recorded in
 [`02_Tools/upstream/upstreams.lock.toml`](02_Tools/upstream/upstreams.lock.toml).
 
@@ -65,7 +68,8 @@ applying to it.
 `04_HardwareDocu/Hantek_DSO3062L/` contains manufacturer-supplied reference
 material — an SDK, a driver package and a product manual — redistributed under
 its originator's terms, not under either license above. It is not ours to
-license and is not part of the GPL work. See
+license and is not part of the GPL work; `REUSE.toml` marks it
+`LicenseRef-Hantek-Vendor-Terms`. See
 [`04_HardwareDocu/README.md`](04_HardwareDocu/README.md).
 
 ## Trademarks

@@ -1,0 +1,40 @@
+schema = 1
+
+id = "REQ-REL-fd92dd04"
+
+title = "Name every delivery package after the product version and reject other versions"
+
+status = "active"
+
+requirement = """
+When a delivery set is verified, the delivery-set verifier shall refuse to create its checksum manifest unless the Windows ZIP, the Linux tarball and the Debian package are named with the product version from the root VERSION file and both AppImage provenance files state that same version.
+"""
+
+verification = "Exercise the verifier with a complete fixture named for a pre-release version and confirm it writes SHA256SUMS; then rename one package to another version, change one AppImage README to another version, and pass a version that is not SemVer, and confirm each set fails."
+
+affected_paths = [
+  "VERSION",
+  "02_Tools/build/product_version.sh",
+  "02_Tools/build/verify_delivery_set.sh",
+  "02_Tools/build/package_windows.sh",
+  "02_Tools/build/build_linux.sh",
+  "02_Tools/build/build_appimage.sh",
+  "02_Tools/build/write_appimage_readme.sh",
+  "02_Tools/build/build_deb.sh",
+]
+
+linked_tests = [
+  "02_Tools/test/delivery_set_test.sh",
+  "02_Tools/test/product_version_test.sh",
+  "02_Tools/test/deb_package_test.sh",
+  "02_Tools/test/appimage_readme_test.sh",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "A package name is the only version a user sees before installing; a set mixing versions is not one release."
+
+created = 2026-12-02
+updated = 2026-12-02

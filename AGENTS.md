@@ -1,13 +1,3 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # Project workflow
 
 Use the repository-local AEGIS workflow for substantive work. Read `.agentic/AGENTS.md` before starting or resuming a task. AEGIS records and guides work; it is advisory and does not replace explicit user approval for Git or publication actions.
@@ -19,16 +9,25 @@ unless the user explicitly requests AEGIS for that work. This exception does
 not apply when the same task also changes implementation, tests, build tools,
 packaging, or delivery artifacts.
 
-## Code style, legal notices, and changelog
+## Changes, versions and release notes
 
-- Read and follow `01_Documentation/Code_Style.md` before creating or editing
-  source code or tests.
-- Use the copyright and license header exactly as it appears at the top of
-  `01_Documentation/Code_Style.md` for every new first-party source, test, and
-  project documentation file, unless a file format cannot support it.
-- Maintain the root `CHANGELOG.md` for notable project changes. Add entries
-  under `## [Unreleased]` by default, using the `Added`, `Changed`, `Fixed`,
-  and `Removed` sections as applicable; follow its existing release format.
+- Every notable change adds one line under `## [Unreleased]` in `CHANGELOG.md`;
+  a change a user can see also adds an entry to
+  `06_SoftwareDocu/release-notes/unreleased.md`. Format, limits and the release
+  procedure: `01_Documentation/Releases.md`. Read only the top of `CHANGELOG.md`.
+- The product version has one source, the root `VERSION` file; change it only
+  when cutting a release. Upstream component versions (PulseView 0.5.0,
+  libsigrok 0.6.0) are not the product version.
+
+## Code style and license
+
+- Read `01_Documentation/Code_Style.md` before writing code; `bash -n`,
+  `py_compile` and the tests in `02_Tools/test/` check the rest.
+- Licensing is declared once in `REUSE.toml`, with the licence texts
+  `LICENSE.txt` (GPL-3.0) and `LICENSE-PolyForm.txt`; `LICENSING.md` explains
+  it. Do not add license or copyright headers to first-party files. Never
+  remove or change the notice of a file that arrived with one (upstream trees,
+  imported decoders, `.agentic/`).
 
 ## Repository layout contract
 

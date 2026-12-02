@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Build synthetic NRZI/4B5B-encoded Ethernet captures for the batch-one
 # networking-stack decode evidence (nrzi -> 4b5b -> ethernet -> arp | ipv4 ->
 # udp, imported from ATK-Logic's Tier A decoder set).

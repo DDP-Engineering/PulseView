@@ -1,0 +1,71 @@
+version = 1
+SPDX-PackageName = "2026 PulseView - sigrok fork for the Hantek DSO-3062L and ALIENTEK ATK-DL16"
+SPDX-PackageSupplier = "DDP Engineering"
+
+# One declaration for the whole repository instead of a header in every file.
+# Files with their own notice (the vendored upstream trees, imported decoders,
+# AEGIS files) keep it: "closest" lets a file's own notice win over this table.
+# LICENSING.md explains why each path is licensed the way it is.
+
+# Default: GPL-3.0-or-later, the licence of the sigrok software this project
+# builds, extends and delivers (02_Tools, documentation, 07_Delivery, ...).
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 DDP Engineering"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Independent works that neither derive from nor link against GPL code.
+[[annotations]]
+path = [".agentic/**", "00_Planning/**", "05_Software/protocol_probe/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 DDP Engineering"
+SPDX-License-Identifier = "LicenseRef-PolyForm-Noncommercial-1.0.0"
+
+# Vendored upstream trees. Per-file notices govern; these lines cover only
+# files without one, under the licence of the tree's own COPYING.
+[[annotations]]
+path = [
+    "05_Software/libsigrok/**",
+    "05_Software/libsigrokdecode/**",
+    "05_Software/pulseview/**",
+    "05_Software/sigrok-cli/**",
+    "05_Software/sigrok-util/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "The sigrok project contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "05_Software/libserialport/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "The libserialport contributors"
+SPDX-License-Identifier = "LGPL-3.0-or-later"
+
+[[annotations]]
+path = "05_Software/libusb/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "The libusb contributors"
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+# This project's own drivers, compiled into libsigrok and part of that work.
+[[annotations]]
+path = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/**",
+    "05_Software/libsigrok/src/hardware/atk-dl16/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 DDP Engineering"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Manufacturer-supplied reference material: neither GPL nor PolyForm, and not
+# ours to license (04_HardwareDocu/README.md).
+[[annotations]]
+path = [
+    "04_HardwareDocu/Hantek_DSO3062L/SDK_3062L/**",
+    "04_HardwareDocu/Hantek_DSO3062L/DSO3062L_Driver.zip",
+    "04_HardwareDocu/Hantek_DSO3062L/DSO3062_Manual.pdf",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Hantek"
+SPDX-License-Identifier = "LicenseRef-Hantek-Vendor-Terms"

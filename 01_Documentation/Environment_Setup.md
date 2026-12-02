@@ -1,13 +1,3 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # Environment setup
 
 How to get from a fresh clone to a build. If you only read one section, read
@@ -337,13 +327,14 @@ capabilities are identical to x86_64.
 
 `build_deb.sh` verifies and extracts `PulseView-aarch64.AppImage` inside the
 arm64 builder, installs that tested payload under `/opt/pulseview-ddp`, and
-creates `07_Delivery/pulseview-ddp_<version>_arm64.deb`. It does not compile a
+creates `07_Delivery/pulseview-ddp_<version>+git<rev>_arm64.deb`, with the
+version and revision read from the AppImage's README. It does not compile a
 second copy of PulseView and the installed application does not need FUSE.
 
 On the Pi, copy the `.deb` there and run:
 
 ```bash
-sudo apt install ./pulseview-ddp_0.5.0+gitREV_arm64.deb
+sudo apt install ./pulseview-ddp_<version>+git<rev>_arm64.deb
 pulseview                    # or choose PulseView from the application menu
 sigrok-cli --version
 ```

@@ -1,13 +1,3 @@
-<!--
-Copyright (c) 2026 DDP Engineering
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-See the LICENSE.txt file for full license details.
-SPDX-License-Identifier: GPL-3.0-or-later
--->
-
 # Build automation status ledger
 
 Current state, and the findings behind it. Most of this file is a record of
@@ -15,6 +5,17 @@ what the toolchain investigation actually cost - the dead patch, the glibmm
 gap, the two traps that burned three bisections. That part is still the
 reason the build works and is kept verbatim; the status around it is
 updated as the build changes.
+
+## Versioned package names - 2026-12-02
+
+`package_windows.sh`, `build_linux.sh`, `build_appimage.sh`, `build_deb.sh`
+and `verify_delivery_set.sh` now name packages from the root `VERSION`
+(`pulseview-<version>-<rev>-*`, Debian `1:<version>+git<rev>`;
+`01_Documentation/Releases.md`). Only fixture coverage exists: the delivery-set,
+Debian-stage, AppImage-README and product-version tests pass. **No package has
+been built with these scripts yet**, so the verified rows below describe the
+earlier date-named packages; the next delivery-set build is the real check,
+including an apt upgrade on the Pi from a `0.5.0+git` package.
 
 ## Builder lifecycle change status - 2026-09-07
 

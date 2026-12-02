@@ -1,8 +1,3 @@
-# Copyright (c) 2026 DDP Engineering
-# This software is licensed under the PolyForm Noncommercial License 1.0.0.
-# Commercial use requires a separate commercial license.
-# See the LICENSE-PolyForm.txt file for full license details.
-# SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
 """Read the DSO3062L's 16 logic-analyzer channels.
 
 Bytes 2 and 3 of every four-byte group in the dsoHTGetData stream are the

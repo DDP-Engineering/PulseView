@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DDP Engineering
-# This program is free software: you can redistribute it and/or modify it
-# under the terms of the GNU General Public License as published by the Free
-# Software Foundation, either version 3 of the License, or (at your option)
-# any later version.
-# See the LICENSE.txt file for full license details.
-# SPDX-License-Identifier: GPL-3.0-or-later
-#
 # Package the staged Windows tree as a delivery zip.
 #
 # build_windows_mxe.sh --stage deliberately stops at 07_Delivery/staging: at
@@ -23,7 +15,7 @@
 #   bash 02_Tools/build/package_windows.sh \
 #       [--stage DIR] [--out DIR] [--rev REV] [--skip-verify]
 #
-# Output: 07_Delivery/pulseview-<date>-<rev>-windows-x64.zip and a .sha256,
+# Output: 07_Delivery/pulseview-<version>-<rev>-windows-x64.zip and a .sha256,
 # matching the naming build_linux.sh uses for its tarball.
 
 set -uo pipefail
@@ -118,7 +110,8 @@ if [[ "${REV}" != *-dirty ]] && ! git -C "${REPO}" diff-index --quiet HEAD -- 2>
 fi
 
 STAGE_NAME="$(basename "${STAGE}")"
-ZIP="${OUT}/pulseview-$(date +%Y%m%d)-${REV}-windows-x64.zip"
+PRODUCT_VERSION="$(bash "${SCRIPT_DIR}/product_version.sh" "${REPO}")"
+ZIP="${OUT}/pulseview-${PRODUCT_VERSION}-${REV}-windows-x64.zip"
 
 # --------------------------------------------------------------------------
 # Package
