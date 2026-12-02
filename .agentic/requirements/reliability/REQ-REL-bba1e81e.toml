@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-REL-bba1e81e"
+
+title = "Configure the Pico with acknowledged commands before streaming"
+
+status = "active"
+
+requirement = """
+When a raspberrypi-pico acquisition starts, the driver shall send each channel's enable state, the sample limit and the sample rate and start streaming only if every command is acknowledged with '*' and the enabled digital channels are contiguous.
+"""
+
+verification = "Manual: with a Pico attached, start a capture with D2 to D5 enabled and see it stream; start one with only D2 and D4 enabled and see it refused; the debug log shows each configuration command followed by its acknowledgement."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/raspberrypi-pico/api.c",
+    "05_Software/libsigrok/src/hardware/raspberrypi-pico/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

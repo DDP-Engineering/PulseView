@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-96249e88"
+
+title = "Report a missing FPGA bitstream by name"
+
+status = "active"
+
+requirement = """
+If a required FPGA bitstream file cannot be opened, then the dreamsourcelab-dslogic, saleae-logic16, saleae-logic-pro and lecroy-logicstudio drivers shall log an error naming the file and fail the device open or configuration commit that needed it.
+"""
+
+verification = "Manual: with a device attached and the firmware search path pointing at a directory without the bitstream, start a capture and see an error naming the bitstream file, a non-zero exit and no data."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic-pro/protocol.c",
+    "05_Software/libsigrok/src/hardware/lecroy-logicstudio/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

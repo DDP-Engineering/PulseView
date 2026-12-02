@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-422e2473"
+
+title = "End FX2-family acquisitions when the device stops delivering data"
+
+status = "active"
+
+requirement = """
+If the device disconnects or more than 64 consecutive bulk transfers complete empty or with an error, then the fx2lafw, dreamsourcelab-dslogic and saleae-logic16 drivers shall cancel the remaining transfers and end the acquisition.
+"""
+
+verification = "Manual: start a continuous capture and unplug the USB cable; sigrok-cli ends by itself within a few seconds and PulseView shows the run stopped."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/protocol.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

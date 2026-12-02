@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-8adceb94"
+
+title = "Forward listed scope settings as the model's SCPI commands"
+
+status = "active"
+
+requirement = """
+When a client sets volts per division, timebase, coupling, trigger source or trigger slope to a value in that key's list, the rigol-ds, hameg-hmo, siglent-sds, yokogawa-dlm and lecroy-xstream drivers shall send the corresponding SCPI command of the matched model's dialect to the instrument.
+"""
+
+verification = "Manual: on a Rigol DS1054Z set CH1 vdiv=200mV with -l 5 and see ':CHAN1:SCAL 0.200' logged and 200 mV/div on the panel; repeat for timebase, coupling=AC and triggerslope=f; on an RTB2004 coupling=DCL sends ':CHAN1:COUP DCL'."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-ds/api.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/api.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/protocol.c",
+    "05_Software/libsigrok/src/hardware/siglent-sds/api.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/api.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/protocol_wrappers.c",
+    "05_Software/libsigrok/src/hardware/lecroy-xstream/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

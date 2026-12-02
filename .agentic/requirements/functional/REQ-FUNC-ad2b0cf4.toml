@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-ad2b0cf4"
+
+title = "Capture from an IPDBG logic analyzer over TCP"
+
+status = "active"
+
+requirement = """
+When the ipdbg-la driver scans with a tcp/<host>/<port> connection, it shall accept only a device that identifies as IDBG, create one channel per reported data bit with a depth of two to the power of the reported address width, and send the trigger masks, values and delay before starting the capture.
+"""
+
+verification = "Manual: run an IPDBG JTAG hub server against an FPGA with the IPDBG logic analyzer core, scan with conn=tcp/localhost/4242, check the channel count against the data width, and capture with a rising-edge trigger on a counter bit."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/ipdbg-la/api.c",
+    "05_Software/libsigrok/src/hardware/ipdbg-la/protocol.c",
+    "05_Software/libsigrok/src/hardware/ipdbg-la/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

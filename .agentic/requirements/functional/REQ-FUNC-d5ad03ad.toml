@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-d5ad03ad"
+
+title = "Program the Kingst PWM generators from frequency and duty cycle"
+
+status = "active"
+
+requirement = """
+When the application sets the enabled state, an output frequency above 0 and up to 20 MHz, or a duty cycle above 0 and up to 100 percent on channel group PWM1 or PWM2, the kingst-la2016 driver shall program that generator with a period of 200 MHz divided by the frequency and a high time of the period multiplied by the duty cycle, disabling the output while the parameters are written.
+"""
+
+verification = "Manual: with a scope on the PWM1 and PWM2 pins, set 1 kHz at 25 percent, 100 kHz at 50 percent and 20 MHz at 50 percent and measure frequency and duty; 0 Hz, 25 MHz and 0 percent are rejected; after close and reopen the outputs resume."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/api.c",
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

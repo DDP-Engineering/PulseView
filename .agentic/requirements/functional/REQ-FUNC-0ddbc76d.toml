@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-0ddbc76d"
+
+title = "Upload firmware to cold Hantek FX2 scopes and reopen them after renumeration"
+
+status = "active"
+
+requirement = """
+When a scan finds a USB device whose vendor and product id match a cold-boot profile, the hantek-dso and hantek-6xxx drivers shall upload that profile's FX2 firmware file and open the device only after it re-enumerates with the profile's firmware vendor and product id, and for hantek-6xxx its device release number, on the same USB port path.
+"""
+
+verification = "Manual: replug a DSO-2090 (04b4:2090) and a 6022BE (04b4:6022), run sigrok-cli -l 4 --driver hantek-dso --scan and --driver hantek-6xxx --scan with the .fw files on the firmware path; the log shows the firmware upload, lsusb then shows 04b5:2090 and 1d50:608e, and --show opens each device."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso/api.c",
+    "05_Software/libsigrok/src/hardware/hantek-dso/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-6xxx/api.c",
+    "05_Software/libsigrok/src/hardware/hantek-6xxx/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

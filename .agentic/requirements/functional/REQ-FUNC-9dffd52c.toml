@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-FUNC-9dffd52c"
+
+title = "Program the vendor analyzer hardware trigger with the capture ratio"
+
+status = "active"
+
+requirement = """
+When an acquisition starts with a single-stage trigger, the kingst-la2016 in buffered mode, hantek-4032l, sysclk-lwla, sysclk-sla5032, zeroplus-logic-cube and ikalogic-scanalogic2 drivers shall program the device's hardware trigger from the session's trigger matches, and every one of them except sysclk-lwla shall size the pre-trigger part of the capture as the capture ratio share of the sample limit.
+"""
+
+verification = "Manual: feed a 1 kHz square into channel 0, set a rising-edge trigger, capture ratio 25 and 10000 samples; the capture starts on the edge with the trigger marker about 2500 samples in (sysclk-lwla starts at the edge); repeat with a level match."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-4032l/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla1016.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla1034.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/protocol.c",
+    "05_Software/libsigrok/src/hardware/zeroplus-logic-cube/analyzer.c",
+    "05_Software/libsigrok/src/hardware/zeroplus-logic-cube/protocol.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-4d185dbe"
+
+title = "Stop SCPI scope acquisitions after the frame limit"
+
+status = "active"
+
+requirement = """
+When the frame limit is set to N greater than zero and an analog acquisition starts, with Live as data source for rigol-ds, the rigol-ds, siglent-sds, lecroy-xstream and gwinstek-gds-800 drivers shall end the acquisition after the Nth frame end packet.
+"""
+
+verification = "Manual: with the calibrator on CH1 and auto trigger, capture with --frames 3 and count three frame end packets before sigrok-cli exits by itself; repeat with 1 and 5 frames and on a Siglent SDS1202X-E, a LeCroy X-Stream scope and a GDS-820."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-ds/protocol.c",
+    "05_Software/libsigrok/src/hardware/siglent-sds/protocol.c",
+    "05_Software/libsigrok/src/hardware/lecroy-xstream/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gds-800/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

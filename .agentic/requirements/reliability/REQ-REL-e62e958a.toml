@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-REL-e62e958a"
+
+title = "End stopped vendor analyzer acquisitions with a single end packet"
+
+status = "active"
+
+requirement = """
+When the application stops a running acquisition, the kingst-la2016, sysclk-lwla and ikalogic-scanalogic2 drivers shall send one end packet and remove their event source so that a further acquisition can start on the still-open device.
+"""
+
+verification = "Manual: arm a trigger that never fires, stop from PulseView and start again, ten times per device and also during data download; the -l 5 log shows exactly one end per run and no USB errors."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/kingst-la2016/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/protocol.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/api.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

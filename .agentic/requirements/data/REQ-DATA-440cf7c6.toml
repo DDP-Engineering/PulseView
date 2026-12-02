@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-DATA-440cf7c6"
+
+title = "Map logic channels to sample bits in FX2-family captures"
+
+status = "active"
+
+requirement = """
+The fx2lafw, dreamsourcelab-dslogic, saleae-logic16, saleae-logic-pro, greatfet, microchip-pickit2 and lecroy-logicstudio drivers shall deliver logic packets whose unit size holds the highest-indexed enabled logic channel, with bit N of each sample carrying logic channel N.
+"""
+
+verification = "Manual: tie only channel 9 (channel 2 on pickit2) to a 1 kHz signal and the others to ground, capture 1000 samples as binary, and see a 2-byte unit (1 byte on pickit2) with only bit 9 (bit 2) toggling."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/protocol.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic-pro/protocol.c",
+    "05_Software/libsigrok/src/hardware/greatfet/protocol.c",
+    "05_Software/libsigrok/src/hardware/microchip-pickit2/protocol.c",
+    "05_Software/libsigrok/src/hardware/lecroy-logicstudio/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

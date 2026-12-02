@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-c9738ab0"
+
+title = "Identify sigrok-pico firmware and create its reported channels"
+
+status = "active"
+
+requirement = """
+When scanned with a connection, the raspberrypi-pico driver shall create a device only if the reply to the identify command matches SRPICO,A<xx><y>D<zz>,02, with xx analog channels named from A0 and zz logic channels named from D2.
+"""
+
+verification = "Manual: flash sigrok-pico firmware to a Raspberry Pi Pico, run sigrok-cli --driver raspberrypi-pico:conn=/dev/ttyACM0 --scan --show and compare channel names and counts with the identify reply in the debug log."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/raspberrypi-pico/api.c",
+    "05_Software/libsigrok/src/hardware/raspberrypi-pico/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

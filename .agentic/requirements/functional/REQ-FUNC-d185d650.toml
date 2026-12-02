@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-d185d650"
+
+title = "End FX2-family acquisitions at the sample limit"
+
+status = "active"
+
+requirement = """
+When a non-zero sample limit is configured, the fx2lafw, dreamsourcelab-dslogic, saleae-logic16, greatfet and microchip-pickit2 drivers shall deliver no more logic samples than the limit, per frame for fx2lafw, and then end the acquisition.
+"""
+
+verification = "Manual: capture --samples 10000 -O binary from a device fed by a function generator and see a file of 10000 times the unit size with sigrok-cli exiting by itself; for pickit2 use 500 samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/protocol.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/protocol.c",
+    "05_Software/libsigrok/src/hardware/greatfet/protocol.c",
+    "05_Software/libsigrok/src/hardware/microchip-pickit2/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

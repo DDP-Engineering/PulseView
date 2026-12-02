@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-f058128c"
+
+title = "Frame captures and honour the frame limit on the Hantek DSO and Hung-Chang scopes"
+
+status = "active"
+
+requirement = """
+When the frame limit is set to N greater than zero, the hantek-dso and hung-chang-dso-2100 drivers shall enclose every captured frame in frame begin and frame end packets and end the acquisition after the Nth frame.
+"""
+
+verification = "Manual: on each scope, capture a 1 kHz square with --frames 3 and a packet dump; see exactly three frame begin and end pairs followed by the end packet."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso/api.c",
+    "05_Software/libsigrok/src/hardware/hung-chang-dso-2100/protocol.c",
+    "05_Software/libsigrok/src/hardware/hung-chang-dso-2100/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

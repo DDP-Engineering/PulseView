@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-FUNC-e20ca167"
+
+title = "Load vendor analyzer firmware and bitstreams from resource files"
+
+status = "active"
+
+requirement = """
+When a device's MCU firmware or FPGA configuration is not already active at scan or open, the kingst-la2016, sysclk-lwla and sysclk-sla5032 drivers shall upload the named firmware resource before any acquisition and, if the file is missing, log an error and fail the scan or open.
+"""
+
+verification = "Manual: power-cycle each device, rename its firmware or bitstream file, scan with -l 4 and see the resource error and no usable device; restore the file and complete a 1 MHz capture."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/kingst-la2016/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla1016.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla1034.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/protocol.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

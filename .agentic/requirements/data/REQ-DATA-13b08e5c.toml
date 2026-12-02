@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-DATA-13b08e5c"
+
+title = "Scale scope waveform codes with the instrument-reported scale and offset"
+
+status = "active"
+
+requirement = """
+When an analog waveform block is received, the rigol-ds, siglent-sds, yokogawa-dlm, lecroy-xstream and gwinstek-gds-800 drivers shall emit analog samples in volts computed from the raw codes using the vertical scale and offset that the instrument reported.
+"""
+
+verification = "Manual: feed +1.000 V DC into CH1 of a Rigol DS1054Z at 500 mV/div, capture one frame and see 1.00 V within one code step; repeat at 200 mV/div with -0.5 V offset and on a GDS-820 over serial."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-ds/protocol.c",
+    "05_Software/libsigrok/src/hardware/siglent-sds/protocol.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/protocol.c",
+    "05_Software/libsigrok/src/hardware/lecroy-xstream/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gds-800/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

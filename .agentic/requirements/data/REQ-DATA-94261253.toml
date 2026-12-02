@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-DATA-94261253"
+
+title = "Order pre-trigger data, trigger packet and post-trigger data"
+
+status = "active"
+
+requirement = """
+When a trigger is configured and fires, the fx2lafw, saleae-logic16, dreamsourcelab-dslogic and lecroy-logicstudio drivers shall send the pre-trigger logic data sized by the capture ratio, then one trigger packet, then the post-trigger logic data.
+"""
+
+verification = "Manual: feed a 1 kHz square to channel 0 and capture 10000 samples with captureratio=20 and trigger 0=r; the trigger marker appears after about 2000 samples followed by a rising edge on channel 0."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/protocol.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/lecroy-logicstudio/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

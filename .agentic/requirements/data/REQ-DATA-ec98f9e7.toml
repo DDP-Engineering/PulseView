@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-ec98f9e7"
+
+title = "Deliver the USBee AX analog channel in volts"
+
+status = "active"
+
+requirement = """
+While analog channel A0 of an fx2lafw USBee AX profile is enabled, the fx2lafw driver shall deliver one analog value in volts per logic sample, computed as the raw value minus 128 divided by 12.8.
+"""
+
+verification = "Manual: apply +5.0 V DC to A0 of a USBee AX clone, capture 1000 samples of A0 and D0, and see readings of about 5 V within 0.1 V with as many analog as logic samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/protocol.c",
+    "05_Software/libsigrok/src/hardware/fx2lafw/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

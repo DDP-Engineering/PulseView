@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-PLAT-db423054"
+
+title = "Upload FX2 firmware and wait for the analyzer to re-enumerate"
+
+status = "active"
+
+requirement = """
+When a supported device is found without its FX2 firmware, the fx2lafw, dreamsourcelab-dslogic, saleae-logic16 and lecroy-logicstudio drivers shall upload the profile's FX2 firmware during scan and, on open, wait up to 3000 ms for the device to re-enumerate on the same physical port.
+"""
+
+verification = "Manual: power-cycle an unflashed Cypress FX2 board (04b4:8613) or a LogicStudio16 (05ff:a001), capture 1000 samples with -l 4 and see the firmware upload, the device coming back within 3000 ms and a successful capture; unplugging during the wait makes open fail."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/api.c",
+    "05_Software/libsigrok/src/hardware/fx2lafw/protocol.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/api.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/api.c",
+    "05_Software/libsigrok/src/hardware/lecroy-logicstudio/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

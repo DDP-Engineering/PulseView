@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-8fbc6cae"
+
+title = "Identify FTDI-based logic analyzers by their USB identity"
+
+status = "active"
+
+requirement = """
+When a scan runs, the asix-sigma, chronovu-la, ftdi-la, ikalogic-scanaplus and pipistrello-ols drivers shall report a device only for their known USB vendor and product ids together with the required serial prefix, product string or description of each device family.
+"""
+
+verification = "Manual: attach each analyzer in turn plus an unrelated FTDI cable and run sigrok-cli -d <id> --scan; each analyzer is listed once with its model and the unrelated cable is not listed by chronovu-la, ikalogic-scanaplus or p-ols."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/asix-sigma/api.c",
+    "05_Software/libsigrok/src/hardware/asix-sigma/protocol.h",
+    "05_Software/libsigrok/src/hardware/chronovu-la/api.c",
+    "05_Software/libsigrok/src/hardware/ftdi-la/api.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanaplus/api.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/api.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

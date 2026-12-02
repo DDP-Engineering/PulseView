@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-df3bacf5"
+
+title = "Probe SUMP analyzers and program their divider and trigger stages"
+
+status = "active"
+
+requirement = """
+When the openbench-logic-sniffer driver probes its serial port or the pipistrello-ols driver probes its FTDI interface, the driver shall reset the device, accept only a 1SLO or 1ALS identification, take name, probe count, memory and maximum rate from the metadata reply, and program the sample rate divider and up to four trigger stages from the session settings.
+"""
+
+verification = "Manual: connect an Open Bench Logic Sniffer and a Pipistrello, scan with -l 5 and check the identification and metadata log lines; capture a 1 MHz square at 3 MHz and see the adjusted rate reported; a level trigger on stage 0 places the marker at the capture ratio."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/openbench-logic-sniffer/api.c",
+    "05_Software/libsigrok/src/hardware/openbench-logic-sniffer/protocol.c",
+    "05_Software/libsigrok/src/hardware/openbench-logic-sniffer/protocol.h",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/api.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/protocol.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

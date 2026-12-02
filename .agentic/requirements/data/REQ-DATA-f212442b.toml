@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-DATA-f212442b"
+
+title = "Convert Hantek FX2 scope samples to volts from the volts-per-division range"
+
+status = "active"
+
+requirement = """
+While acquiring, the hantek-dso and hantek-6xxx drivers shall emit each enabled channel's 8-bit sample as an analog value in volts equal to the raw value multiplied by R/255 minus R/2, where R is the channel's volts per division multiplied by 8 for hantek-dso and by 10 for hantek-6xxx.
+"""
+
+verification = "Manual: feed a 1.000 V DC reference into CH1 of a DSO-2090 and of a 6022BE at 500 mV/div DC coupling, capture 1000 samples, and see a mean of 1.0 V within one step of R/255 and about 0 V with the input grounded."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso/api.c",
+    "05_Software/libsigrok/src/hardware/hantek-6xxx/api.c",
+    "05_Software/libsigrok/src/hardware/hantek-6xxx/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-DATA-1b04ca44"
+
+title = "Report scope timebase and volts per division as read from the instrument"
+
+status = "active"
+
+requirement = """
+When a device is opened, the rigol-ds, hameg-hmo, siglent-sds, yokogawa-dlm and lecroy-xstream drivers shall report through config_get the timebase and per-channel volts per division that the instrument returned at open.
+"""
+
+verification = "Manual: set 2 ms/div and CH1 500 mV/div on a Rigol DS2072A front panel, then --get timebase and --channel-group CH1 --get vdiv print 2 ms and 500 mV; repeat on a LeCroy WaveSurfer and a Yokogawa DLM2024."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-ds/protocol.c",
+    "05_Software/libsigrok/src/hardware/rigol-ds/api.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/protocol.c",
+    "05_Software/libsigrok/src/hardware/siglent-sds/protocol.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/protocol.c",
+    "05_Software/libsigrok/src/hardware/lecroy-xstream/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

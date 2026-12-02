@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-SEC-9d9888b4"
+
+title = "Run the Omega RTM CLI without a shell and decode its stream"
+
+status = "active"
+
+requirement = """
+When an asix-omega-rtm-cli acquisition starts, the driver shall start the executable named by OMEGARTMCLI, or omegartmcli from PATH, through GLib spawn with an argument vector and no shell, decode its output at a fixed 200 MHz, and close the child's input and output when the acquisition stops.
+"""
+
+verification = "Manual: with the vendor tool installed and an OMEGA attached, capture 100 ms with conn=sn=03xxxx and see 20 million samples at 200 MHz; after stop the tool process has exited; a wrapper script shows the serial passed as a single argument."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/asix-omega-rtm-cli/api.c",
+    "05_Software/libsigrok/src/hardware/asix-omega-rtm-cli/protocol.c",
+    "05_Software/libsigrok/src/hardware/asix-omega-rtm-cli/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

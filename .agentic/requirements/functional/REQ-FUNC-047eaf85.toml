@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-047eaf85"
+
+title = "Expose the channels and trigger sources of the matched scope model"
+
+status = "active"
+
+requirement = """
+When a device is created for a matched model, the rigol-ds, hameg-hmo, siglent-sds and yokogawa-dlm drivers shall expose exactly the analog channels, logic channels and trigger sources declared for that model's table entry.
+"""
+
+verification = "Manual: run --show against a Rigol DS1054Z (CH1 to CH4, no logic channels) and an MSO1104Z (also D0 to D15 in group LA and in the trigger source list); repeat on a Hameg HMO1002 (two analog channels and POD1 with D0 to D7)."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-ds/api.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/protocol.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/api.c",
+    "05_Software/libsigrok/src/hardware/siglent-sds/api.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/protocol.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-91190638"
+
+title = "End FTDI, serial and network analyzer acquisitions at the configured limit"
+
+status = "active"
+
+requirement = """
+When a sample limit, or a time limit where the driver supports one, is configured, the asix-sigma, ftdi-la, ikalogic-scanaplus, asix-omega-rtm-cli, beaglelogic, openbench-logic-sniffer and pipistrello-ols drivers shall stop acquiring once the limit is reached and end the data stream.
+"""
+
+verification = "Manual: per device, capture with --samples 100000 and then --time 100; the capture ends by itself with a sample count close to the limit and the session terminates."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/asix-sigma/protocol.c",
+    "05_Software/libsigrok/src/hardware/ftdi-la/protocol.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanaplus/protocol.c",
+    "05_Software/libsigrok/src/hardware/asix-omega-rtm-cli/protocol.c",
+    "05_Software/libsigrok/src/hardware/beaglelogic/protocol.c",
+    "05_Software/libsigrok/src/hardware/openbench-logic-sniffer/protocol.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

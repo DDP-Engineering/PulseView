@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-dc001386"
+
+title = "Identify vendor-protocol logic analyzers by their USB ids"
+
+status = "active"
+
+requirement = """
+When the application scans for devices, the kingst-la2016, hantek-4032l, sysclk-lwla, sysclk-sla5032, zeroplus-logic-cube and ikalogic-scanalogic2 drivers shall create a device instance only for a USB device whose vendor and product id are in the driver's supported list, with kingst-la2016 taking the model from the device's EEPROM identification.
+"""
+
+verification = "Manual: run sigrok-cli -d <driver> --scan with the device attached and then with only an unrelated USB device attached; exactly one instance with the right model appears in the first case and none in the second; kingst-la2016 logs the detected model."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/api.c",
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-4032l/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/api.c",
+    "05_Software/libsigrok/src/hardware/zeroplus-logic-cube/api.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

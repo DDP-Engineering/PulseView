@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-DATA-6ffe7f0d"
+
+title = "Deliver MSO scope logic channels as logic packets"
+
+status = "active"
+
+requirement = """
+When an acquisition includes enabled logic channels of a model with digital inputs, the rigol-ds, hameg-hmo, siglent-sds and yokogawa-dlm drivers shall deliver those channels' samples as logic packets within the frame.
+"""
+
+verification = "Manual: connect D0 of a Rigol MSO1104Z to its 1 kHz compensation output, capture one frame of D0 and see a logic packet between frame begin and end with bits toggling at 1 kHz; repeat on an HMO1002 and a DLM2024."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-ds/protocol.c",
+    "05_Software/libsigrok/src/hardware/rigol-ds/api.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/protocol.c",
+    "05_Software/libsigrok/src/hardware/hameg-hmo/api.c",
+    "05_Software/libsigrok/src/hardware/siglent-sds/protocol.c",
+    "05_Software/libsigrok/src/hardware/yokogawa-dlm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

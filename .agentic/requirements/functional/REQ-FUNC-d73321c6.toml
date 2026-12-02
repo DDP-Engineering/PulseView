@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-d73321c6"
+
+title = "Accept only published sample rates on vendor analyzers"
+
+status = "active"
+
+requirement = """
+When the application sets a sample rate, the hantek-4032l, sysclk-sla5032 and ikalogic-scanalogic2 drivers shall reject any value absent from the sample rate list the driver publishes, and the sysclk-lwla driver shall reject any value outside its published range.
+"""
+
+verification = "Manual: with each device open, set one listed rate, one unlisted rate inside the range and one rate above the maximum; the listed rate is used in a capture of a 1 kHz reference, the others are rejected except that sysclk-lwla accepts in-range values."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-4032l/api.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/api.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/protocol.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

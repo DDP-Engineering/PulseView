@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-6064693b"
+
+title = "End vendor analyzer acquisitions at the sample or time limit"
+
+status = "active"
+
+requirement = """
+While an acquisition runs, the kingst-la2016, hantek-4032l, sysclk-lwla, sysclk-sla5032, zeroplus-logic-cube and ikalogic-scanalogic2 drivers shall end the acquisition once the configured sample limit, rounded up to the device's capture granularity, has been delivered, and the kingst-la2016 and sysclk-lwla drivers shall also end it when the configured time limit has elapsed.
+"""
+
+verification = "Manual: capture with --samples 10000 on each device and count the delivered samples against the rounded limit; on kingst-la2016 and sysclk-lwla also capture with --time 500 and check the elapsed time and the end packet in the -l 5 log."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-4032l/protocol.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/protocol.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/protocol.c",
+    "05_Software/libsigrok/src/hardware/zeroplus-logic-cube/api.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-FUNC-c32b7521"
+
+title = "Restrict FTDI, serial and network analyzer sample rates to the hardware set"
+
+status = "active"
+
+requirement = """
+When a sample rate is set, the asix-sigma, chronovu-la, ikalogic-scanaplus, ftdi-la, openbench-logic-sniffer and pipistrello-ols drivers shall accept only rates their hardware can produce, mapping in-range rates to the device's divider steps where the driver supports that, and reject other values with an error.
+"""
+
+verification = "Manual: per device, set one listed rate (accepted), one off-grid in-range rate (adjusted rate reported for asix-sigma and the SUMP drivers, rejected by chronovu-la) and one out-of-range rate (rejected)."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/asix-sigma/api.c",
+    "05_Software/libsigrok/src/hardware/asix-sigma/protocol.c",
+    "05_Software/libsigrok/src/hardware/chronovu-la/api.c",
+    "05_Software/libsigrok/src/hardware/chronovu-la/protocol.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanaplus/api.c",
+    "05_Software/libsigrok/src/hardware/ftdi-la/api.c",
+    "05_Software/libsigrok/src/hardware/openbench-logic-sniffer/api.c",
+    "05_Software/libsigrok/src/hardware/openbench-logic-sniffer/protocol.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/api.c",
+    "05_Software/libsigrok/src/hardware/pipistrello-ols/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

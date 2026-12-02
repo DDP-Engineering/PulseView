@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-650e49d4"
+
+title = "Select the BeagleLogic local or TCP transport from the connection"
+
+status = "active"
+
+requirement = """
+When the beaglelogic driver scans without a connection it shall report a device only if /dev/beaglelogic exists and use the kernel interface, and when the connection is tcp/<host>/<port> it shall use the TCP command interface of a server whose version reply starts with BeagleLogic.
+"""
+
+verification = "Manual: on a BeagleBone with the beaglelogic module, scan and capture one million samples locally; from a PC scan with conn=tcp/<board-ip>/5555 against the BeagleLogic TCP server and capture again; an unreachable host yields no device."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/beaglelogic/api.c",
+    "05_Software/libsigrok/src/hardware/beaglelogic/beaglelogic.h",
+    "05_Software/libsigrok/src/hardware/beaglelogic/beaglelogic_native.c",
+    "05_Software/libsigrok/src/hardware/beaglelogic/beaglelogic_tcp.c",
+    "05_Software/libsigrok/src/hardware/beaglelogic/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-215d9650"
+
+title = "Identify FX2-family logic analyzers by their USB id tables"
+
+status = "active"
+
+requirement = """
+When scanning, the fx2lafw, dreamsourcelab-dslogic, saleae-logic16, saleae-logic-pro and lecroy-logicstudio drivers shall create a device instance only for a USB device whose vendor and product id appear in that driver's supported-device table and that matches any given connection filter.
+"""
+
+verification = "Manual: with one supported device (for example a Saleae Logic clone 0925:3881) and one unsupported USB device attached, run sigrok-cli --scan and see only the supported device; with -d fx2lafw:conn=<bus>.<addr> of the other port nothing is listed."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/api.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/api.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic16/api.c",
+    "05_Software/libsigrok/src/hardware/saleae-logic-pro/api.c",
+    "05_Software/libsigrok/src/hardware/lecroy-logicstudio/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

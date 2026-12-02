@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-DATA-95ccc0a0"
+
+title = "Decode vendor analyzer data into logic samples in channel order"
+
+status = "active"
+
+requirement = """
+When capture data is received, the kingst-la2016, hantek-4032l, sysclk-lwla, sysclk-sla5032, zeroplus-logic-cube and ikalogic-scanalogic2 drivers shall convert the device's data format into logic samples in which bit n carries channel n.
+"""
+
+verification = "Manual: drive a binary counter onto all channels and capture; each channel n toggles at half the frequency of channel n-1; repeat on sysclk-lwla1016 with RLE on and off and on kingst-la2016 in continuous mode."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/kingst-la2016/protocol.c",
+    "05_Software/libsigrok/src/hardware/hantek-4032l/protocol.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla1016.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/lwla1034.c",
+    "05_Software/libsigrok/src/hardware/sysclk-lwla/protocol.c",
+    "05_Software/libsigrok/src/hardware/sysclk-sla5032/protocol.c",
+    "05_Software/libsigrok/src/hardware/zeroplus-logic-cube/api.c",
+    "05_Software/libsigrok/src/hardware/ikalogic-scanalogic2/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-DATA-fbd1de0d"
+
+title = "Capture combined analog and logic samples from the MSO19"
+
+status = "active"
+
+requirement = """
+When an MSO19 acquisition reaches the data-ready state, the link-mso19 driver shall emit 1024 samples as one analog channel in volts and eight logic channels, with a trigger packet between the pre-trigger and post-trigger samples when the trigger position is not negative.
+"""
+
+verification = "Manual: connect a 1 kHz 3.3 V square to the DSO probe and logic line 0, set a rising DSO trigger at position 0.5, capture 1024 samples, and see 1024 analog and logic samples, a trigger near sample 512 and levels of about 0 V and 3.3 V."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/link-mso19/api.c",
+    "05_Software/libsigrok/src/hardware/link-mso19/protocol.c",
+    "05_Software/libsigrok/src/hardware/link-mso19/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

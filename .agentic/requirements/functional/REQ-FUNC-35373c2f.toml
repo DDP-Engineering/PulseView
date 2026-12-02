@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-35373c2f"
+
+title = "Restrict FX2-family sample rates to the driver's table"
+
+status = "active"
+
+requirement = """
+When a client sets a sample rate absent from the driver's sample rate table, the fx2lafw, dreamsourcelab-dslogic, microchip-pickit2 and lecroy-logicstudio drivers shall reject the request with an error and keep the previous sample rate.
+"""
+
+verification = "Manual: with a device open, set samplerate=7k and see an error with the previous rate still reported by --get samplerate; a listed rate is accepted."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/fx2lafw/api.c",
+    "05_Software/libsigrok/src/hardware/dreamsourcelab-dslogic/api.c",
+    "05_Software/libsigrok/src/hardware/microchip-pickit2/api.c",
+    "05_Software/libsigrok/src/hardware/lecroy-logicstudio/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
