@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-702130cb"
+
+title = "Create and destroy acquisition sessions"
+
+status = "active"
+
+requirement = """
+When sr_session_new() is called with a non-NULL output pointer, libsigrok shall return SR_OK and store a newly allocated session distinct from every other live session, which sr_session_destroy() releases with SR_OK; a NULL output pointer or a NULL session passed to destroy yields a result other than SR_OK.
+"""
+
+verification = "Create three sessions and observe SR_OK with distinct non-NULL pointers; destroy each with SR_OK; sr_session_new(ctx, NULL) and sr_session_destroy(NULL) do not return SR_OK."
+
+affected_paths = [
+    "05_Software/libsigrok/src/session.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/session.c::test_session_new",
+    "05_Software/libsigrok/tests/session.c::test_session_new_bogus",
+    "05_Software/libsigrok/tests/session.c::test_session_new_multiple",
+    "05_Software/libsigrok/tests/session.c::test_session_destroy",
+    "05_Software/libsigrok/tests/session.c::test_session_destroy_bogus",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

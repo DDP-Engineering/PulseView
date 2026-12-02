@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-bb10358d"
+
+title = "Write Value Change Dump headers and value changes"
+
+status = "active"
+
+requirement = """
+When the VCD output receives its first data packet for a device with a non-zero samplerate, it shall emit a header whose timescale is the inverse of the smallest power of ten not below the samplerate, raised by up to two further decades until the samplerate divides it, with one 1-bit wire variable per enabled logic channel and one 64-bit real variable per enabled analog channel, and shall then emit timestamped value changes starting with every channel's value at time zero.
+"""
+
+verification = "Export a demo capture at 1 MHz and observe '$timescale 1 us $end', one $var line per enabled channel, a '#0' record with all channels and a final timestamp equal to the sample count."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/vcd.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

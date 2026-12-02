@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-fda7842c"
+
+title = "Refuse input instances with mistyped or undeclared options"
+
+status = "active"
+
+requirement = """
+If sr_input_new() receives, for a module that declares options, an option value whose type differs from the declared default or an option key the module does not declare, or the module's init fails, then libsigrok shall return NULL.
+"""
+
+verification = "Create a binary input instance with samplerate given as int32, and with a key 'bogus'; both calls return NULL."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/input.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-608a1363"
+
+title = "Signal when a software acquisition limit is reached"
+
+status = "active"
+
+requirement = """
+When a non-zero sample or frame limit has been met by the counts accumulated since sr_sw_limits_acquisition_start(), or a non-zero time limit has elapsed since that call, sr_sw_limits_check() shall return TRUE.
+"""
+
+verification = "Set limit_samples to N, record N-1 samples (check is FALSE) and then one more (check is TRUE); repeat for frames; with a 1 ms time limit, check is TRUE after waiting longer than 1 ms; with all limits zero, check stays FALSE."
+
+affected_paths = [
+    "05_Software/libsigrok/src/sw_limits.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

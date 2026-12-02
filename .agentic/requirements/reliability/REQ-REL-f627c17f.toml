@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-f627c17f"
+
+title = "Batch samples in feed queues and send them at capacity or on flush"
+
+status = "active"
+
+requirement = """
+While samples are submitted to a logic or analog feed queue, libsigrok shall send one packet each time the queue's allocated sample count is reached and one packet on an explicit flush, trigger, quantity or unit change, or scale change when the queue holds samples, and shall send nothing when the queue is empty.
+"""
+
+verification = "With a capacity-4 logic queue, submit 10 samples and observe packets of 4 and 4 samples, then flush and observe 2; a second flush sends nothing."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/feed_queue.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

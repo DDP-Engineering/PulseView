@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-fc97e338"
+
+title = "Write WAV files as interleaved float samples"
+
+status = "active"
+
+requirement = """
+When the WAV output receives its first analog packet, it shall emit a RIFF/WAVE header with IEEE float format, one channel per enabled analog channel, the device samplerate and 32 bits per sample, and then emit the samples interleaved as little-endian float32 values divided by the scale option when it is not 1.0.
+"""
+
+verification = "Export one enabled analog channel at a known samplerate, compare the 44-byte header and decode the float samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/wav.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

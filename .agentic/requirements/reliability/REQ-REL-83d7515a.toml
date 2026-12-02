@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-83d7515a"
+
+title = "Refuse scans on uninitialized drivers or with invalid scan options"
+
+status = "active"
+
+requirement = """
+If sr_driver_scan() is called for a driver that has not been initialized, or with an option whose key the driver does not publish in SR_CONF_SCAN_OPTIONS or whose value type does not match the key's datatype, then libsigrok shall return NULL without calling the driver's scan callback.
+"""
+
+verification = "Scan a driver before sr_driver_init(), then scan an initialized driver with an unpublished key and with a mistyped value; each scan returns NULL and the driver scan callback is not entered."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hwdriver.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

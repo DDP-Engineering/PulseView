@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-c3294045"
+
+title = "Detect sigrok protocol data value files"
+
+status = "active"
+
+requirement = """
+When the input header begins, after an optional UTF-8 byte order mark, with the line '# -- sigrok protocol data values file --', the protocoldata input module shall accept the data with confidence 1.
+"""
+
+verification = "Call sr_input_scan_buffer() on a buffer holding the magic line and a header section, once with and once without a byte order mark, and observe the protocoldata module."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/protocoldata.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

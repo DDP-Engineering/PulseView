@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-e701c61a"
+
+title = "Format samplerate, period and voltage strings with SI units"
+
+status = "active"
+
+requirement = """
+When sr_samplerate_string(), sr_period_string() or sr_voltage_string() is called, libsigrok shall return a newly allocated string that uses the SI prefix keeping the integer part below 1000 without trailing fractional zeros for samplerates, the ps, ns, us, ms or s unit for periods, and mV or V for voltages.
+"""
+
+verification = "1234 Hz renders as '1.234 kHz', 441050000000 Hz as '441.05 GHz', the period 1/72 s as '13.889 ms', 1/5000000000 s as '200 ps', 200/1000 V as '200 mV' and 1/388 V as '0.00257732 V'."
+
+affected_paths = [
+    "05_Software/libsigrok/src/strutil.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/strutil.c::test_hz",
+    "05_Software/libsigrok/tests/strutil.c::test_khz",
+    "05_Software/libsigrok/tests/strutil.c::test_mhz",
+    "05_Software/libsigrok/tests/strutil.c::test_ghz",
+    "05_Software/libsigrok/tests/strutil.c::test_hz_period",
+    "05_Software/libsigrok/tests/strutil.c::test_ghz_period",
+    "05_Software/libsigrok/tests/strutil.c::test_volt",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

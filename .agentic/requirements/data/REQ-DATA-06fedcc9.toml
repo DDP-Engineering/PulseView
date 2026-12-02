@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-06fedcc9"
+
+title = "Validate configuration keys against published capabilities"
+
+status = "active"
+
+requirement = """
+When sr_config_get(), sr_config_set() or sr_config_list() is called for a key other than SR_CONF_SCAN_OPTIONS or SR_CONF_DEVICE_OPTIONS, libsigrok shall return SR_ERR_ARG unless the key is a known configuration key that the driver publishes in SR_CONF_DEVICE_OPTIONS with the GET, SET or LIST capability bit matching the operation.
+"""
+
+verification = "On the demo driver, request an unknown key, an unpublished key and a published key lacking the operation's capability bit; each returns SR_ERR_ARG, while a published key with the bit reaches the driver callback."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hwdriver.c",
+    "05_Software/libsigrok/include/libsigrok/libsigrok.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

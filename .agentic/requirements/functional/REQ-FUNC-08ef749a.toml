@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-08ef749a"
+
+title = "Create and destroy independent libsigrok contexts"
+
+status = "active"
+
+requirement = """
+When sr_init() is given a valid context pointer, libsigrok shall return SR_OK with a new context that sr_exit() accepts with SR_OK, independently of other live contexts and of the order in which contexts are exited.
+"""
+
+verification = "Create one, two and three contexts with sr_init() and exit them with sr_exit() in forward and reverse order; every call returns SR_OK."
+
+affected_paths = [
+    "05_Software/libsigrok/src/backend.c",
+    "05_Software/libsigrok/src/drivers.c",
+    "05_Software/libsigrok/src/hwdriver.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/core.c::test_init_exit",
+    "05_Software/libsigrok/tests/core.c::test_init_exit_2",
+    "05_Software/libsigrok/tests/core.c::test_init_exit_2_reverse",
+    "05_Software/libsigrok/tests/core.c::test_init_exit_3",
+    "05_Software/libsigrok/tests/core.c::test_init_exit_3_reverse",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

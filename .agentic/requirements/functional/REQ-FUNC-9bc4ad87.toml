@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-9bc4ad87"
+
+title = "Auto-detect the input format by best confidence"
+
+status = "active"
+
+requirement = """
+When sr_input_scan_buffer() or sr_input_scan_file() is called, libsigrok shall create an instance of the input module that declares detection metadata, has all of its required metadata available, accepts the data in its format_match callback and reports the lowest confidence value, with the module registered earlier winning a tie, and shall return an error when no module matches.
+"""
+
+verification = "Scan buffers starting with a RIFF/WAVE header, a VCD '$date ... $end' section and binary-digit CSV text, and observe the wav, vcd and csv modules; scan random bytes and observe an error with no instance."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/input.c",
+    "05_Software/libsigrok/src/input/wav.c",
+    "05_Software/libsigrok/src/input/vcd.c",
+    "05_Software/libsigrok/src/input/csv.c",
+    "05_Software/libsigrok/src/input/chronovu_la8.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

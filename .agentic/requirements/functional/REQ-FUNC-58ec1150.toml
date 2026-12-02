@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-58ec1150"
+
+title = "Range-check and apply the log level"
+
+status = "active"
+
+requirement = """
+When sr_log_loglevel_set() is called, libsigrok shall apply the level and return SR_OK if it lies within SR_LOG_NONE to SR_LOG_SPEW, and otherwise shall return SR_ERR_ARG and keep the current level.
+"""
+
+verification = "Set each level from SR_LOG_NONE to SR_LOG_SPEW and read it back with sr_log_loglevel_get(); set -1 and SR_LOG_SPEW + 1 and observe SR_ERR_ARG with the level unchanged."
+
+affected_paths = [
+    "05_Software/libsigrok/src/log.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

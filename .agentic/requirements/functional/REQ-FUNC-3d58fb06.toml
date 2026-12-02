@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-3d58fb06"
+
+title = "Look up transform modules by id"
+
+status = "active"
+
+requirement = """
+When an application passes the id of a registered transform module to sr_transform_find(), libsigrok shall return that module, and sr_transform_options_get() shall return NULL for a module without options.
+"""
+
+verification = "The transform list is present; the first module has an id, name and description; sr_transform_find('nop') returns the nop module and its options are NULL."
+
+affected_paths = [
+    "05_Software/libsigrok/src/transform/transform.c",
+    "05_Software/libsigrok/src/transform/nop.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/transform_all.c::test_transform_available",
+    "05_Software/libsigrok/tests/transform_all.c::test_transform_id",
+    "05_Software/libsigrok/tests/transform_all.c::test_transform_name",
+    "05_Software/libsigrok/tests/transform_all.c::test_transform_desc",
+    "05_Software/libsigrok/tests/transform_all.c::test_transform_find",
+    "05_Software/libsigrok/tests/transform_all.c::test_transform_options",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

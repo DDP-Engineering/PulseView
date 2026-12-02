@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-b6e1d313"
+
+title = "Write logic samples as bit lines per channel"
+
+status = "active"
+
+requirement = """
+When the bits output has accumulated the configured width of samples, default 64, it shall emit one line per enabled logic channel consisting of the channel name, a colon and one 0 or 1 per sample grouped in blocks of eight, followed by a trigger marker line when a trigger occurred within that line, and shall flush partial lines at the end packet.
+"""
+
+verification = "Export two channels with width 8 and 16 samples plus a trigger and compare the exact text."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/bits.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

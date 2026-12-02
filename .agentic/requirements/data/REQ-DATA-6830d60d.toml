@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-DATA-6830d60d"
+
+title = "Convert analog payloads to floating point values"
+
+status = "active"
+
+requirement = """
+When sr_analog_to_float() receives a payload encoded as float32, float64 or 8, 16 or 32-bit signed or unsigned integers in either byte order, libsigrok shall write one float per sample and channel equal to the value multiplied by the encoding scale plus the encoding offset and return SR_OK, return SR_ERR for any other encoding, and return SR_ERR_ARG when the analog packet, its data, meaning, encoding or the output buffer is NULL.
+"""
+
+verification = "Table-driven conversion of every supported encoding in both byte orders, including scale 3 and offset 2, yields the exact expected floats; float16, float128 and 64-bit integer encodings return an error; NULL arguments return SR_ERR_ARG."
+
+affected_paths = [
+    "05_Software/libsigrok/src/analog.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/analog.c::test_analog_to_float",
+    "05_Software/libsigrok/tests/analog.c::test_analog_to_float_null",
+    "05_Software/libsigrok/tests/analog.c::test_analog_to_float_conv",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

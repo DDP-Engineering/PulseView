@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-bcff9946"
+
+title = "Scale Tektronix ISF samples with the header coefficients"
+
+status = "active"
+
+requirement = """
+When the isf input module receives a binary-encoded Tektronix ISF waveform, it shall emit each sample on a single analog channel as the raw value minus YOFF, multiplied by YMULT, plus YZERO, converting to dBm for RF frequency-domain waveforms.
+"""
+
+verification = "Import a synthetic RI waveform with YOFF 0, YMULT 0.5 and YZERO 1 and raw bytes 0x02 and 0xFE, and observe the values 2.0 and 0.0."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/isf.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

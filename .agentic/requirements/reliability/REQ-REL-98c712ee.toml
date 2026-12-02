@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-98c712ee"
+
+title = "Re-read input data after a reset with stable channels"
+
+status = "active"
+
+requirement = """
+When sr_input_reset() is called, libsigrok shall discard buffered input and clear the instance's ready state so the same instance processes the data again from the start, and the csv, vcd and wav modules shall reuse their previous channel objects when the re-read channel list is unchanged.
+"""
+
+verification = "Send, end, reset, send and end the same data on one instance; the packets match between both passes and the channel pointers are unchanged."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/input.c",
+    "05_Software/libsigrok/src/input/csv.c",
+    "05_Software/libsigrok/src/input/vcd.c",
+    "05_Software/libsigrok/src/input/wav.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-b3867f4a"
+
+title = "Write OLS sample records most significant byte first"
+
+status = "active"
+
+requirement = """
+When the OLS output receives logic packets, it shall emit the ';Rate:', ';Channels:', ';EnabledChannels: -1', ';Compressed: true' and ';CursorEnabled: false' header lines before the first sample and then one line per sample consisting of the sample bytes in hexadecimal, most significant byte first, followed by '@' and a sample counter starting at 0.
+"""
+
+verification = "Export a logic packet with unit size 2 holding the bytes 0x01, 0x80 and observe the line '8001@0' after the header."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/ols.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

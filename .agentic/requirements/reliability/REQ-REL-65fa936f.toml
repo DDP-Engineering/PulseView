@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-65fa936f"
+
+title = "Finish a running session when its last event source is removed"
+
+status = "active"
+
+requirement = """
+When the last event source of a running session is removed, libsigrok shall, from an idle callback in the session's main context, clear the running state, release the main context, quit any sr_session_run() loop and invoke the stopped callback once.
+"""
+
+verification = "Run a demo capture with a sample limit under sr_session_run(); it returns, the stopped callback fires exactly once and sr_session_is_running() is FALSE; calling sr_session_stop() from another thread mid-run reaches the same end state."
+
+affected_paths = [
+    "05_Software/libsigrok/src/session.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

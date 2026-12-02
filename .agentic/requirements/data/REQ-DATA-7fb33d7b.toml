@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-7fb33d7b"
+
+title = "Expand Lauterbach TRACE32 records to the configured samplerate"
+
+status = "active"
+
+requirement = """
+When the trace32_ad input module imports an uncompressed .ad file, it shall emit each record's sample repeated for the time to the next record's timestamp at the configured samplerate, at least once, and the last record's sample once.
+"""
+
+verification = "Synthesize an iprobe file with three records 64 ticks apart at the default 200 MHz and observe one sample per record; with 128 ticks apart observe two, two and one."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/trace32_ad.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

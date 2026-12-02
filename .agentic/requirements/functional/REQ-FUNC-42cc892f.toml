@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-42cc892f"
+
+title = "Require an active device for configuration set, commit and close"
+
+status = "active"
+
+requirement = """
+While a device instance's status is not SR_ST_ACTIVE, libsigrok shall return SR_ERR_DEV_CLOSED from sr_config_set(), from sr_config_commit() when the driver implements config_commit, and from sr_dev_close(), without calling the corresponding driver callback.
+"""
+
+verification = "Before sr_dev_open() on a scanned demo device, call sr_config_set(), sr_config_commit() and sr_dev_close(); each returns SR_ERR_DEV_CLOSED."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hwdriver.c",
+    "05_Software/libsigrok/src/device.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

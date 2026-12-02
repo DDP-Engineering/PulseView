@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-43d95c39"
+
+title = "Look up input modules by id and fill omitted options with defaults"
+
+status = "active"
+
+requirement = """
+When an application looks up a registered input module by id and creates an instance with no options or with correctly typed declared options, libsigrok shall return the module and a new input instance in which every omitted option holds the module's default value.
+"""
+
+verification = "sr_input_find('binary') returns the module and sr_input_find('nope') returns NULL; sr_input_new() on the binary module succeeds with NULL options and with a uint64 samplerate option."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/input.c",
+    "05_Software/libsigrok/include/libsigrok/proto.h",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/input_all.c::test_input_available",
+    "05_Software/libsigrok/tests/input_binary.c::test_input_binary_all_low",
+    "05_Software/libsigrok/tests/input_binary.c::test_input_binary_hello_world",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

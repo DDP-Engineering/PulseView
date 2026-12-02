@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-0bec3d6b"
+
+title = "Split text into lines and words in place"
+
+status = "active"
+
+requirement = """
+When sr_text_next_line() or sr_text_next_word() is called on a writable text buffer, libsigrok shall return the next line, isolated from its end-of-line characters and surrounding whitespace, or the next whitespace-separated word, advance the caller's position past it, and report no further item once the buffer is exhausted.
+"""
+
+verification = "Iterate over sample texts with LF, CR LF and missing final terminators, and over space- and tab-separated words, comparing each returned item and the remaining position with the expected values."
+
+affected_paths = [
+    "05_Software/libsigrok/src/strutil.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/strutil.c::test_text_line",
+    "05_Software/libsigrok/tests/strutil.c::test_text_word",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

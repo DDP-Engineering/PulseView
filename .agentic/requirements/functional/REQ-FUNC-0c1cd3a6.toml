@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-0c1cd3a6"
+
+title = "Use documented defaults for CSV output"
+
+status = "active"
+
+requirement = """
+When a CSV output instance is created without options, it shall separate values with a comma and records with a newline, start comment lines with a semicolon, write the comment header and a units label row, omit the time and trigger columns, and keep every sample row.
+"""
+
+verification = "Export a short demo logic capture with default options and compare the comment header lines, the label row and the first records with the expected text."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/csv.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

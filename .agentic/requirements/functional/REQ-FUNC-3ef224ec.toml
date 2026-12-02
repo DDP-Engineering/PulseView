@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-3ef224ec"
+
+title = "Deliver datafeed packets through transforms to callbacks in order"
+
+status = "active"
+
+requirement = """
+When sr_session_send() is called for a device attached to a session, libsigrok shall pass the packet through each of the session's transforms in list order and, unless a transform yields no output packet, deliver the resulting packet to every registered datafeed callback in registration order.
+"""
+
+verification = "Register two datafeed callbacks and a pass-through transform, capture HEADER, LOGIC and END from the demo driver and observe identical packet sequences in both callbacks; with a transform that outputs no packet, no callback runs."
+
+affected_paths = [
+    "05_Software/libsigrok/src/session.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

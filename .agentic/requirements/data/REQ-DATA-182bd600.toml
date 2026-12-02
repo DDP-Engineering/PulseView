@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-182bd600"
+
+title = "Import LogicPort projects with repeat counts and inverted channels"
+
+status = "active"
+
+requirement = """
+When the logicport input module receives an Intronix LogicPort project with a SampleData block and an AcquiredChannelList, it shall emit each sample line's bit pattern, XORed with the InvertedChannelList mask and restricted to the acquired channels, repeated as many times as the line's repeat count.
+"""
+
+verification = "Import a minimal two-wire project with sample lines '1,0,3' and '0,1,2' and wire 0 inverted, and compare the five resulting logic samples with the expected values."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/logicport.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-7af9a86b"
+
+title = "Synthesize UART frames from protocol data values"
+
+status = "active"
+
+requirement = """
+When the protocoldata input module runs with protocol uart, frame format 8n1 and raw-bytes input, it shall emit on the rxtx channel, for each input byte, one low start bit, the eight data bits least significant bit first and one high stop bit, each about samplerate divided by bitrate samples long.
+"""
+
+verification = "Feed the byte 0x55 at samplerate 1 MHz and bitrate 100 kHz and check the level sequence and run lengths of the received logic samples; decode the result with the uart protocol decoder."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/protocoldata.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

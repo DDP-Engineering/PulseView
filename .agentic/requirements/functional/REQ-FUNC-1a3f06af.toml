@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-1a3f06af"
+
+title = "Store and return the session trigger"
+
+status = "active"
+
+requirement = """
+The session API shall return from sr_session_trigger_get() exactly the trigger pointer, including NULL, last passed to sr_session_trigger_set() for that session, and shall return SR_ERR_ARG from set and NULL from get when the session is NULL.
+"""
+
+verification = "Set a trigger and read back the same pointer; set NULL and read back NULL; call both with a NULL session and observe SR_ERR_ARG and NULL without a crash."
+
+affected_paths = [
+    "05_Software/libsigrok/src/session.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/session.c::test_session_trigger_set_get",
+    "05_Software/libsigrok/tests/session.c::test_session_trigger_set_get_null",
+    "05_Software/libsigrok/tests/session.c::test_session_trigger_set_null",
+    "05_Software/libsigrok/tests/session.c::test_session_trigger_get_null",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

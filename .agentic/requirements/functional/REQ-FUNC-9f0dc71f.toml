@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-9f0dc71f"
+
+title = "Invert logic samples with the invert transform"
+
+status = "active"
+
+requirement = """
+When an invert transform instance receives a logic packet, it shall complement every bit of each complete sample unit in place and pass the same packet on.
+"""
+
+verification = "Attach an invert transform to a session, send a logic packet holding 0x0F and observe 0xF0 in the datafeed callback."
+
+affected_paths = [
+    "05_Software/libsigrok/src/transform/invert.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

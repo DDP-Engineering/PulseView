@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-820ab4f1"
+
+title = "Write sigrok session archives in the srzip layout"
+
+status = "active"
+
+requirement = """
+When the srzip output receives logic or analog data followed by the end packet, it shall write at the given filename a ZIP archive with a version member containing 2, a metadata key file with a device section listing samplerate, channel names, analog channel count and, when logic data is present, the logic capture file name, total probe count and unit size, and data members named logic-1-<k> and analog-1-<n>-<k> with k counting up from 1.
+"""
+
+verification = "Write a demo capture with the srzip output, list the archive members, parse metadata, and load the file again with sr_session_load() to compare channels and samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/srzip.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

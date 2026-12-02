@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-ffc1f4da"
+
+title = "Import raw binary logic data with a configured channel count and samplerate"
+
+status = "active"
+
+requirement = """
+When the binary input module is created with numchannels N of at least 1 and samplerate R, libsigrok shall create N enabled logic channels named 0 to N-1, forward the input bytes as logic packets with a unit size of (N+7)/8 bytes, and send a samplerate meta packet of R after the header when R is not zero.
+"""
+
+verification = "Feed known bytes through a binary input instance attached to a session, call sr_input_end(), and compare the channel list, unit size, logic payload bytes and samplerate meta packet seen by a datafeed callback."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/binary.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-9c5e41ff"
+
+title = "Report the LogicPort samplerate rounded to whole kilohertz"
+
+status = "active"
+
+requirement = """
+When a LogicPort project contains AcquiredSamplePeriod, the logicport input module shall announce a samplerate equal to the inverse of that period rounded to the nearest 1000 Hz.
+"""
+
+verification = "Import a project with AcquiredSamplePeriod 1E-08 and observe a samplerate meta packet of 100000000."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/logicport.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

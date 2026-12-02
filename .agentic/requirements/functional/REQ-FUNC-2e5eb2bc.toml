@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-2e5eb2bc"
+
+title = "Compute the bit width and next power of two of a value"
+
+status = "active"
+
+requirement = """
+When sr_next_power_of_two() is called with a non-zero value, libsigrok shall return SR_OK with the number of bits needed to represent the value and the power of two equal to two raised to that bit count; for zero it shall return 1 bit and the power 1.
+"""
+
+verification = "Compare bits and power against a table: 0 gives 1 and 1, 1 gives 1 and 2, 3 gives 2 and 4, 8 gives 4 and 16, 31 gives 5 and 32."
+
+affected_paths = [
+    "05_Software/libsigrok/src/strutil.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/strutil.c::test_calc_power_of_two",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

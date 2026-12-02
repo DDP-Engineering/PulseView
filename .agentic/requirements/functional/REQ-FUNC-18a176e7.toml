@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-18a176e7"
+
+title = "Print floating point text in the C locale"
+
+status = "active"
+
+requirement = """
+Where the platform is not Windows, the sr_sprintf_ascii() family shall format floating point numbers with a period as decimal separator regardless of the process locale.
+"""
+
+verification = "Under a locale whose decimal separator is a comma (de_DE), format 0.1 with sr_snprintf_ascii() and observe '0.1'."
+
+affected_paths = [
+    "05_Software/libsigrok/src/strutil.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/strutil.c::test_locale",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

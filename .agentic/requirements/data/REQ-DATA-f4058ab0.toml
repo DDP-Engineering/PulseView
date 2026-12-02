@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-f4058ab0"
+
+title = "Import raw analog samples in the selected sample format"
+
+status = "active"
+
+requirement = """
+When the raw_analog input module is created with a supported format and numchannels of at least 1, libsigrok shall forward whole frames of numchannels samples as analog packets carrying that format's signedness, float flag, byte order, scale and offset, and keep an incomplete trailing frame buffered until more data arrives.
+"""
+
+verification = "For each supported format, import known values and convert the received packets with sr_analog_to_float(); split the input mid-frame and observe that no partial frame is emitted; an unsupported format makes sr_input_new() return NULL."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/raw_analog.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

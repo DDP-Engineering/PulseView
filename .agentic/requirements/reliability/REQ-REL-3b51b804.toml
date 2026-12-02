@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-3b51b804"
+
+title = "Reject Sigma Test File records with a CRC mismatch"
+
+status = "active"
+
+requirement = """
+If the CRC32 of a Sigma Test File data record's compressed payload differs from the record's stored CRC, then the stf input module shall stop processing and return SR_ERR_DATA without decompressing that record.
+"""
+
+verification = "Corrupt one payload byte of an Asix example .stf file and observe SR_ERR_DATA from sr_input_send() or sr_input_end()."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/stf.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

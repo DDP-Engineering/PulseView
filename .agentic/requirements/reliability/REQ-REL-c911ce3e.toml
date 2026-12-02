@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-REL-c911ce3e"
+
+title = "Frame imported data with header first and end only after a header"
+
+status = "active"
+
+requirement = """
+When a generic input module (binary, raw_analog, wav, csv, vcd or chronovu-la8) processes data, libsigrok shall send the header packet before any meta or sample packet, and on sr_input_end() shall process the remaining complete sample units and send the end packet only if a header was sent.
+"""
+
+verification = "For each module, record the packet types received by a datafeed callback over send and end: the header comes first, the end packet comes last and exactly once, and nothing follows it."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/binary.c",
+    "05_Software/libsigrok/src/input/raw_analog.c",
+    "05_Software/libsigrok/src/input/wav.c",
+    "05_Software/libsigrok/src/input/csv.c",
+    "05_Software/libsigrok/src/input/vcd.c",
+    "05_Software/libsigrok/src/input/chronovu_la8.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

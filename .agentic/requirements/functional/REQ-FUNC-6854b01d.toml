@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-6854b01d"
+
+title = "Look up output modules by id and list their options"
+
+status = "active"
+
+requirement = """
+When an application passes the id of a registered output module to sr_output_find(), libsigrok shall return that module, and sr_output_options_get() on it shall return a NULL-terminated array of the module's options.
+"""
+
+verification = "The output list is present; the first module has an id, name and description; sr_output_find('bits') returns a module with id 'bits' whose first option is 'width'."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/output.c",
+    "05_Software/libsigrok/src/output/bits.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/output_all.c::test_output_available",
+    "05_Software/libsigrok/tests/output_all.c::test_output_id",
+    "05_Software/libsigrok/tests/output_all.c::test_output_name",
+    "05_Software/libsigrok/tests/output_all.c::test_output_desc",
+    "05_Software/libsigrok/tests/output_all.c::test_output_find",
+    "05_Software/libsigrok/tests/output_all.c::test_output_options",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

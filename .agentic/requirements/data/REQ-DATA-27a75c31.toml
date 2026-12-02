@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-27a75c31"
+
+title = "Map every error code to a fixed description and name"
+
+status = "active"
+
+requirement = """
+When sr_strerror() or sr_strerror_name() receives a value of enum sr_error_code, libsigrok shall return that code's static description or symbolic name, and for any other value shall return a static unknown-error string.
+"""
+
+verification = "Call both functions for every code from SR_OK to SR_ERR_IO and for one undefined value; each defined code yields its own text and name, the undefined value yields the unknown-error strings."
+
+affected_paths = [
+    "05_Software/libsigrok/src/error.c",
+    "05_Software/libsigrok/include/libsigrok/libsigrok.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

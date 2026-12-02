@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-01f962e8"
+
+title = "Accept only trigger match types valid for the channel type"
+
+status = "active"
+
+requirement = """
+When sr_trigger_match_add() is called, libsigrok shall append the match to the stage only if stage and channel are non-NULL and the match type is ZERO, ONE, RISING, FALLING or EDGE for a logic channel, or RISING, FALLING, EDGE, OVER or UNDER for an analog channel, and otherwise shall return SR_ERR_ARG and leave the stage unchanged.
+"""
+
+verification = "Add valid logic and analog matches and observe SR_OK with a growing match list; add matches with a NULL stage or channel, OVER or UNDER on a logic channel, ZERO or ONE on an analog channel and an unknown channel type, and observe SR_ERR_ARG with the match list unchanged; stages are numbered from 0 in creation order."
+
+affected_paths = [
+    "05_Software/libsigrok/src/trigger.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_new_free",
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_new_free_null",
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_free_null",
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_stage_add",
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_stage_add_null",
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_match_add",
+    "05_Software/libsigrok/tests/trigger.c::test_trigger_match_add_bogus",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

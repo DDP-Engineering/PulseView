@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-DATA-784f0bf3"
+
+title = "Parse decimal text into exact rationals independently of the locale"
+
+status = "active"
+
+requirement = """
+When sr_parse_rational() is given text with optional leading spaces, sign, integral part, fractional part and exponent, libsigrok shall return SR_OK with an exact fraction whose denominator is a power of ten regardless of the C locale, and shall return SR_ERR for text without digits, with a malformed exponent or with trailing characters.
+"""
+
+verification = "-1.234e-3 parses as -1234/1000000, 43.737E-3 as 43737/1000000, .1 as 1/10 and 1. as 1/1; the inputs '.', '.e' and '.e1' return SR_ERR."
+
+affected_paths = [
+    "05_Software/libsigrok/src/strutil.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/strutil.c::test_integral",
+    "05_Software/libsigrok/tests/strutil.c::test_fractional",
+    "05_Software/libsigrok/tests/strutil.c::test_exponent",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

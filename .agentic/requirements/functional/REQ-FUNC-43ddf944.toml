@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-FUNC-43ddf944"
+
+title = "Expose and initialize the compiled-in hardware drivers"
+
+status = "active"
+
+requirement = """
+When sr_driver_init() is called with a context and a driver taken from sr_driver_list(), libsigrok shall invoke that driver's init callback and return its result.
+"""
+
+verification = "sr_driver_list(ctx) returns a NULL-terminated array and sr_driver_init() returns SR_OK for each entry; a NULL context or driver returns SR_ERR_ARG."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hwdriver.c",
+    "05_Software/libsigrok/src/drivers.c",
+    "05_Software/libsigrok/src/driver_list_start.c",
+    "05_Software/libsigrok/src/driver_list_stop.c",
+    "05_Software/libsigrok/src/libsigrok-internal.h",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/driver_all.c::test_driver_available",
+    "05_Software/libsigrok/tests/driver_all.c::test_driver_init_all",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-e770a0e4"
+
+title = "Limit Sigma Test File output to the recorded time span"
+
+status = "active"
+
+requirement = """
+When importing a Sigma Test File, the stf input module shall emit no more logic samples than the header's recorded span from the first to the last timestamp, multiplied by 2 for the 100 MHz clock scheme and by 4 for the 200 MHz clock scheme.
+"""
+
+verification = "Import Asix example files recorded with each clock scheme and count the samples received by a datafeed callback against the header values."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/stf.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

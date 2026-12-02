@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-057042e1"
+
+title = "Refuse to start an invalid session"
+
+status = "active"
+
+requirement = """
+If sr_session_start() is called on a session that has no devices, is already running, has a trigger without stages or with a stage without matches or a match without channel or type, or contains a device without an enabled channel, then libsigrok shall return an error without starting acquisition on any device.
+"""
+
+verification = "Build each invalid configuration with the demo driver and call sr_session_start(); it returns an error, sr_session_is_running() stays FALSE and no datafeed callback fires."
+
+affected_paths = [
+    "05_Software/libsigrok/src/session.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

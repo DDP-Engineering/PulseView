@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-DATA-942b3109"
+
+title = "Compute exact rational arithmetic"
+
+status = "active"
+
+requirement = """
+When sr_rational_set(), sr_rational_eq(), sr_rational_mult() or sr_rational_div() is called, libsigrok shall store, compare, multiply or divide signed 64-bit numerator and unsigned 64-bit denominator pairs exactly, treating equal fractions with different terms as equal, and shall return SR_ERR_ARG when a product or quotient does not fit that representation or the divisor's numerator is zero.
+"""
+
+verification = "Compare fractions such as 1/4 and 2/8 (equal) and 2/2 and 1/4 (not equal), multiply and divide pairs including values near the 64-bit limits and observe exact results, and observe SR_ERR_ARG for overflowing results and for a zero divisor."
+
+affected_paths = [
+    "05_Software/libsigrok/src/analog.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/analog.c::test_set_rational",
+    "05_Software/libsigrok/tests/analog.c::test_set_rational_null",
+    "05_Software/libsigrok/tests/analog.c::test_cmp_rational",
+    "05_Software/libsigrok/tests/analog.c::test_mult_rational",
+    "05_Software/libsigrok/tests/analog.c::test_div_rational",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

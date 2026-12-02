@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-80248aac"
+
+title = "Interpret CSV columns according to the column format specification"
+
+status = "active"
+
+requirement = """
+When the CSV input module processes text lines, libsigrok shall interpret each column according to the column_formats option as logic bits (hexadecimal, octal, binary or single-bit formats), an analog value, a timestamp or an ignored column, and shall reject with an error a line that has fewer columns than the specification requires.
+"""
+
+verification = "Import CSV text with column_formats 'x8,l,a' and compare the logic bytes, analog values and channel names; import a line with fewer columns and observe an error."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/csv.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

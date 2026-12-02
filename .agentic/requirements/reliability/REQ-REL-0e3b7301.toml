@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-0e3b7301"
+
+title = "Reject a NULL context pointer in init and exit"
+
+status = "active"
+
+requirement = """
+If sr_init() or sr_exit() receives a NULL argument, then libsigrok shall return SR_ERR without allocating or freeing a context.
+"""
+
+verification = "Call sr_init(NULL) and sr_exit(NULL); both return a value other than SR_OK."
+
+affected_paths = [
+    "05_Software/libsigrok/src/backend.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/core.c::test_init_null",
+    "05_Software/libsigrok/tests/core.c::test_exit_null",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

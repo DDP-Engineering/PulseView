@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-9185ade7"
+
+title = "Derive the CSV samplerate from a timestamp column"
+
+status = "active"
+
+requirement = """
+When the CSV column formats include a timestamp column and no samplerate option is given, the CSV input module shall derive the samplerate from the difference of the first timestamps and announce it in a samplerate meta packet.
+"""
+
+verification = "Import 't,a' CSV text with timestamps 0, 0.001, 0.002 and observe a samplerate meta packet of 1000 Hz."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/csv.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

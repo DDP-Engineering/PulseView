@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-39e2782e"
+
+title = "Import Saleae Logic 2 digital exports as sampled logic"
+
+status = "active"
+
+requirement = """
+When the saleae input module receives a Saleae Logic 2 digital binary export and a non-zero samplerate option is given, it shall emit one logic channel named 0 that starts at the header's initial state and holds each level for the time to the next transition multiplied by the samplerate, rounded to whole samples.
+"""
+
+verification = "Synthesize an export with initial state 1 and transitions at 1 us and 3 us, import it at 1 MHz and observe one sample high followed by two samples low."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/saleae.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

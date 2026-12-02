@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-a7b3fb45"
+
+title = "Create user device instances and add channels to them"
+
+status = "active"
+
+requirement = """
+When sr_dev_inst_channel_add() is called with a non-negative index on a device instance created by sr_dev_inst_user_new(), libsigrok shall append one enabled channel to that instance and return SR_OK.
+"""
+
+verification = "Create a user instance with vendor, model and version strings, confirm the getters return them, then add two channels and observe the channel count go 0, 1, 2; a negative index returns SR_ERR_ARG."
+
+affected_paths = [
+    "05_Software/libsigrok/src/device.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/device.c::test_user_new",
+    "05_Software/libsigrok/tests/device.c::test_channel_add",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

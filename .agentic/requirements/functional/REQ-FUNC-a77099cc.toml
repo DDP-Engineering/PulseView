@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-a77099cc"
+
+title = "Manage the per-driver context in the standard init and cleanup helpers"
+
+status = "active"
+
+requirement = """
+When a driver whose init callback is std_init() is initialized, libsigrok shall attach to the driver a driver context holding the libsigrok context and an empty device-instance list, and std_cleanup() shall clear that list and release the driver context.
+"""
+
+verification = "Initialize the demo driver: its context is non-NULL and std_dev_list() returns an empty list; after sr_exit() the driver's context pointer is NULL."
+
+affected_paths = [
+    "05_Software/libsigrok/src/std.c",
+    "05_Software/libsigrok/src/hwdriver.c",
+    "05_Software/libsigrok/src/device.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-bc9828bb"
+
+title = "Render SI prefixes and unit strings for analog values"
+
+status = "active"
+
+requirement = """
+When sr_analog_si_prefix() or sr_analog_unit_to_string() is called, libsigrok shall scale the value to the SI prefix from femto to tera implied by its magnitude while adjusting the significant digits by three per prefix step, and shall compose the unit symbol followed by the suffix of every set measured-quantity flag.
+"""
+
+verification = "1024.0 with 0 digits becomes 1.024 with 3 digits and prefix k; 0.000123 with 6 digits becomes 123.0 with 0 digits and prefix micro; volt with the RMS flag renders as V RMS and Celsius as degree C; NULL arguments return an empty string or SR_ERR_ARG."
+
+affected_paths = [
+    "05_Software/libsigrok/src/analog.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/analog.c::test_analog_si_prefix",
+    "05_Software/libsigrok/tests/analog.c::test_analog_si_prefix_null",
+    "05_Software/libsigrok/tests/analog.c::test_analog_unit_to_string",
+    "05_Software/libsigrok/tests/analog.c::test_analog_unit_to_string_null",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-DATA-f93f2083"
+
+title = "Read and write fixed-width integers in both byte orders"
+
+status = "active"
+
+requirement = """
+The internal endian helpers shall read and write 8, 16, 24, 32 and 64-bit integers and single-precision floats in big-endian and little-endian order independently of the host byte order, and the incrementing variants shall advance the buffer pointer by the width read or written.
+"""
+
+verification = "Read and write known byte patterns with every read*/write* helper and its _inc variant, comparing values, written bytes and pointer advance."
+
+affected_paths = [
+    "05_Software/libsigrok/src/libsigrok-internal.h",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/conv.c::test_endian_macro",
+    "05_Software/libsigrok/tests/conv.c::test_endian_read",
+    "05_Software/libsigrok/tests/conv.c::test_endian_read_inc_len",
+    "05_Software/libsigrok/tests/conv.c::test_endian_read_inc",
+    "05_Software/libsigrok/tests/conv.c::test_endian_write",
+    "05_Software/libsigrok/tests/conv.c::test_endian_write_inc",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

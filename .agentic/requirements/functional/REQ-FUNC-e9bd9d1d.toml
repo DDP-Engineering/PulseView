@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-e9bd9d1d"
+
+title = "Multiply analog scale with the scale transform factor"
+
+status = "active"
+
+requirement = """
+When a scale transform instance created with an explicit factor p/q receives an analog packet, it shall multiply the packet encoding's scale by p/q in place and pass the same packet on.
+"""
+
+verification = "Create a scale transform with factor 2/1, send an analog packet with scale 1/1 and observe scale 2/1 and doubled values from sr_analog_to_float()."
+
+affected_paths = [
+    "05_Software/libsigrok/src/transform/scale.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

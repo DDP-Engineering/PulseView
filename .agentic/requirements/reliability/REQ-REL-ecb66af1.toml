@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-ecb66af1"
+
+title = "Refuse output instances with mistyped or undeclared options"
+
+status = "active"
+
+requirement = """
+If sr_output_new() receives an option value whose type differs from the module's declared default, an option key the module does not declare, or the module's init fails, then libsigrok shall return NULL.
+"""
+
+verification = "Create a bits output with width given as a string, and with a key 'bogus'; both calls return NULL."
+
+affected_paths = [
+    "05_Software/libsigrok/src/output/output.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

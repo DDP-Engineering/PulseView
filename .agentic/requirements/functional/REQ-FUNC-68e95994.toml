@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-68e95994"
+
+title = "Synthesize I2C start and stop conditions from pseudo comments"
+
+status = "active"
+
+requirement = """
+When i2c text input to the protocoldata input module contains the pseudo comments '# i2c: start' and '# i2c: stop', the module shall generate a falling SDA edge and a rising SDA edge, respectively, while SCL is high.
+"""
+
+verification = "Import a short I2C text file and check the edge order on the scl and sda channels; decode the result with the i2c protocol decoder."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/protocoldata.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-9d40bcfc"
+
+title = "Report the build-time package and library versions at runtime"
+
+status = "active"
+
+requirement = """
+The libsigrok version API shall return package and libtool library version numbers equal to the SR_PACKAGE_VERSION_* and SR_LIB_VERSION_* macros of the installed headers, together with non-empty version strings.
+"""
+
+verification = "Compare each version getter with its macro and check the version strings are between 5 and 30 characters long."
+
+affected_paths = [
+    "05_Software/libsigrok/src/version.c",
+    "05_Software/libsigrok/include/libsigrok/version.h.in",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/version.c::test_version_numbers",
+    "05_Software/libsigrok/tests/version.c::test_version_strings",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

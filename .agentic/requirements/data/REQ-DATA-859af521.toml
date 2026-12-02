@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-859af521"
+
+title = "Import WAV audio as floating point analog channels"
+
+status = "active"
+
+requirement = """
+When the WAV input module receives a RIFF/WAVE stream with 8, 16 or 32-bit PCM or 32-bit IEEE float samples, libsigrok shall create one analog channel per WAV channel named CH1 to CHn, announce the header's sample rate, and emit the samples of the data chunk as single-precision floats.
+"""
+
+verification = "Import a synthetic two-channel 16-bit PCM buffer and compare channel names, samplerate meta packet and float sample values."
+
+affected_paths = [
+    "05_Software/libsigrok/src/input/wav.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

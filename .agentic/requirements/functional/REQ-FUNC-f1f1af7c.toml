@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-f1f1af7c"
+
+title = "Fire the software logic trigger with pre-trigger samples"
+
+status = "active"
+
+requirement = """
+When soft_trigger_logic_check() finds a sample that satisfies every match of the last trigger stage, libsigrok shall send the buffered pre-trigger samples as logic packets followed by one trigger packet and return the offset of the matching sample within the checked buffer.
+"""
+
+verification = "With unit size 1, a one-stage RISING trigger and N pre-trigger samples, check a buffer containing one rising edge: the callback receives at most N pre-trigger samples, then a trigger packet, and the return value equals the edge index; a buffer without a match returns -1 and sends nothing."
+
+affected_paths = [
+    "05_Software/libsigrok/src/soft-trigger.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
