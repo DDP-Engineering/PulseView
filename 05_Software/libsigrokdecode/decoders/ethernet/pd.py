@@ -52,6 +52,10 @@ class Decoder(srd.Decoder):
     # Reset decoder variables
     def reset(self):
         self.samplerate = None          # Session sample rate
+        self.reset_frame()
+
+    # Reset the per-frame state, ready for the next frame
+    def reset_frame(self):
         self.ss_block = None            # Annotation start sample
         self.es_block = None            # Annotation end sample
 
@@ -114,7 +118,7 @@ class Decoder(srd.Decoder):
     # Add Ethernet frame to pcapng file
     def pcap_append(self):
         # Simple Packet Block
-        pad_bytes = b''.join(b'\x00' for i in range(len(self.frame) % 4))
+        pad_bytes = bytes(-len(self.frame) % 4)     # Pad data to a 32-bit boundary
         block_len = 16 + len(self.frame) + len(pad_bytes)
         self.putb([0, struct.pack('<3I{}s{}sI'.format(len(self.frame), len(pad_bytes)),
             3,                  # Block Type (SPB)
@@ -134,13 +138,17 @@ class Decoder(srd.Decoder):
 
         # Handle control characters
         if data[1]:
+            # START 1: a new stream starts, whatever came before it
+            if data[0] == 'J':
+                self.reset_frame()
+
             # START 2
-            if data[0] == 'K':
+            elif data[0] == 'K':
                 # Set start sample of frame
                 self.frame_start = endsample
 
             # TERMINATE
-            elif data[0] == 'T':
+            elif data[0] == 'T' and self.state == 'PAYLOAD':
                 # Add payload to frame
                 self.frame.extend(self.payload)
 
@@ -163,12 +171,15 @@ class Decoder(srd.Decoder):
                 # Push payload to stacked decoders
                 self.es_block = self.ss_block                   # FCS start sample
                 self.ss_block = self.payload_start
-                self.putp((self.payload[:-4], self.blocks))     # Payload without FCS
+                self.putp((self.payload[:-4], self.blocks[:-4]))    # Payload without FCS
+
+                # The frame is complete; wait for the next one
+                self.reset_frame()
 
             # RESET
             elif data[0] == 'R':
                 # Reset decoder state ready for next frame
-                self.reset()
+                self.reset_frame()
 
             return
         

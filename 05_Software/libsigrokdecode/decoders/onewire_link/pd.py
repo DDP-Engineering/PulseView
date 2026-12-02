@@ -188,6 +188,16 @@ class Decoder(srd.Decoder):
         samples_to_skip = samples_to_skip if (samples_to_skip > 0) else 0
         return self.wait([{0: 'f'}, {'skip': samples_to_skip}])
 
+    def next_state_after_timeout(self):
+        # A falling edge on the very sample the timeout ends matches both
+        # conditions. That edge starts the next reset pulse or slot; going
+        # back to IDLE would wait for the edge after it.
+        if self.matched[0]:
+            self.fall = self.samplenum
+            self.state = 'LOW'
+        else:
+            self.state = 'IDLE'
+
     def decode(self):
         if not self.samplerate:
             raise SamplerateError('Cannot decode without samplerate.')
@@ -319,7 +329,7 @@ class Decoder(srd.Decoder):
                                 self.out_ann,
                                 [4, ['Entering overdrive mode', 'Overdrive on']])
                         self.bit_count = -1
-                    self.state = 'IDLE'
+                    self.next_state_after_timeout()
 
             if self.state == 'PRESENCE DETECT':
                 # Wait for a falling edge and/or end of presence detect.
@@ -344,4 +354,4 @@ class Decoder(srd.Decoder):
                     # Start counting the first 8 bits to get the ROM command.
                     self.bit_count = 0
                     self.command = 0
-                    self.state = 'IDLE'
+                    self.next_state_after_timeout()

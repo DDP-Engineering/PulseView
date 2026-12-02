@@ -21,9 +21,10 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
     "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_header_fields",
-    "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_flag_bits_are_read_from_fragment_offset",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_flag_bits_and_fragment_offset",
     "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_checksum_failed_and_unknown_protocol",
     "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_skips_headers_with_options",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_and_udp_drop_ethernet_padding",
 ]
 
 

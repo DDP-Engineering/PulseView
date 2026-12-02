@@ -21,8 +21,9 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
     "02_Tools/test/libsigrokdecode/test_networking.py::test_ethernet_second_frame_after_terminate_reset",
-    "02_Tools/test/libsigrokdecode/test_networking.py::test_arp_short_payload_raises",
-    "02_Tools/test/libsigrokdecode/test_networking.py::test_arp_decodes_any_ethertype",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_arp_ignores_short_payload",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_arp_ignores_ipv4_payload",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_arp_unknown_operation",
 ]
 
 

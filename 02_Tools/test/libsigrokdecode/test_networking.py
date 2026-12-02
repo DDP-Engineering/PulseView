@@ -4,7 +4,8 @@ import struct
 import zlib
 
 import gen_networking_stack_captures as gen
-from harness import expect, expect_log, expect_samplerate_error, expect_seq, expect_texts, run
+from harness import (expect, expect_no_errors, expect_samplerate_error, expect_seq, expect_texts,
+                     run)
 
 RATE = 1_000_000
 ARP = 'nrzi:preamble_len=4,4b5b,ethernet,arp'
@@ -148,12 +149,12 @@ def test_ethernet_pcapng_stream():
     expect(shb == struct.pack('<3I2HqI', 0x0A0D0D0A, 28, 0x1A2B3C4D, 1, 0, -1, 28), 'SHB', res)
     expect(idb == struct.pack('<2I2H2I', 1, 20, 1, 0, 1522, 20), 'IDB', res)
     full = frame + struct.pack('<I', zlib.crc32(frame) & 0xFFFFFFFF)
-    # Pinned defect: padding is len % 4 bytes, not up to the next multiple of 4.
+    # A frame of length 1 mod 4 needs 3 padding bytes to reach a 32-bit boundary.
     expect(len(full) % 4 == 1, 'fixture must have length 1 mod 4', res)
-    block_len = 16 + len(full) + 1
-    expect(spb == struct.pack('<3I', 3, block_len, len(full)) + full + b'\x00'
+    block_len = 16 + len(full) + 3
+    expect(spb == struct.pack('<3I', 3, block_len, len(full)) + full + bytes(3)
            + struct.pack('<I', block_len), 'SPB layout', res)
-    expect(block_len % 4 != 0, 'pinned: SPB length is not 32-bit aligned', res)
+    expect(block_len % 4 == 0, 'SPB length is 32-bit aligned', res)
 
 
 def test_ethernet_second_frame_after_terminate_reset():
@@ -171,27 +172,54 @@ def test_ethernet_second_frame_after_terminate_reset():
                        'Destination MAC: 00:00:00:00:00:00'], inst='arp-1')
 
 
-def test_ethernet_second_frame_without_reset_fails_fcs():
+def test_ethernet_each_frame_starts_at_j_k():
     a = arp_frame(1, SRC_MAC, bytes([10, 0, 0, 5]), bytes([10, 0, 0, 2]))
     res = run(ARP, capture(frame_bits(a, tail='TII'), frame_bits(a)), samplerate=RATE)
     fcs = [t for t in res.texts('ethernet-1', 'header') if t.startswith('Frame Check')]
-    expect(fcs == ['Frame Check Sequence: OK', 'Frame Check Sequence: FAILED'], f'FCS {fcs}', res)
-    expect(res.texts('ethernet-1', 'header').count('Start Frame Delimiter') == 1,
-           'pinned: no second SFD without R', res)
+    expect(fcs == ['Frame Check Sequence: OK'] * 2, f'FCS {fcs}', res)
+    expect(res.texts('ethernet-1', 'header').count('Start Frame Delimiter') == 2,
+           'a second SFD without R', res)
+    expect(len(res.of('A', 'arp-1', 'msg')) == 2, 'two ARP messages', res)
 
 
-def test_arp_short_payload_raises():
+def test_ethernet_abandoned_frame_is_dropped_at_next_j_k():
+    a = arp_frame(1, SRC_MAC, bytes([10, 0, 0, 5]), bytes([10, 0, 0, 2]))
+    cut = frame_bits(a[:20], fcs=b'', tail='')
+    res = run(ARP, capture(cut, frame_bits(a)), samplerate=RATE)
+    fcs = [t for t in res.texts('ethernet-1', 'header') if t.startswith('Frame Check')]
+    expect(fcs == ['Frame Check Sequence: OK'], f'FCS {fcs}', res)
+    expect(len(res.of('A', 'arp-1', 'msg')) == 1, 'one ARP message', res)
+
+
+def test_ethernet_terminate_without_frame_is_ignored():
+    a = arp_frame(1, SRC_MAC, bytes([10, 0, 0, 5]), bytes([10, 0, 0, 2]))
+    lead = gen.encode_ctrl_bits('T') + gen.encode_ctrl_bits('R')
+    res = run(ARP, capture(frame_bits(a), lead=lead), samplerate=RATE)
+    expect_no_errors(res)
+    expect(len(res.of('B', 'ethernet-1', 'pcapng')) == 3, 'only SHB, IDB and one SPB', res)
+    expect(len(res.of('A', 'arp-1', 'msg')) == 1, 'one ARP message', res)
+
+
+def test_arp_ignores_short_payload():
     frame = arp_frame(1, SRC_MAC, bytes([10, 0, 0, 5]), bytes([10, 0, 0, 2]), payload_len=20)
     res = run(ARP, capture(frame_bits(frame)), samplerate=RATE)
-    expect_log(res, r'struct\.error')
+    expect_no_errors(res)
     expect(not res.of('A', 'arp-1'), 'no arp annotations for a short payload', res)
 
 
-def test_arp_decodes_any_ethertype():
+def test_arp_ignores_ipv4_payload():
     res = run('nrzi:preamble_len=4,4b5b,ethernet,arp', capture(frame_bits(udp_frame(b'BATCH1OK'))),
               samplerate=RATE)
-    expect_texts(res, ['Hardware Type: 17664', 'Operation: '], inst='arp-1')
-    expect(not res.of('A', 'arp-1', 'msg'), 'no ARP message for an IPv4 payload', res)
+    expect_no_errors(res)
+    expect(not res.of('A', 'arp-1'), 'no ARP annotations for an IPv4 payload', res)
+
+
+def test_arp_unknown_operation():
+    frame = arp_frame(3, SRC_MAC, bytes([10, 0, 0, 5]), bytes([10, 0, 0, 2]))
+    res = run(ARP, capture(frame_bits(frame)), samplerate=RATE)
+    expect_no_errors(res)
+    expect_texts(res, ['Operation: UNKNOWN (3)'], inst='arp-1')
+    expect(not res.of('A', 'arp-1', 'msg'), 'no ARP message for an unknown operation', res)
 
 
 def test_ipv4_header_fields():
@@ -209,13 +237,26 @@ def test_ipv4_header_fields():
            'ipv4 payload bytes', res)
 
 
-def test_ipv4_flag_bits_are_read_from_fragment_offset():
-    df_set = run(UDP, capture(frame_bits(udp_frame(b'X', flags_frag=0x4000))), samplerate=RATE)
-    expect_texts(df_set, ["Don't Fragment: False    More Fragments: False",
-                          'Fragment Offset: 0 bytes'], inst='ipv4-1')
-    offset = run(UDP, capture(frame_bits(udp_frame(b'X', flags_frag=0x0600))), samplerate=RATE)
-    expect_texts(offset, ["Don't Fragment: True    More Fragments: True",
-                          'Fragment Offset: 12288 bytes'], inst='ipv4-1')
+def test_ipv4_flag_bits_and_fragment_offset():
+    for flags_frag, df, mf, offset in ((0x4000, True, False, 0), (0x2000, False, True, 0),
+                                       (0x0600, False, False, 12288),
+                                       (0x7FFF, True, True, 0x1FFF * 8)):
+        res = run(UDP, capture(frame_bits(udp_frame(b'X', flags_frag=flags_frag))),
+                  samplerate=RATE)
+        expect_texts(res, [f"Don't Fragment: {df}    More Fragments: {mf}",
+                           f'Fragment Offset: {offset} bytes'], inst='ipv4-1')
+
+
+def test_ipv4_and_udp_drop_ethernet_padding():
+    frame = udp_frame(b'ODDLEN!')
+    padded = frame + b'\xa5' * (60 - len(frame))
+    res = run(UDP, capture(frame_bits(padded)), samplerate=RATE)
+    expect_no_errors(res)
+    expect(res.texts('ipv4-1', 'data') == ['0x%02X' % b for b in frame[34:]],
+           'ipv4 payload stops at the packet length', res)
+    expect_texts(res, ['Checksum: OK'], inst='udp-1')
+    expect(res.texts('udp-1', 'data') == ['0x%02X' % b for b in b'ODDLEN!'], 'udp payload', res)
+    expect([i.text for i in res.of('B', 'udp-1', 'raw')] == [b'ODDLEN!'.hex()], 'udp raw', res)
 
 
 def test_ipv4_checksum_failed_and_unknown_protocol():
@@ -257,14 +298,24 @@ def test_udp_checksum_failed():
     expect_texts(res, ['Checksum: FAILED'], inst='udp-1')
 
 
-def test_udp_ascii_drops_non_utf8_bytes():
+def test_udp_ascii_shows_non_utf8_bytes_as_hex():
     res = run(UDP + ':format=ascii', capture(frame_bits(udp_frame(b'A\xffBC'))), samplerate=RATE)
-    expect_seq(res, ["'A'", "'B'", "'C'"], inst='udp-1', cls='data')
-    expect_log(res, r'Protocol decoder UDP submitted annotation list, but second element was malformed')
+    expect_no_errors(res)
+    expect_seq(res, ["'A'", '[0xFF]', "'B'", "'C'"], inst='udp-1', cls='data')
 
 
-def test_udp_odd_length_checksum_raises():
+def test_udp_odd_length_checksum():
     res = run(UDP, capture(frame_bits(udp_frame(b'ODDLEN!'))), samplerate=RATE)
-    expect_log(res, r'IndexError')
-    expect_seq(res, ['Source Port: 40000', 'Destination Port: 5353', 'Length: 15 bytes'],
-               inst='udp-1', cls='header')
+    expect_no_errors(res)
+    expect_seq(res, ['Source Port: 40000', 'Destination Port: 5353', 'Length: 15 bytes',
+                     'Checksum: OK'], inst='udp-1', cls='header')
+    bad = run(UDP, capture(frame_bits(udp_frame(b'ODDLEN!', break_udp_cs=True))), samplerate=RATE)
+    expect_texts(bad, ['Checksum: FAILED'], inst='udp-1')
+
+
+def test_udp_ignores_length_beyond_packet():
+    frame = bytearray(udp_frame(b'BATCH1OK'))
+    frame[38:40] = struct.pack('>H', 200)
+    res = run(UDP, capture(frame_bits(bytes(frame))), samplerate=RATE)
+    expect_no_errors(res)
+    expect(not res.of('A', 'udp-1'), 'no udp annotations for a bad length field', res)

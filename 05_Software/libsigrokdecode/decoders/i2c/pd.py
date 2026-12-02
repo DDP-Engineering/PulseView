@@ -208,6 +208,7 @@ class Decoder(srd.Decoder):
         # that another byte follows which carries the remaining bits of
         # a 10bit slave address.
         is_address = self._collects_address()
+        pdata = d   # Python output: addresses never include the R/W bit.
         if is_address:
             addr_byte = d
             if self.rem_addr_bytes is None:
@@ -223,6 +224,7 @@ class Decoder(srd.Decoder):
             has_rw_bit = self.is_write is None
             if self.is_write is None:
                 read_bit = bool(addr_byte & 1)
+                pdata = d >> 1
                 if self.options['address_format'] == 'shifted':
                     d >>= 1
                 self.is_write = False if read_bit else True
@@ -259,7 +261,7 @@ class Decoder(srd.Decoder):
         lsb_bits = self.data_bits[:]
         lsb_bits.reverse()
         self.putp(ss_byte, es_byte, ['BITS', lsb_bits])
-        self.putp(ss_byte, es_byte, [cmd, d])
+        self.putp(ss_byte, es_byte, [cmd, pdata])
 
         self.putb(ss_byte, es_byte, [bin_class, bytes([d])])
 

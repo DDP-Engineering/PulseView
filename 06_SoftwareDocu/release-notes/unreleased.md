@@ -16,3 +16,9 @@
 - Math expressions that read two different signals with sample() now get both signals.
 - A serial connection string with an option missing its value is rejected instead of crashing.
 - Running out of memory during a long capture no longer corrupts memory.
+- The IPv4 decoder shows the Don't Fragment and More Fragments flags correctly.
+- The UDP decoder checks odd-length datagrams and shows non-text bytes in ASCII mode as hex.
+- The Ethernet decoder decodes every frame in a stream and writes valid Wireshark capture data.
+- The ARP decoder ignores frames that carry no ARP packet instead of stopping with an error.
+- The 1-Wire decoder no longer drops a time slot that starts right as the previous one ends.
+- Decoders stacked on I2C work when I2C addresses are shown unshifted.

@@ -107,6 +107,10 @@ class Decoder(srd.Decoder):
         payload = data[0]
         blocks = data[1]
 
+        # Ignore datagrams shorter than their header or their length field
+        if len(payload) < 8: return
+        if struct.unpack('>H', payload[4:6])[0] not in range(8, len(payload) + 1): return
+
 
         # Unpack UDP packet header
         udp_tuple = namedtuple('udp', 'source destination length checksum')
@@ -132,7 +136,7 @@ class Decoder(srd.Decoder):
         ]])
 
 
-        # Destination port
+        # Length
         self.ss_block = blocks[4]['ss']
         self.es_block = blocks[5]['es']
         self.putx([0, [
@@ -147,7 +151,9 @@ class Decoder(srd.Decoder):
         buffer.extend(data[3])                          # Destination IP Address
         buffer.extend(b'\x00\x11')                      # Protocol (UDP)
         buffer.extend(struct.pack('>H', udp.length))    # Payload Length
-        buffer.extend(payload)
+        buffer.extend(payload[:udp.length])             # Datagram without link padding
+        if len(buffer) % 2:
+            buffer.append(0)                            # Pad odd length with a zero byte
 
         # Verify checksum
         cs = 0
@@ -176,7 +182,7 @@ class Decoder(srd.Decoder):
                 try:
                     data_str = '\'{}\''.format(bytes([b]).decode('utf-8'))
                 except Exception:
-                    data_str == '[0x{:02X}]'.format(b)
+                    data_str = '[0x{:02X}]'.format(b)
             elif self.format == 'dec': data_str = '{:d}'.format(b)
             elif self.format == 'hex': data_str = '0x{:02X}'.format(b)
             elif self.format == 'oct': data_str = '{:o}'.format(b)
@@ -185,8 +191,11 @@ class Decoder(srd.Decoder):
 
 
         # Push payload to stacked decoders
-        self.ss_block = blocks[8]['ss']
-        self.es_block = blocks[udp.length]['es']
+        if udp.length > 8:
+            self.ss_block = blocks[8]['ss']
+            self.es_block = blocks[udp.length - 1]['es']
+        else:
+            self.ss_block = self.es_block = blocks[7]['es']
         self.putp((payload[8:udp.length], blocks[8:udp.length]))
 
         # Push payload to binary output

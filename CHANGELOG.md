@@ -33,6 +33,12 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - PulseView: metadata value names list `end_sample` and `text` separately.
 - libsigrok: a serialcomm option without `=` is rejected instead of crashing; a failed transform init adds nothing.
 - libsigrokdecode: `srd_inst_new()` with NULL options applies the defaults; `SRD_ERR_TERM_REQ` has a name.
+- Decoders: ipv4 reads DF and MF from the flag bits; ipv4 and udp drop the Ethernet padding after the packet.
+- Decoders: udp checksums odd-length datagrams, shows non-UTF-8 ascii bytes as hex and skips a bad length field.
+- Decoders: ethernet starts each frame at J/K and pads pcapng blocks to 32 bits; arp skips non-ARP payloads.
+- Decoders: onewire_link keeps a slot that starts on a window boundary; uart reports the expected parity bit.
+- Decoders: i2c `address_format=unshifted` changes only the display, not the address stacked decoders get.
+- Decode tests: the Microwire generator changes SO on the rising SK edge, as a 93Cxx EEPROM does.
 
 ### Added - September 2026
 

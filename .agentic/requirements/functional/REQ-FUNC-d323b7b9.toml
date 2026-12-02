@@ -19,7 +19,7 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_buses.py::test_i2c_write_repeated_start_read",
-    "02_Tools/test/libsigrokdecode/test_buses.py::test_i2c_unshifted_address_includes_rw_bit",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_i2c_unshifted_address_is_display_only",
 ]
 
 

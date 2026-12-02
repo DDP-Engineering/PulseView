@@ -18,7 +18,7 @@ affected_paths = [
 ]
 
 linked_tests = [
-    "02_Tools/test/libsigrokdecode/test_logic.py::test_microwire_and_eeprom93xx_read_write",
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_microwire_and_eeprom93xx_read_then_write",
 ]
 
 

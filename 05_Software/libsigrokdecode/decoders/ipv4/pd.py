@@ -91,6 +91,9 @@ class Decoder(srd.Decoder):
         blocks = data[1]
 
 
+        # Only IPv4 headers without options are decoded
+        if len(payload) < 20 or (payload[0] >> 4) != 4: return
+
         # Get Internet Header Length (IHL)
         self.ihl = (payload[0] & 0x0F) * 4      # Header Length (typically 5 = 20 bytes)
         if self.ihl != 20: return               #TODO: Support optional fields
@@ -140,8 +143,8 @@ class Decoder(srd.Decoder):
 
 
         # Flags
-        df = (payload[6] & 0b010 ) >> 1
-        mf = (payload[6] & 0b100 ) >> 2
+        df = (payload[6] >> 6) & 1              # Bit 1 of the 3-bit flags field
+        mf = (payload[6] >> 5) & 1              # Bit 2 of the 3-bit flags field
         self.ss_block = blocks[6]['ss']
         self.es_block = blocks[6]['ss'] + int(((blocks[6]['es'] - blocks[6]['ss']) / 8) * 3)
         self.putx([0, [
@@ -221,14 +224,16 @@ class Decoder(srd.Decoder):
         self.payload_start = self.es_block
 
 
-        # IP Payload
-        for i, b in enumerate(payload[20:]):
+        # IP Payload, without any Ethernet padding after the packet
+        end = min(ip.length, len(payload))
+        for i, b in enumerate(payload[20:end]):
             # Add payload annotation
             self.ss_block = blocks[i + 20]['ss']
             self.es_block = blocks[i + 20]['es']
             self.putx([1, ['0x{:02X}'.format(b)]])
 
         # Push payload to stacked decoders
+        if end <= 20: return
         self.ss_block = blocks[20]['ss']
-        self.es_block = blocks[-1]['es']
-        self.putp((payload[20:], blocks[20:], ip.source, ip.destination))
+        self.es_block = blocks[end - 1]['es']
+        self.putp((payload[20:end], blocks[20:end], ip.source, ip.destination))

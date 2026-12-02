@@ -41,8 +41,12 @@ def test_uart_7e2_parity_ok_and_error():
     expect_seq(res, ['41', '41'], cls='rx-data')
     expect(len(res.of('A', cls='rx-parity-ok')) == 1, 'one parity OK', res)
     expect(len(res.of('A', cls='rx-parity-err')) == 1, 'one parity error', res)
+    # 0x41 has two set bits: even parity expects 0, the odd-parity frame sends 1.
     expect("['PARITY ERROR', 0, (0, 1)]" in res.python('uart-1'),
-           'pinned: PARITY ERROR payload is the placeholder (0, 1)', res)
+           'PARITY ERROR payload is (expected, actual)', res)
+    flipped = run(UART + ':data_bits=7:parity=odd:stop_bits=2.0', good, samplerate=RATE)
+    expect("['PARITY ERROR', 0, (1, 0)]" in flipped.python('uart-1'),
+           'PARITY ERROR payload is (expected, actual) when the bit is 0', flipped)
 
 
 def test_uart_msb_first_and_inverted():
@@ -110,12 +114,14 @@ def test_i2c_write_repeated_start_read():
                      'NACK', 'STOP'], f'i2c packets {types}', res)
 
 
-def test_i2c_unshifted_address_includes_rw_bit():
+def test_i2c_unshifted_address_is_display_only():
     res = run('i2c:address_format=unshifted', i2c_write_read(), samplerate=RATE)
     expect_texts(res, ['Address write: A0', 'Address read: A1'], inst='i2c-1')
     py = res.python('i2c-1')
-    expect("['ADDRESS WRITE', 160]" in py and "['ADDRESS READ', 161]" in py,
-           'pinned: unshifted ADDRESS payload carries the R/W bit', res)
+    expect("['ADDRESS WRITE', 80]" in py and "['ADDRESS READ', 80]" in py,
+           'ADDRESS payload is the 7-bit address in both formats', res)
+    res = run('i2c:address_format=unshifted,eeprom24xx', eeprom_traffic(), samplerate=RATE)
+    expect_texts(res, ['Byte write'], inst='eeprom24xx-1')
 
 
 def two_slaves() -> list:

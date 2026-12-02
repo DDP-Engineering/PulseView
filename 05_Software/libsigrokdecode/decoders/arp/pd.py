@@ -99,10 +99,13 @@ class Decoder(srd.Decoder):
         blocks = data[1]
 
 
-        # Unpack ARP packet
+        # Only Ethernet/IPv4 ARP packets are decoded; other payloads, such as
+        # an IPv4 packet or a truncated frame, carry no ARP header.
+        if len(payload) < 28: return
         arp_tuple = namedtuple('arp', 'htype ptype hlen plen oper sha spa tha tpa')
         fields = struct.unpack('>2H2BH6s4s6s4s', payload[:28])
         arp = arp_tuple(*fields)
+        if (arp.htype, arp.ptype, arp.hlen, arp.plen) != (1, 0x0800, 6, 4): return
 
 
         # Hardware type
@@ -147,8 +150,8 @@ class Decoder(srd.Decoder):
 
 
         # Operation
-        ops = ['', 'Request', 'Reply']
-        self.oper = ops[arp.oper]
+        ops = {1: 'Request', 2: 'Reply'}
+        self.oper = ops.get(arp.oper, 'UNKNOWN ({})'.format(arp.oper))
         self.ss_block = blocks[6]['ss']
         self.es_block = blocks[7]['es']
         self.putx([0, [

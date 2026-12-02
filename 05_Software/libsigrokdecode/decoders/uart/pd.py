@@ -400,8 +400,9 @@ class Decoder(srd.Decoder):
             self.putp(['PARITYBIT', rxtx, self.paritybit[rxtx]])
             self.putg([Ann.RX_PARITY_OK + rxtx, ['Parity bit', 'Parity', 'P']])
         else:
-            # TODO: Return expected/actual parity values.
-            self.putp(['PARITY ERROR', rxtx, (0, 1)]) # FIXME: Dummy tuple...
+            # The other bit value is the one the parity type expects.
+            actual = self.paritybit[rxtx]
+            self.putp(['PARITY ERROR', rxtx, (1 - actual, actual)])
             self.putg([Ann.RX_PARITY_ERR + rxtx, ['Parity error', 'Parity err', 'PE']])
             self.frame_valid[rxtx] = False
 

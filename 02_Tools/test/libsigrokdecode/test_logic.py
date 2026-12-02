@@ -99,15 +99,18 @@ class OneWire:
     def __init__(self):
         self.spec = [(1, 100)]
 
-    def reset(self):
-        # A slot that starts exactly 480 us after the reset pulse ends is
-        # lost by onewire_link, so recovery lasts a little longer.
-        self.spec += [(0, 480), (1, 30), (0, 120), (1, 350)]
+    def reset(self, recovery: int = 350):
+        # recovery=330 starts the next slot exactly 480 us after the reset pulse ends.
+        self.spec += [(0, 480), (1, 30), (0, 120), (1, recovery)]
         return self
 
-    def byte(self, value: int):
+    def byte(self, value: int, tight: bool = False):
+        # Tight slots last exactly the 60 us minimum: the next slot starts on
+        # the sample the previous one ends.
+        one, zero = ([(0, 6), (1, 54)], [(0, 59), (1, 1)]) if tight else \
+            ([(0, 6), (1, 64)], [(0, 60), (1, 10)])
         for i in range(8):
-            self.spec += [(0, 6), (1, 64)] if (value >> i) & 1 else [(0, 60), (1, 10)]
+            self.spec += one if (value >> i) & 1 else zero
         return self
 
     def samples(self) -> list:
@@ -135,6 +138,17 @@ def test_onewire_read_rom_and_match_rom():
     expect('[\'ROM\', %d]' % rom in res.python('onewire_network-1'), 'ROM packet', res)
 
 
+def test_onewire_slots_on_window_boundaries():
+    line = OneWire().reset(recovery=330).byte(0x33, tight=True)
+    for b in ROM:
+        line.byte(b, tight=True)
+    res = run('onewire_link,onewire_network', line.samples(), samplerate=MHZ)
+    rom = int.from_bytes(ROM, 'little')
+    bits = [p for p in res.python('onewire_link-1') if p.startswith("['BIT'")]
+    expect(len(bits) == 72, f'{len(bits)} of 72 bits', res)
+    expect_contains(res, 'onewire_network-1', 'Read ROM', '0x%016x' % rom)
+
+
 def jtag_idcode(idcode: int) -> list:
     """tdi=bit0, tdo=bit1, tck=bit2, tms=bit3: reset, shift a 32-bit DR."""
     clocks = [(1, 0)] * 5 + [(0, 0), (1, 0), (0, 0), (0, 0)]
@@ -160,24 +174,35 @@ def test_jtag_idcode_scan():
 
 
 def microwire(frames: list) -> list:
-    """cs=bit0, sk=bit1, si=bit2, so=bit3; frames are [(si, so), ...] bit lists."""
+    """cs=bit0, sk=bit1, si=bit2, so=bit3; frames are [(si, so), ...] bit lists.
+
+    SI is stable around the SK rising edge, where the slave samples it. The
+    slave changes SO on that rising edge, so a bit's SO value holds through
+    the falling edge that follows, where the master samples it.
+    """
     out = [0] * 8
     for bits in frames:
         out += [1] * 4
+        prev_so = 0
         for si, so in bits:
-            v = 1 | (si << 2) | (so << 3)
-            out += [v] * 4 + [v | 2] * 4
-        out += [1] * 4 + [0] * 8
+            out += [1 | (si << 2) | (prev_so << 3)] * 4 + [3 | (si << 2) | (so << 3)] * 4
+            prev_so = so
+        out += [1 | (prev_so << 3)] * 4 + [0] * 8
     return out
 
 
-def test_microwire_and_eeprom93xx_read_write():
+def test_microwire_and_eeprom93xx_read_then_write():
     addr = [(0x15 >> i) & 1 for i in range(5, -1, -1)]
     data = [(0xBEEF >> i) & 1 for i in range(15, -1, -1)]
-    read = [(1, 0), (1, 0), (0, 0)] + [(a, 0) for a in addr] + [(0, 0)] + [(0, d) for d in data]
+    # A 93Cxx drives its dummy 0 while the last address bit is clocked in,
+    # so the 16 data bits follow the address with no extra clock.
+    read = [(1, 0), (1, 0), (0, 0)] + [(a, 0) for a in addr] + [(0, d) for d in data]
     write = [(1, 0), (0, 0), (1, 0)] + [(a, 0) for a in addr] + [(d, 0) for d in data]
-    res = run('microwire,eeprom93xx:addresssize=6', microwire([write, read]), samplerate=MHZ)
-    expect_contains(res, 'eeprom93xx-1', 'Write word', 'Address: 0x0015', 'Data: 0xbeef')
+    res = run('microwire,eeprom93xx:addresssize=6', microwire([read, write]), samplerate=MHZ)
+    expect(len(res.python('microwire-1')) == 2, 'one packet per chip-select period', res)
+    texts = res.texts('eeprom93xx-1')
+    expect(texts == ['Read word', 'Address: 0x0015', 'Data: 0xbeef',
+                     'Write word', 'Address: 0x0015', 'Data: 0xbeef'], f'eeprom93xx {texts}', res)
     expect(any(i.cls == 'address' for i in res.of('B', 'eeprom93xx-1')), 'binary address', res)
 
 
