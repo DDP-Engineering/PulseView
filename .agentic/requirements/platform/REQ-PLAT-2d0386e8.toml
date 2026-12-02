@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-PLAT-2d0386e8"
+
+title = "Derive the PulseView version string from the source tree"
+
+status = "active"
+
+requirement = """
+The PulseView build shall use version 0.5.0 with manual version 0.5.0 when the source tree is exactly at git tag pulseview-0.5.0, and otherwise append '-git-<7-character hash of the git HEAD found from the source directory upwards>' and use manual version 'unstable'; it shall write title, binary name, version parts and version string to config.h.
+"""
+
+verification = "Configure from this repository and observe 'PulseView version: 0.5.0-git-<hash>' where the hash is the enclosing repository's HEAD."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+    "05_Software/pulseview/config.h.in",
+    "05_Software/pulseview/CMake/GetGitRevisionDescription.cmake",
+    "05_Software/pulseview/CMake/GetGitRevisionDescription.cmake.in",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

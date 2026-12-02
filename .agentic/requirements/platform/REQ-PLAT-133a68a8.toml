@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-PLAT-133a68a8"
+
+title = "Package the Android app with bundled native libraries"
+
+status = "active"
+
+requirement = """
+The Android project shall build the app 'PulseView' with package org.sigrok.pulseview for minimum SDK 12 and target SDK 14, load the native library 'pulseview', request external storage write permission, and copy the bundled native libraries, the sigrok-androidutils jar and device filter, and the application icon into the Ant build.
+"""
+
+verification = "Inspection: read android/AndroidManifest.xml and android/custom_rules.xml for these values; build the APK with the Ant toolchain and list its lib/ and res/ contents."
+
+affected_paths = [
+    "05_Software/pulseview/android/AndroidManifest.xml",
+    "05_Software/pulseview/android/custom_rules.xml",
+    "05_Software/pulseview/android/bundled_libs.xml.in",
+    "05_Software/pulseview/android/res/layout/splash.xml",
+    "05_Software/pulseview/android/res/values/libs.xml",
+    "05_Software/pulseview/android/res/values/strings-pv.xml",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

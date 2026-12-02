@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-e34c8fc6"
+
+title = "Offer the device's sample rates in the main toolbar"
+
+status = "active"
+
+requirement = """
+The main toolbar shall show the session device's sample rates as a 1-2-5 list between the device's minimum and maximum when it reports a range with step 1, as a spin box with the device's step for any other range, as the device's discrete list when it reports one, and nothing when the device cannot list rates; it shall accept typed values only while the device reports an active external clock, show the current rate, and write a changed rate to the device and then refresh the sample count limits.
+"""
+
+verification = "Select the demo device and observe the rate list; select a device with a stepped range and observe a spin box; change the rate and read it back from the device."
+
+affected_paths = [
+    "05_Software/pulseview/pv/toolbars/mainbar.cpp",
+    "05_Software/pulseview/pv/toolbars/mainbar.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

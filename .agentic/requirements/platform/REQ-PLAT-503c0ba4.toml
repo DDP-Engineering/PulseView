@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-503c0ba4"
+
+title = "Build against glibmm-2.4 when present, otherwise glibmm-2.68"
+
+status = "active"
+
+requirement = """
+The PulseView CMake build shall require glib-2.0 at least 2.28 and use glibmm-2.4 (at least 2.28) when pkg-config finds it, otherwise require glibmm-2.68 (at least 2.68), and record the selected glibmm version as PV_GLIBMM_VERSION in config.h.
+"""
+
+verification = "Configure with only glibmm-2.68 installed and check config.h holds a 2.68.x PV_GLIBMM_VERSION and 'pulseview --version' lists it."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+    "05_Software/pulseview/config.h.in",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "high"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

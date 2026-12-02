@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-PLAT-7da46090"
+
+title = "Install the executable, man page and desktop integration"
+
+status = "active"
+
+requirement = """
+Installing PulseView shall place the executable in bin/, doc/pulseview.1 in the man1 directory, the .desktop file under share/applications, the AppStream metadata under share/metainfo, and pulseview.png and pulseview.svg under the hicolor 48x48 and scalable icon directories; the build shall also generate contrib/pulseview_cross.nsi from its template and offer a CPack source tarball named pulseview-<version>.
+"""
+
+verification = "Run 'make install DESTDIR=/tmp/pv' and list the tree; run 'make package_source' and observe pulseview-<version>.tar.gz."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

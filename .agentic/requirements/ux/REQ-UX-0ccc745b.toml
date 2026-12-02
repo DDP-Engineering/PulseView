@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-0ccc745b"
+
+title = "Show popups as arrowed bubbles kept on screen"
+
+status = "active"
+
+requirement = """
+A popup shall appear as a frameless rounded bubble on the requested side (right, top, left or bottom) of its anchor point, centred on the anchor along the other axis, moved as needed to stay within the available area of the screen containing the anchor, with a 10-pixel arrow pointing at the anchor when there is room for it; it shall close on a click on its arrow area or outside it, focus and select the first text field when shown, and close when Enter or Return is pressed in that field.
+"""
+
+verification = "Open a trace popup near the right screen edge and observe it shifted inside the screen without arrow; open one mid-screen and observe the arrow; type a name and press Enter to close it."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/popup.cpp",
+    "05_Software/pulseview/pv/widgets/popup.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

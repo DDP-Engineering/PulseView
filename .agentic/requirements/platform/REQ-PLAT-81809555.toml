@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-PLAT-81809555"
+
+title = "Offer build options with documented defaults"
+
+status = "active"
+
+requirement = """
+The PulseView CMake build shall offer DISABLE_WERROR (on), ENABLE_SIGNALS (on), ENABLE_STACKTRACE (off), ENABLE_DECODE (on), ENABLE_FLOW (off), ENABLE_TESTS (off), STATIC_PKGDEPS_LIBS (off) and ENABLE_TS_UPDATE (off), default the build type to RelWithDebInfo, and on Windows force static pkg-config dependencies and disable UNIX signals.
+"""
+
+verification = "Run cmake -LH on a fresh build tree and compare option defaults; configure for MXE and observe STATIC_PKGDEPS_LIBS on and ENABLE_SIGNALS off."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

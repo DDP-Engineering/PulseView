@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-dc581453"
+
+title = "Add views, decoders and math signals from the main toolbar"
+
+status = "active"
+
+requirement = """
+The main toolbar shall offer a New View button (trace view by default, any view type from its menu), an 'Add protocol decoder' button (D, with decoding enabled) that opens the decoder selector, and an 'Add math signal' button (M) that adds a math signal to the session.
+"""
+
+verification = "Press D and observe the decoder selector; press M and observe Math1; open a Tabular Decoder Output View from the New View menu."
+
+affected_paths = [
+    "05_Software/pulseview/pv/toolbars/mainbar.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

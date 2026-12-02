@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-711d634a"
+
+title = "Show versions, capabilities and translations in About"
+
+status = "active"
+
+requirement = """
+The Settings About page shall show the licence (GNU GPL version 3 or later), the version inventory, firmware and decoder search paths (with a note about SIGROKDECODE_DIR), supported drivers, input formats, output formats and protocol decoders, and the available translations with their editors.
+"""
+
+verification = "Open Settings > About and compare with 'pulseview --version'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/dialogs/settings.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-c5bd9777"
+
+title = "Edit application settings with cancel support"
+
+status = "active"
+
+requirement = """
+The Settings dialog shall offer pages General (language, theme with an offer to adapt colours to a dark or bright theme, widget style, save setup with .sr, start all sessions), Views (each View_* setting including colours, snap distance 0-1000 px, threshold display mode, default div height 20-1000 px and logic height 5-1000 px), Decoders (initial state configurable, always show all rows, annotation export format with placeholder help) when decoding is enabled, About and Logging; each change shall apply immediately, OK shall keep the changes and Cancel shall restore every changed setting.
+"""
+
+verification = "Change several Views settings, observe the trace view update live, press Cancel and observe them restored; repeat with OK and observe them kept after restart."
+
+affected_paths = [
+    "05_Software/pulseview/pv/dialogs/settings.cpp",
+    "05_Software/pulseview/pv/dialogs/settings.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

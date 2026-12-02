@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-TEST-442012b8"
+
+title = "Build the unit tests into one Boost.Test executable"
+
+status = "active"
+
+requirement = """
+When ENABLE_TESTS is on, the build shall compile the application sources (without main.cpp) together with the test sources into a pulseview-test Boost.Test executable that prints QString values in assertion messages, and register it with CTest as the test 'test'.
+"""
+
+verification = "Configure with -DENABLE_TESTS=y, build, run ctest and observe 'test' run pulseview-test."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+    "05_Software/pulseview/test/CMakeLists.txt",
+    "05_Software/pulseview/test/test.cpp",
+    "05_Software/pulseview/test/test.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

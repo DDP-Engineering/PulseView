@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-53dbb521"
+
+title = "Offer a sample count limit in the main toolbar"
+
+status = "active"
+
+requirement = """
+Where the device can set LIMIT_SAMPLES, the main toolbar shall offer a 1-2-5 list of sample counts within the device's listed range (else 100 to 1e12), never below 100, show the device's current limit or 1,000,000 when the device reports 0 (writing that default back), write a changed count to the device and then refresh the sample rate, and show the total sampling time (count / rate) as a tooltip.
+"""
+
+verification = "Select the demo device and observe 1M samples selected; choose 10k and read LIMIT_SAMPLES back; hover the control and read 'Total sampling time: ...'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/toolbars/mainbar.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

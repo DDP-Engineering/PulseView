@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-a57b2c1e"
+
+title = "Forward library logs to the Android log"
+
+status = "active"
+
+requirement = """
+On Android, PulseView shall forward libsigrok and libsigrokdecode log messages at or below the libraries' current log level to the Android log with tags 'sr' and 'srd' and Android priorities matching the library levels (error, warn, info, debug, verbose), after passing them to the previously installed callbacks.
+"""
+
+verification = "Run the Android build with -l 4 and observe 'sr' and 'srd' entries in adb logcat at debug priority."
+
+affected_paths = [
+    "05_Software/pulseview/android/loghandler.cpp",
+    "05_Software/pulseview/android/loghandler.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

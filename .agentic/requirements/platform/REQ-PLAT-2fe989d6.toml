@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-PLAT-2fe989d6"
+
+title = "Build against Qt 5 when present, otherwise Qt 6"
+
+status = "active"
+
+requirement = """
+The PulseView CMake build shall use Qt 5 (at least 5.3) with the Core, Gui, LinguistTools, Widgets and Svg components when Qt 5 Core is found, and otherwise require Qt 6 (at least 6.2) with the same components, report the selected Qt version, and link Gui, Widgets and Svg of the selected major version.
+"""
+
+verification = "Configure in a container with only Qt 6 dev packages and observe 'Qt version: 6.x' and a successful build; with Qt 5 installed as well, observe 'Qt version: 5.x'."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "high"
+rationale = "The Qt 5 to Qt 6 migration changes which branch is taken."
+
+created = 2026-12-02
+updated = 2026-12-02

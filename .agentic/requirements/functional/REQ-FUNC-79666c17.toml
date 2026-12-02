@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-79666c17"
+
+title = "Connect to a device through a chosen driver and interface"
+
+status = "active"
+
+requirement = """
+The 'Connect to Device' dialog shall list the logic analyzer and oscilloscope drivers as '<long name> (<name>)', let the user choose USB, a serial port (with optional baud rate sent as '<baud>/8n1') or TCP/IP (host and port, default 192.168.1.100:5555, as raw TCP or VXI), scan the chosen driver with those options, list results as '<device> with <n> channels', and enable OK only when at least one device was found, returning the selected device to the session.
+"""
+
+verification = "Open the dialog, choose the demo driver over USB and scan; choose a SCPI driver over TCP with a host and observe the vxi/ or tcp-raw/ conn string used; OK selects the device."
+
+affected_paths = [
+    "05_Software/pulseview/pv/dialogs/connect.cpp",
+    "05_Software/pulseview/pv/dialogs/connect.hpp",
+    "05_Software/pulseview/pv/toolbars/mainbar.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

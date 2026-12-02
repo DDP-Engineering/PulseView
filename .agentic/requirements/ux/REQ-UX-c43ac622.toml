@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-c43ac622"
+
+title = "Edit marker times in a timestamp spin box"
+
+status = "active"
+
+requirement = """
+The timestamp spin box shall display its value in seconds with the configured number of decimals (default 9) and a '+' sign for positive values, step by its single step (default 1 µs) without limits, accept an optionally signed decimal number of seconds when editing finishes (restoring the previous text when the input does not start with a number), and emit valueChanged only when the value changes.
+"""
+
+verification = "Open a flag's popup, type '-0.25' and observe the flag move to -250 ms; use the arrows and observe 1 µs steps."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/timestampspinbox.cpp",
+    "05_Software/pulseview/pv/widgets/timestampspinbox.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

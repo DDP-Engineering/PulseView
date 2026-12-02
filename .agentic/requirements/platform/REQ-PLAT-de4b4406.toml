@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-PLAT-de4b4406"
+
+title = "Describe the Windows installer in an NSIS template"
+
+status = "active"
+
+requirement = """
+The NSIS template shall build 'pulseview-<version>-installer.exe' that installs, with administrator rights, PulseView, Zadig, the embedded Python runtime, the libsigrokdecode decoders and the sigrok firmware, creates Start menu entries for PulseView, 'PulseView (Safe Mode)' (-c -D), 'PulseView (Debug)' (-l 5), the uninstaller, Zadig and the HTML/PDF manual of the matching manual version, registers an uninstaller in the Windows uninstall registry key, optionally installs example .sr captures, and offers on the finish page to register .sr files with PulseView.
+"""
+
+verification = "Inspection: configure the build and read build/contrib/pulseview_cross.nsi for the listed files, shortcuts and registry entries; build it with makensis in the MinGW builder and install on a Windows host."
+
+affected_paths = [
+    "05_Software/pulseview/contrib/pulseview_cross.nsi.in",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

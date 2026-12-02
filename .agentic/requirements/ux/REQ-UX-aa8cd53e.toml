@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-aa8cd53e"
+
+title = "Select the session device from a tool button menu"
+
+status = "active"
+
+requirement = """
+The device tool button shall show the selected device's display name or '<No Device>', and offer a menu with the connect action (also the button's default action), a separator and one checkable entry per available device in the given order, with the device's full name as a tooltip shown after one second of hovering (immediately when a tooltip is already visible); choosing a device shall select it and emit device_selected.
+"""
+
+verification = "Open the device menu with two devices, hover one and observe its full name tooltip, choose it and observe the label and the session device change."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/devicetoolbutton.cpp",
+    "05_Software/pulseview/pv/widgets/devicetoolbutton.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

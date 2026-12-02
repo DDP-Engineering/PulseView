@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-UX-4b8b98d5"
+
+title = "List libsigrok import and export formats in menus"
+
+status = "active"
+
+requirement = """
+The import and export menus shall start with any given open/save actions (the first as default) and a separator, then list one 'Import <description>...' or 'Export <description>...' entry per libsigrok input or output format in format-id order, omitting srzip from the export menu, and emit the chosen format.
+"""
+
+verification = "Open the Import and Export menus and compare the entries with 'pulseview --version' format lists; srzip appears only as Save."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/exportmenu.cpp",
+    "05_Software/pulseview/pv/widgets/exportmenu.hpp",
+    "05_Software/pulseview/pv/widgets/importmenu.cpp",
+    "05_Software/pulseview/pv/widgets/importmenu.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

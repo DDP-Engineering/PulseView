@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-cc47eee6"
+
+title = "View, size and save the application log"
+
+status = "active"
+
+requirement = """
+The Settings Logging page shall show the live log, set the libsigrok/libsigrokdecode log level (0 to 5) and the buffer length (10 to 50000 lines, Log_BufferSize), save the log to a chosen file ('Log saved to <file>.' or 'File <file> could not be written to.') and pop the log out into its own window.
+"""
+
+verification = "Set the level to 5, observe debug lines arrive; save the log and open the file; pop it out and observe live updates in the new window."
+
+affected_paths = [
+    "05_Software/pulseview/pv/dialogs/settings.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

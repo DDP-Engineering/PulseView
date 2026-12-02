@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-cc64d289"
+
+title = "Present sample rates and counts as lists or ranges"
+
+status = "active"
+
+requirement = """
+The sweep timing widget shall show nothing, an integer spin box with minimum, maximum, step and suffix, a list of given values, or a 1-2-5 list from a minimum (included even off the series) to a maximum (always included) with labels such as '1 MHz' or '31.5 kHz'; its value shall be the selected item, the parsed text of an editable list (integer with optional fraction and k/M/G/T/P/E prefix) or the spin box value, setting a value shall select the nearest list item, and it shall emit value_changed when the selection or text changes or spin box editing finishes.
+"""
+
+verification = "On the demo device check the sample rate list labels; on a device with external clock type '2.5M' and observe 2500000 Hz committed."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/sweeptimingwidget.cpp",
+    "05_Software/pulseview/pv/widgets/sweeptimingwidget.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-5ea55cde"
+
+title = "Open a popup below its tool button"
+
+status = "active"
+
+requirement = """
+A popup tool button shall, when clicked and given a popup, show that popup below the button anchored at its horizontal centre and three quarters of its height, and do nothing without a popup.
+"""
+
+verification = "Click the Configure Device button and observe the popup arrow pointing at the button from below."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/popuptoolbutton.cpp",
+    "05_Software/pulseview/pv/widgets/popuptoolbutton.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

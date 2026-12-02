@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-bcdcb335"
+
+title = "Produce a self-contained Windows GUI executable"
+
+status = "active"
+
+requirement = """
+On Windows the PulseView build shall link the Qt SVG image plugin and the Windows platform integration plugin statically, embed icons/pulseview.ico as the executable icon, compile with -Wa,-mbig-obj, and link non-Debug builds with -mwindows so no console window opens.
+"""
+
+verification = "Build with the MXE builder, start pulseview.exe on a clean Windows host and observe the icon, SVG icons rendered and no console window."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+    "05_Software/pulseview/pulseviewico.rc",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

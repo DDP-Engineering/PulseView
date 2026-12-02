@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-PLAT-5f59bef1"
+
+title = "Compile with the newest supported C++ standard"
+
+status = "active"
+
+requirement = """
+The PulseView CMake build shall compile with C++17 when the compiler accepts -std=c++17 (and CMake is at least 3.8), else C++14, else C++11, and stop with 'Need modern C++, at least language standard 11' when none is accepted.
+"""
+
+verification = "Configure with a current GCC and observe 'Using C++17 for the application build'."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

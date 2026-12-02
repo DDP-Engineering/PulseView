@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-40b00ced"
+
+title = "Enable and disable channels from the channels popup"
+
+status = "active"
+
+requirement = """
+The channels popup shall show one titled section per device channel group and untitled sections for the remaining logic and analog channels, a check box per signal (8 per row) with All/None buttons per section and per row of more than 8, the channel group's own options, and bulk actions to disable all, logic, analog, unnamed or non-changing channels and to enable all, logic, analog, named or changing channels, where a logic channel counts as changing when any segment has more than two subsampled edges and analog channels always count as changing.
+"""
+
+verification = "Acquire from the demo device, open the channels popup, use 'Disable: Non-changing' and observe constant channels unchecked and hidden; rename one channel and use 'Enable: Named'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/popups/channels.cpp",
+    "05_Software/pulseview/pv/popups/channels.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

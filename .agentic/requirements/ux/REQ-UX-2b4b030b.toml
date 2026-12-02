@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-UX-2b4b030b"
+
+title = "Pick colours from a palette grid or a colour dialog"
+
+status = "active"
+
+requirement = """
+A colour button shall show its colour as a swatch inset 7 pixels, and either open a palette popup of 28 by 24 pixel cells (selectable by mouse, arrow keys and Space, closing on selection) or, without a palette, a colour dialog with alpha channel preset to the current colour, emitting selected with the chosen colour.
+"""
+
+verification = "Click a trace label's Color button and pick a palette cell with the keyboard; in Settings > Views click a colour button and choose a colour with alpha in the dialog."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/colorbutton.cpp",
+    "05_Software/pulseview/pv/widgets/colorbutton.hpp",
+    "05_Software/pulseview/pv/widgets/colorpopup.cpp",
+    "05_Software/pulseview/pv/widgets/colorpopup.hpp",
+    "05_Software/pulseview/pv/widgets/wellarray.cpp",
+    "05_Software/pulseview/pv/widgets/wellarray.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

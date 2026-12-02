@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-388143ee"
+
+title = "Show save progress and report save failures"
+
+status = "active"
+
+requirement = """
+While data is saved, PulseView shall show a cancellable 'Saving...' progress dialog fed by the store session, mark the session data saved when the store succeeds, and on failure show 'Failed to save session.' with the error once.
+"""
+
+verification = "Save a large capture and observe progress and cancel; save to a read-only directory and observe the error box once."
+
+affected_paths = [
+    "05_Software/pulseview/pv/dialogs/storeprogress.cpp",
+    "05_Software/pulseview/pv/dialogs/storeprogress.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

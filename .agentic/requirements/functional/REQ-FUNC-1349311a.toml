@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-1349311a"
+
+title = "Provide a base for session-bound sub-windows"
+
+status = "active"
+
+requirement = """
+A sub-window shall be bound to one session, be notified when the session's signals change, and by default report no toolbar, zero minimum width and ignore signal and decode-signal registration.
+"""
+
+verification = "Inspection: SubWindowBase defaults in pv/subwindows/subwindowbase.cpp; the decoder selector overrides has_toolbar, create_toolbar and minimum_width."
+
+affected_paths = [
+    "05_Software/pulseview/pv/subwindows/subwindowbase.cpp",
+    "05_Software/pulseview/pv/subwindows/subwindowbase.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

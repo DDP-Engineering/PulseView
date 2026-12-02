@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-93bb46f3"
+
+title = "Lock device controls while acquiring"
+
+status = "active"
+
+requirement = """
+While a session is not stopped, the main toolbar shall disable the device selector, the Configure Device and Configure Channels buttons and the sample count and sample rate controls; without a device it shall hide the channel and configure buttons and the configure button also when the device has no bindable options.
+"""
+
+verification = "Start a demo acquisition and observe the controls disabled until it stops; select no device and observe the buttons hidden."
+
+affected_paths = [
+    "05_Software/pulseview/pv/toolbars/mainbar.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

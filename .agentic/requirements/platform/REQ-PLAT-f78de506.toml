@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-PLAT-f78de506"
+
+title = "Require the sigrok libraries, Boost and threads"
+
+status = "active"
+
+requirement = """
+The PulseView CMake build shall require libsigrokcxx at least 0.5.2 (stopping with a message about libsigrok's C++ bindings when it is missing), libsigrokdecode at least 0.5.2 when decoding is enabled, Boost at least 1.55 with filesystem and serialization (at least 1.65.1 with a stacktrace component when ENABLE_STACKTRACE is on, unit_test_framework when ENABLE_TESTS is on), a thread library, and working std::atomic, linking libatomic when the C library does not provide it.
+"""
+
+verification = "Configure without libsigrokcxx and observe the fatal message; configure normally and observe 'Atomics provided by ...' and success."
+
+affected_paths = [
+    "05_Software/pulseview/CMakeLists.txt",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

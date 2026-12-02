@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-cbe261ac"
+
+title = "Integrate PulseView with Linux desktops"
+
+status = "active"
+
+requirement = """
+PulseView shall ship a desktop entry named 'PulseView' (generic name 'Logic analyzer, oscilloscope and MSO GUI', categories Development and Electronics, command pulseview, icon pulseview, MIME type application/vnd.sigrok.session) and AppStream metadata with id org.sigrok.PulseView.desktop, licence GPL-3.0+, metadata licence CC0-1.0, the pulseview binary, the same MIME type and suggested sigrok firmware packages.
+"""
+
+verification = "Validate with desktop-file-validate and appstreamcli validate; after installation the menu shows PulseView under Development/Electronics and .sr files offer PulseView."
+
+affected_paths = [
+    "05_Software/pulseview/contrib/org.sigrok.PulseView.desktop",
+    "05_Software/pulseview/contrib/org.sigrok.PulseView.appdata.xml",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

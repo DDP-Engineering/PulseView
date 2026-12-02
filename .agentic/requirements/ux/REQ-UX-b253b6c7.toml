@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-b253b6c7"
+
+title = "Wrap widgets in a flowing layout"
+
+status = "active"
+
+requirement = """
+The flow layout shall place its items left to right at their preferred size, starting a new row when the next item does not fit, with row height equal to the tallest item, and set its parent's minimum height to the height it needs.
+"""
+
+verification = "Expand a decoder row with many annotation classes and resize the window; observe the class check boxes wrap and the row height follow."
+
+affected_paths = [
+    "05_Software/pulseview/pv/widgets/flowlayout.cpp",
+    "05_Software/pulseview/pv/widgets/flowlayout.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02
