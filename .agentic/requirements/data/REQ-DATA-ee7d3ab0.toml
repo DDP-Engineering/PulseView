@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-DATA-ee7d3ab0"
+
+title = "Reflect hold, extreme and relative display modes in reading flags"
+
+status = "active"
+
+requirement = """
+When the meter reports a hold, max, min, average or relative display mode, the appa-55ii, uni-t-ut32x, cem-dt-885x, colead-slm and pce-322a drivers shall set the matching flag on the samples sent in that mode.
+"""
+
+verification = "Manual: press HOLD and then MAX/MIN on each meter during a continuous capture; the flag next to each value changes within one sample and clears when the mode is left."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/appa-55ii/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut32x/protocol.c",
+    "05_Software/libsigrok/src/hardware/cem-dt-885x/protocol.c",
+    "05_Software/libsigrok/src/hardware/colead-slm/protocol.c",
+    "05_Software/libsigrok/src/hardware/pce-322a/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

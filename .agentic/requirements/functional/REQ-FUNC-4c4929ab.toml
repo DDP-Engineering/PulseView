@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-4c4929ab"
+
+title = "Stop power supply and load acquisitions at the sample or time limit"
+
+status = "active"
+
+requirement = """
+When the configured sample limit or time limit is reached, the rdtech-dps, rdtech-rd, korad-kaxxxxp, manson-hcs-3xxx, gwinstek-gpd, gwinstek-psp, motech-lps-30x, arachnid-labs-re-load-pro, itech-it8500 and zketech-ebd-usb drivers shall stop the acquisition and end the datafeed.
+"""
+
+verification = "Manual: run each unit with --samples 10 and with --time 3s; the run ends by itself with ten samples or within one poll interval of three seconds."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rdtech-dps/protocol.c",
+    "05_Software/libsigrok/src/hardware/korad-kaxxxxp/protocol.c",
+    "05_Software/libsigrok/src/hardware/manson-hcs-3xxx/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gpd/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-psp/protocol.c",
+    "05_Software/libsigrok/src/hardware/motech-lps-30x/protocol.c",
+    "05_Software/libsigrok/src/hardware/arachnid-labs-re-load-pro/protocol.c",
+    "05_Software/libsigrok/src/hardware/itech-it8500/protocol.c",
+    "05_Software/libsigrok/src/hardware/zketech-ebd-usb/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

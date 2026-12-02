@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-PLAT-7be9a66e"
+
+title = "Address Modbus power supplies and loads by slave address and register map"
+
+status = "active"
+
+requirement = """
+The maynuo-m97, rdtech-dps and rdtech-rd drivers shall address every Modbus RTU request to the configured slave address, 1 by default, and access setpoints, measurements and status only at the coils and holding registers of their register maps.
+"""
+
+verification = "Manual: set a unit to slave address 2, scan with modbusaddr=2 and see it detected while the default address fails; a Modbus sniffer shows the expected function codes and register addresses for each get and set."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/maynuo-m97/api.c",
+    "05_Software/libsigrok/src/hardware/maynuo-m97/protocol.c",
+    "05_Software/libsigrok/src/hardware/maynuo-m97/protocol.h",
+    "05_Software/libsigrok/src/hardware/rdtech-dps/api.c",
+    "05_Software/libsigrok/src/hardware/rdtech-dps/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

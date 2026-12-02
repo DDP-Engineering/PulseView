@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-b23a1c63"
+
+title = "Push sound level meter settings by toggling to the requested state"
+
+status = "active"
+
+requirement = """
+When the frequency weighting, time weighting or measurement range is set to a value other than the meter's last reported state, the cem-dt-885x and pce-322a drivers shall send the matching toggle command until the device reports the requested state.
+"""
+
+verification = "Manual: set C, S and 50-100 dB on a DT-8852 and a PCE-322A and see the panel follow with the samples carrying C and S; setting the values already active sends no toggle byte."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/cem-dt-885x/api.c",
+    "05_Software/libsigrok/src/hardware/cem-dt-885x/protocol.c",
+    "05_Software/libsigrok/src/hardware/pce-322a/api.c",
+    "05_Software/libsigrok/src/hardware/pce-322a/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

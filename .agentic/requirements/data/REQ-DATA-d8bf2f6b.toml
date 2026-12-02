@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-DATA-d8bf2f6b"
+
+title = "Emit each thermometer probe on its own channel"
+
+status = "active"
+
+requirement = """
+When a multi-input instrument reports more than one reading in a frame, the appa-55ii, center-3xx, mic-985xx and lascar-el-usb drivers shall emit each reading on its own analog channel.
+"""
+
+verification = "Manual: put one thermocouple in ice water and one in room air on a Center 309 and an APPA 55II and capture 3 samples; each channel shows its own value; an EL-USB-2 download has separate temperature and humidity channels."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/appa-55ii/protocol.c",
+    "05_Software/libsigrok/src/hardware/center-3xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/mic-985xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/lascar-el-usb/protocol.c",
+    "05_Software/libsigrok/src/hardware/center-3xx/api.c",
+    "05_Software/libsigrok/src/hardware/mic-985xx/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

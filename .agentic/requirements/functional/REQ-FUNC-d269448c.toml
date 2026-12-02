@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-FUNC-d269448c"
+
+title = "Switch power supply and load outputs on request"
+
+status = "active"
+
+requirement = """
+When the enabled state is set, the maynuo-m97, rdtech-dps, rdtech-rd, korad-kaxxxxp, manson-hcs-3xxx, gwinstek-gpd, gwinstek-psp, motech-lps-30x, arachnid-labs-re-load-pro and itech-it8500 drivers shall send the instrument's output-on or output-off command matching the requested state.
+"""
+
+verification = "Manual: with a resistive dummy load attached, toggle enabled=true and enabled=false and see the front-panel output indicator and a DMM across the terminals follow each change."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/maynuo-m97/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-dps/protocol.c",
+    "05_Software/libsigrok/src/hardware/korad-kaxxxxp/protocol.c",
+    "05_Software/libsigrok/src/hardware/manson-hcs-3xxx/api.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gpd/api.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-psp/api.c",
+    "05_Software/libsigrok/src/hardware/motech-lps-30x/api.c",
+    "05_Software/libsigrok/src/hardware/arachnid-labs-re-load-pro/protocol.c",
+    "05_Software/libsigrok/src/hardware/itech-it8500/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

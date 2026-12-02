@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-4154eb5f"
+
+title = "Give each multimeter display its own channel"
+
+status = "active"
+
+requirement = """
+Where a meter has more than one display, the agilent-dmm, uni-t-ut181a and mooshimeter-dmm drivers shall attach each reading to the channel assigned to that display and skip readings for disabled channels.
+"""
+
+verification = "Manual: on a U1253B select V AC with Hz on the secondary display and on a UT181A select REL then MIN/MAX; each channel shows its own display; a disabled channel produces no packets."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/agilent-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/agilent-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/api.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/protocol.c",
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

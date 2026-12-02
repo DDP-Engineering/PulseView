@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-c78f23be"
+
+title = "Download stored readings from environmental data loggers"
+
+status = "active"
+
+requirement = """
+When the data source is Memory, or at every acquisition for lascar-el-usb, the appa-55ii, uni-t-ut32x, cem-dt-885x and lascar-el-usb drivers shall emit the device's stored readings as analog packets and then end the acquisition.
+"""
+
+verification = "Manual: record a known sequence of 20 readings with an ice-bath dip on each logger, download with data_source=Memory as CSV, and compare the count and the dip with the meter's own recall; sigrok-cli exits by itself."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/appa-55ii/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut32x/api.c",
+    "05_Software/libsigrok/src/hardware/cem-dt-885x/protocol.c",
+    "05_Software/libsigrok/src/hardware/lascar-el-usb/api.c",
+    "05_Software/libsigrok/src/hardware/lascar-el-usb/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-c7de8e4f"
+
+title = "End SCPI instrument acquisitions at the software limits"
+
+status = "active"
+
+requirement = """
+When the configured sample or time limit is reached, the scpi-pps, scpi-dmm, rigol-dg, siglent-sdl10x0, fluke-45 and hp-3478a drivers shall stop the acquisition and end the datafeed.
+"""
+
+verification = "Manual: capture --samples 10 on a DP832 and see ten values per channel before exit; capture --time 2000 and see exit after about 2 s; repeat on a 34465A and an SDL1020X-E."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/scpi-pps/protocol.c",
+    "05_Software/libsigrok/src/hardware/scpi-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/rigol-dg/protocol.c",
+    "05_Software/libsigrok/src/hardware/siglent-sdl10x0/protocol.c",
+    "05_Software/libsigrok/src/hardware/fluke-45/protocol.c",
+    "05_Software/libsigrok/src/hardware/hp-3478a/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

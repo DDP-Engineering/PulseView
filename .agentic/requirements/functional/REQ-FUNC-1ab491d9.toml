@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-1ab491d9"
+
+title = "Measure frequency on the BK 1856D with selectable input and gate time"
+
+status = "active"
+
+requirement = """
+While the bkprecision-1856d driver acquires, it shall send the selected input A or C and gate time of 10 ms, 100 ms, 1 s or 10 s, request a reading, and emit each valid answer as one frequency sample in hertz scaled by its k or M prefix.
+"""
+
+verification = "Manual: feed 1 kHz, 1 MHz and 100 MHz from a reference generator into inputs A and C, capture with each gate time and compare the values with the counter's display."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/bkprecision-1856d/api.c",
+    "05_Software/libsigrok/src/hardware/bkprecision-1856d/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

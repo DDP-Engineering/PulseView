@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-662cdc3f"
+
+title = "Apply Rigol generator waveform settings per output"
+
+status = "active"
+
+requirement = """
+When the waveform, output frequency, amplitude, offset, phase or duty cycle is set on a rigol-dg channel group, the driver shall apply it to that output only when the output's active waveform supports that parameter.
+"""
+
+verification = "Manual: on a DG1022Z set group 2 to Square and 1000 Hz and see a 1 kHz square on CH2 with CH1 unchanged; with Sine selected, duty_cycle=30 is rejected."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rigol-dg/api.c",
+    "05_Software/libsigrok/src/hardware/rigol-dg/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

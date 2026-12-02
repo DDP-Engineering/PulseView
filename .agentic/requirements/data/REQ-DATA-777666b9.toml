@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-DATA-777666b9"
+
+title = "Emit voltage and current readings per output during acquisition"
+
+status = "active"
+
+requirement = """
+While acquisition runs, the rdtech-dps, rdtech-rd, korad-kaxxxxp, manson-hcs-3xxx, atten-pps3xxx, gwinstek-gpd, gwinstek-psp, motech-lps-30x, arachnid-labs-re-load-pro, itech-it8500 and zketech-ebd-usb drivers shall emit analog packets with the measured voltage in volts and the measured current in amperes for each output channel.
+"""
+
+verification = "Manual: run a continuous capture against each unit driving a known load; every enabled channel reports voltage and current within the instrument's accuracy of a reference DMM; rdtech and itech units also report a power value close to voltage times current."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rdtech-dps/protocol.c",
+    "05_Software/libsigrok/src/hardware/korad-kaxxxxp/protocol.c",
+    "05_Software/libsigrok/src/hardware/manson-hcs-3xxx/protocol.c",
+    "05_Software/libsigrok/src/hardware/atten-pps3xxx/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gpd/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-psp/protocol.c",
+    "05_Software/libsigrok/src/hardware/motech-lps-30x/protocol.c",
+    "05_Software/libsigrok/src/hardware/arachnid-labs-re-load-pro/protocol.c",
+    "05_Software/libsigrok/src/hardware/itech-it8500/protocol.c",
+    "05_Software/libsigrok/src/hardware/zketech-ebd-usb/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

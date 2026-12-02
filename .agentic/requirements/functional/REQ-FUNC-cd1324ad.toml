@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-cd1324ad"
+
+title = "Select the ITECH electronic load operating mode"
+
+status = "active"
+
+requirement = """
+When the regulation key is set to CC, CV, CW or CR, the itech-it8500 driver shall send the set-mode command with mode 0, 1, 2 or 3 respectively to the load, and it shall reject any other value with SR_ERR_ARG.
+"""
+
+verification = "Manual: on an IT85xx set regulation to CW, CR, CV and CC in turn and see the front-panel mode follow; regulation=XX is rejected."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/itech-it8500/api.c",
+    "05_Software/libsigrok/src/hardware/itech-it8500/protocol.c",
+    "05_Software/libsigrok/src/hardware/itech-it8500/protocol.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

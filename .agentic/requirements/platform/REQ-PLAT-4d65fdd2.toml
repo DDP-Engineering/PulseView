@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-PLAT-4d65fdd2"
+
+title = "Connect to the Mooshimeter over BLE and apply its startup configuration"
+
+status = "active"
+
+requirement = """
+When a Mooshimeter is opened by its Bluetooth address, the mooshimeter-dmm driver shall complete the configuration-tree handshake and set its default channel configuration before reporting the device active.
+"""
+
+verification = "Manual: on Linux with BlueZ capture 10 samples with conn=<BT address> and -l 5; the log shows the handshake completed and CH1 and CH2 match a reference meter."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/protocol.c",
+    "05_Software/libsigrok/src/bt/bt_bluez.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

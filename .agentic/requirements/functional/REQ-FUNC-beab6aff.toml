@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-beab6aff"
+
+title = "Stop multimeter acquisitions at the software limits"
+
+status = "active"
+
+requirement = """
+When the configured sample, frame on uni-t-ut181a, or time limit is reached, the agilent-dmm, fluke-dmm, gmc-mh-1x-2x, norma-dmm, uni-t-ut181a and mooshimeter-dmm drivers shall stop the acquisition.
+"""
+
+verification = "Manual: capture --samples 7 from each meter and count seven packets on the primary channel; --time 3000 ends after about 3 s."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/agilent-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/fluke-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/gmc-mh-1x-2x/protocol.c",
+    "05_Software/libsigrok/src/hardware/norma-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/protocol.c",
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

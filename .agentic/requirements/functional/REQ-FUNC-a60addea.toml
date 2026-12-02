@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-a60addea"
+
+title = "Read Devantech digital inputs, analog inputs and supply voltage"
+
+status = "active"
+
+requirement = """
+When an application reads the enabled state of a digital input group or the voltage of an analog input or supply group on a devantech-eth008 device, the driver shall return the input state queried from the board, the raw analog count or the supply voltage in volts respectively.
+"""
+
+verification = "Manual: on an ETH484 or ETH8020 drive a digital input high and low and apply a known voltage to an analog input; compare the readback with the board's web page and the supply with a DMM."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/devantech-eth008/api.c",
+    "05_Software/libsigrok/src/hardware/devantech-eth008/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-8db9bd81"
+
+title = "Identify serial power supplies and loads by model query and model table"
+
+status = "active"
+
+requirement = """
+When a scan runs with a connection, the maynuo-m97, rdtech-dps, rdtech-rd, korad-kaxxxxp, manson-hcs-3xxx and gwinstek-gpd drivers shall query the instrument's model identifier and create a device with the vendor and model of the matching model-table entry only if the identifier matches an entry.
+"""
+
+verification = "Manual: connect one supported unit per driver through USB-serial and run sigrok-cli -d <driver>:conn=<port> --scan; vendor and model match the front panel; an unsupported unit or a serial loopback plug yields no device."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/maynuo-m97/api.c",
+    "05_Software/libsigrok/src/hardware/maynuo-m97/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-dps/api.c",
+    "05_Software/libsigrok/src/hardware/rdtech-dps/protocol.c",
+    "05_Software/libsigrok/src/hardware/korad-kaxxxxp/api.c",
+    "05_Software/libsigrok/src/hardware/manson-hcs-3xxx/api.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gpd/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

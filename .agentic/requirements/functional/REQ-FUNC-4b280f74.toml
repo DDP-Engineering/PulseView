@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-4b280f74"
+
+title = "Stop energy meter and counter acquisitions at the configured limits"
+
+status = "active"
+
+requirement = """
+When a configured limit is reached, frames for atorch, rdtech-tc and rdtech-um, samples for baylibre-acme and bkprecision-1856d, and time for all of these except bkprecision-1856d, the driver shall stop the acquisition.
+"""
+
+verification = "Manual: run each bench device with --frames 5, --samples 5 and --time 2000 as applicable and confirm the capture ends with the expected count or duration."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atorch/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-tc/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-um/protocol.c",
+    "05_Software/libsigrok/src/hardware/baylibre-acme/protocol.c",
+    "05_Software/libsigrok/src/hardware/bkprecision-1856d/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

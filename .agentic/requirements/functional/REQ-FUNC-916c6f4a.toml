@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-916c6f4a"
+
+title = "Send meter commands when function, range or channel settings change"
+
+status = "active"
+
+requirement = """
+When a client sets the measured quantity or range on uni-t-ut181a, the channel configuration, sample rate or averaging on mooshimeter-dmm, or power off on gmc-mh-2x-bd232, the driver shall send the matching device command and return an error when the meter rejects it or the value is unsupported.
+"""
+
+verification = "Manual: set measured_quantity and range=6V on a UT181A, channel_config on a Mooshimeter and power_off on a METRAHit 2x over BD232 and watch the meter follow; an unsupported range returns an error."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/api.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/protocol.c",
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/mooshimeter-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/gmc-mh-1x-2x/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

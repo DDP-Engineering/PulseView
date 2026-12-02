@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-DATA-42d555c7"
+
+title = "Tag temperature readings with the unit the device reports"
+
+status = "active"
+
+requirement = """
+When a thermometer frame or logger configuration reports the display unit, the center-3xx, uni-t-ut32x and lascar-el-usb drivers shall tag each temperature sample with the temperature quantity and the reported Celsius, Fahrenheit or Kelvin unit.
+"""
+
+verification = "Manual: with a thermocouple in ice water, switch the Center 309 and UT32x between C and F on the panel and capture 3 samples after each switch; the unit matches the display; a Lascar EL-USB-2 configured for F downloads values in F."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/center-3xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut32x/protocol.c",
+    "05_Software/libsigrok/src/hardware/lascar-el-usb/api.c",
+    "05_Software/libsigrok/src/hardware/lascar-el-usb/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-c0c01b2d"
+
+title = "Apply and read instrument settings through the profile's SCPI commands"
+
+status = "active"
+
+requirement = """
+When a configuration key supported by the device's profile is set or read on a scpi-pps, rigol-dg, siglent-sdl10x0 or rohde-schwarz-sme-0x device, the driver shall send that model's command for the key and, on read, return the value parsed from the instrument's reply.
+"""
+
+verification = "Manual: set voltage_target=5.0 on DP832 group 2 and see 5.000 V on the panel; get it back as 5.0; change the setpoint on the panel and get the new value; repeat with current_limit and enabled; set and get voltage_target=12 on an SDL1020X-E."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/scpi-pps/api.c",
+    "05_Software/libsigrok/src/hardware/scpi-pps/profiles.c",
+    "05_Software/libsigrok/src/hardware/rigol-dg/api.c",
+    "05_Software/libsigrok/src/hardware/siglent-sdl10x0/api.c",
+    "05_Software/libsigrok/src/hardware/rohde-schwarz-sme-0x/api.c",
+    "05_Software/libsigrok/src/hardware/rohde-schwarz-sme-0x/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

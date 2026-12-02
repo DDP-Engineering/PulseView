@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-872247c2"
+
+title = "Discover ACME probes and sample them at the configured rate"
+
+status = "active"
+
+requirement = """
+When the baylibre-acme driver scans, it shall create one channel group per ina226 energy probe or tmp435 temperature probe present on I2C bus 1 with a hwmon node, and during acquisition it shall emit one frame per timer tick at the configured rate of at most 500 Hz.
+"""
+
+verification = "Manual: on a BeagleBone with an ACME cape and one energy and one temperature probe, scan and capture at 10 Hz and 500 Hz and compare values with the hwmon input files and a DMM on the probed rail."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/baylibre-acme/api.c",
+    "05_Software/libsigrok/src/hardware/baylibre-acme/protocol.c",
+    "05_Software/libsigrok/src/hardware/baylibre-acme/gpio.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

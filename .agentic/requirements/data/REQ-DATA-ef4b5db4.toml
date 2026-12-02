@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-DATA-ef4b5db4"
+
+title = "Emit USB and DC power meter reports as frames of labelled readings"
+
+status = "active"
+
+requirement = """
+When the atorch, rdtech-tc or rdtech-um driver accepts a complete measurement report, it shall emit one frame holding one analog sample per enabled channel, scaled and tagged with the quantity and unit from its channel table.
+"""
+
+verification = "Manual: connect each meter between a bench supply and a resistive load and compare its voltage and current channels with a calibrated DMM within the meter's resolution, checking quantity and unit on each channel."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atorch/protocol.c",
+    "05_Software/libsigrok/src/hardware/atorch/api.c",
+    "05_Software/libsigrok/src/hardware/rdtech-tc/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-tc/api.c",
+    "05_Software/libsigrok/src/hardware/rdtech-um/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-um/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

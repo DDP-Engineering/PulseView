@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-4bab452e"
+
+title = "Select the SCPI multimeter function from the model's quantity table"
+
+status = "active"
+
+requirement = """
+When the measured quantity is set on a scpi-dmm device, the driver shall send the model's function-setup command for the matching quantity and flags and reject quantities absent from that model's table.
+"""
+
+verification = "Manual: on a 34401A or 34465A set measured_quantity to AC voltage and see the meter switch to ACV with --get reporting voltage AC; capacitance on a 34401A is rejected and the mode is unchanged."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/scpi-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/scpi-dmm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

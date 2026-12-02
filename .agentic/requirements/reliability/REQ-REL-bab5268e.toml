@@ -1,0 +1,36 @@
+schema = 1
+
+id = "REQ-REL-bab5268e"
+
+title = "Reject out-of-range power supply and load setpoints"
+
+status = "active"
+
+requirement = """
+If a voltage target or current limit outside the model's range is set, then the korad-kaxxxxp, manson-hcs-3xxx, atten-pps3xxx, conrad-digi-35-cpu, gwinstek-gpd, gwinstek-psp, motech-lps-30x, arachnid-labs-re-load-pro and zketech-ebd-usb drivers shall return SR_ERR_ARG without sending a setpoint command to the instrument.
+"""
+
+verification = "Manual: on each unit set a value 10 percent above the maximum and one below the minimum; the error is reported, the front-panel setpoint is unchanged and a serial sniffer shows no setpoint command."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/korad-kaxxxxp/api.c",
+    "05_Software/libsigrok/src/hardware/manson-hcs-3xxx/api.c",
+    "05_Software/libsigrok/src/hardware/atten-pps3xxx/api.c",
+    "05_Software/libsigrok/src/hardware/conrad-digi-35-cpu/api.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-gpd/api.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-psp/api.c",
+    "05_Software/libsigrok/src/hardware/motech-lps-30x/api.c",
+    "05_Software/libsigrok/src/hardware/arachnid-labs-re-load-pro/protocol.c",
+    "05_Software/libsigrok/src/hardware/zketech-ebd-usb/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-eee67ca9"
+
+title = "Create SCPI instrument devices only on a profile identity match"
+
+status = "active"
+
+requirement = """
+When a SCPI scan probes a resource, the scpi-pps, scpi-dmm, rigol-dg, siglent-sdl10x0, fluke-45 and rohde-schwarz-sme-0x drivers shall create a device instance only if the *IDN? manufacturer and model match an entry of that driver's profile table.
+"""
+
+verification = "Manual: scan a Rigol DP832 on LAN with scpi-pps and see one 'Rigol DP832'; scanning the same PSU with scpi-dmm or rigol-dg lists nothing; a Keysight 34465A is listed by scpi-dmm and not by scpi-pps."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/scpi-pps/api.c",
+    "05_Software/libsigrok/src/hardware/scpi-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/rigol-dg/api.c",
+    "05_Software/libsigrok/src/hardware/siglent-sdl10x0/api.c",
+    "05_Software/libsigrok/src/hardware/fluke-45/api.c",
+    "05_Software/libsigrok/src/hardware/rohde-schwarz-sme-0x/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

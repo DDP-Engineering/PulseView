@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-DATA-56a27084"
+
+title = "Download UT181A saved measurements and recordings"
+
+status = "active"
+
+requirement = """
+When the data source is Save or a recording is selected, the uni-t-ut181a driver shall download every saved measurement or every sample of that recording in device order, report the recording's sample interval as metadata, and end the acquisition after the last item.
+"""
+
+verification = "Manual: store three saved measurements and two recordings on the meter, download data_source=Save and data_source=2, and compare counts, values and interval with the meter's recall screens."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/api.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

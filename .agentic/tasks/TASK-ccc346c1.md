@@ -1,6 +1,6 @@
 # TASK-ccc346c1 - Adopt libsigrok
 
-stage: components
+stage: close
 type: adopt
 interaction: checkpoint
 requirements:
@@ -16,17 +16,17 @@ end each session with `advance` or `pause`.
 ## Done checklist (current stage)
 
 - [x] component breakdown proposed and reviewed by the owner
-- [ ] every agreed component has a knowledge page
-- [ ] every knowledge page routes a request to owned source and focused tests,
+- [x] every agreed component has a knowledge page
+- [x] every knowledge page routes a request to owned source and focused tests,
       with boundaries and invariants derived from current evidence
-- [ ] agreed component behaviors are covered by requirements; disputed
+- [x] agreed component behaviors are covered by requirements; disputed
       behavior is recorded with evidence for owner clarification
-- [ ] `linked_tests` point at the existing tests that verify them
-- [ ] untested behaviors visible through requirement links and `check`, not
+- [x] `linked_tests` point at the existing tests that verify them
+- [x] untested behaviors visible through requirement links and `check`, not
       duplicated line by line in the Log
-- [ ] suspected defects logged as future tasks, with requirement prose
+- [x] suspected defects logged as future tasks, with requirement prose
       reserved for agreed behavior
-- [ ] `check` reports no errors over the whole tree
+- [x] `check` reports no errors over the whole tree
 - [ ] report appended and the owner agreed to close
 
 ## Frame
@@ -163,11 +163,11 @@ means no test exercises the component.
 - [x] libsigrok-drivers-la-ftdi-serial-net - FTDI, serial, sysfs and network logic analyzers; `src/hardware/{asix-sigma,chronovu-la,ftdi-la,ikalogic-scanaplus,pipistrello-ols,openbench-logic-sniffer,beaglelogic,ipdbg-la,asix-omega-rtm-cli}/*`; ~12.1k; tests: none
 - [x] libsigrok-drivers-scope-scpi - SCPI oscilloscopes; `src/hardware/{rigol-ds,hameg-hmo,siglent-sds,yokogawa-dlm,lecroy-xstream,gwinstek-gds-800}/*`; ~11.2k; tests: none
 - [x] libsigrok-drivers-scope-direct - USB, parallel-port and serial oscilloscopes/MSOs (upstream); `src/hardware/{hantek-dso,hantek-6xxx,hung-chang-dso-2100,link-mso19,raspberrypi-pico}/*`; ~7.8k; tests: none
-- [ ] libsigrok-drivers-scpi-instruments - non-scope SCPI/GPIB instruments: power supplies, DMMs, generators, load, switch; `src/hardware/{scpi-pps,scpi-dmm,rigol-dg,siglent-sdl10x0,fluke-45,hp-3457a,hp-3478a,hp-59306a,rohde-schwarz-sme-0x}/*`; ~10.9k; tests: none
-- [ ] libsigrok-drivers-psu-load - serial/Modbus power supplies and electronic loads; `src/hardware/{maynuo-m97,rdtech-dps,korad-kaxxxxp,manson-hcs-3xxx,atten-pps3xxx,conrad-digi-35-cpu,gwinstek-gpd,gwinstek-psp,motech-lps-30x,arachnid-labs-re-load-pro,itech-it8500,zketech-ebd-usb}/*`; ~10.8k; tests: none
-- [ ] libsigrok-drivers-dmm - multimeters with dedicated drivers (serial, USB, BLE); `src/hardware/{agilent-dmm,fluke-dmm,gmc-mh-1x-2x,norma-dmm,uni-t-ut181a,mooshimeter-dmm}/*`; ~12.1k; tests: none
-- [ ] libsigrok-drivers-sensors - thermometers, data loggers and sound level meters; `src/hardware/{appa-55ii,center-3xx,mic-985xx,mastech-ms6514,uni-t-ut32x,lascar-el-usb,testo,cem-dt-885x,colead-slm,kecheng-kc-330b,pce-322a,tondaj-sl-814}/*`; ~8.5k; tests: none
-- [ ] libsigrok-drivers-energy-relay-misc - energy/power meters, frequency counter, relays/switches and a signal generator; `src/hardware/{baylibre-acme,bkprecision-1856d,atorch,rdtech-tc,rdtech-um,teleinfo,dcttech-usbrelay,icstation-usbrelay,devantech-eth008,juntek-jds6600}/*`; ~8.7k; tests: none
+- [x] libsigrok-drivers-scpi-instruments - non-scope SCPI/GPIB instruments: power supplies, DMMs, generators, load, switch; `src/hardware/{scpi-pps,scpi-dmm,rigol-dg,siglent-sdl10x0,fluke-45,hp-3457a,hp-3478a,hp-59306a,rohde-schwarz-sme-0x}/*`; ~10.9k; tests: none
+- [x] libsigrok-drivers-psu-load - serial/Modbus power supplies and electronic loads; `src/hardware/{maynuo-m97,rdtech-dps,korad-kaxxxxp,manson-hcs-3xxx,atten-pps3xxx,conrad-digi-35-cpu,gwinstek-gpd,gwinstek-psp,motech-lps-30x,arachnid-labs-re-load-pro,itech-it8500,zketech-ebd-usb}/*`; ~10.8k; tests: none
+- [x] libsigrok-drivers-dmm - multimeters with dedicated drivers (serial, USB, BLE); `src/hardware/{agilent-dmm,fluke-dmm,gmc-mh-1x-2x,norma-dmm,uni-t-ut181a,mooshimeter-dmm}/*`; ~12.1k; tests: none
+- [x] libsigrok-drivers-sensors - thermometers, data loggers and sound level meters; `src/hardware/{appa-55ii,center-3xx,mic-985xx,mastech-ms6514,uni-t-ut32x,lascar-el-usb,testo,cem-dt-885x,colead-slm,kecheng-kc-330b,pce-322a,tondaj-sl-814}/*`; ~8.5k; tests: none
+- [x] libsigrok-drivers-energy-relay-misc - energy/power meters, frequency counter, relays/switches and a signal generator; `src/hardware/{baylibre-acme,bkprecision-1856d,atorch,rdtech-tc,rdtech-um,teleinfo,dcttech-usbrelay,icstation-usbrelay,devantech-eth008,juntek-jds6600}/*`; ~8.7k; tests: none
 
 ## Requirement coverage
 
@@ -223,6 +223,19 @@ means no test exercises the component.
 - 2026-12-02 components: Finding libsigrok-drivers-scope-scpi (suspected defects, not fixed): hameg-hmo stops after one frame whenever the sample limit is 0 ('++num_frames >= frame_limit || num_samples >= samples_limit', protocol.c:1616), so frame limits above 1 are not honoured, and dereferences the NULL data that sr_scpi_get_block returns with SR_OK for a zero-length block (protocol.c:1511-1522; scpi.c:1081-1084), as does lecroy-xstream; lecroy-xstream labels voltage waveforms as current because the strcmp test is inverted (protocol.c:580) and formats commands with locale-dependent %E; siglent-sds swaps the us/ns units and multiplies Kpts by 10000, permanently advances its buffer pointer by the header size each frame, and reads tokens[4] after checking only for 4 tokens; yokogawa-dlm frees a static buffer without resetting it (protocol.c:1074, use-after-free) and never sends a header packet; gwinstek-gds-800 reads up to about 1 MB into a 250 kB buffer and writes up to 500k floats into a 125k stack array (protocol.c:179-241); rigol-ds indexes response[len-1] on an empty probe reply.
 - 2026-12-02 components: Adopted libsigrok-drivers-scope-direct: .agentic/knowledge/libsigrok-drivers-scope-direct.md; 8 active requirements (REQ-FUNC-0ddbc76d, REQ-FUNC-1fd174c4, REQ-DATA-f212442b, REQ-FUNC-f058128c, REQ-FUNC-2c97620e, REQ-DATA-fbd1de0d, REQ-FUNC-c9738ab0, REQ-REL-bba1e81e); all Manual: bench verification. The page states how hantek-dso and hantek-6xxx differ from the first-party hantek-dso3062l.
 - 2026-12-02 components: Finding libsigrok-drivers-scope-direct (suspected defects, not fixed): hung-chang-dso-2100 sets analog.num_samples from num after 'while (num--)', i.e. SIZE_MAX, so every packet claims about 4 G samples over a 1000-float buffer (protocol.c:345-356); link-mso19 stores serial_read_blocking's result in a size_t, so a negative error becomes a huge memcpy length (protocol.c:371-407), and gives the analog channel the index of logic channel 4; raspberrypi-pico writes one past its receive buffer and before buf[0] on read errors (api.c:621-644, protocol.c:78-88,825-840) and formats uint64 with %lu, which is wrong on the LLP64 Windows build; hantek-dso stalls in FETCH_DATA when a transfer times out (api.c:719-721); hantek-6xxx stops streaming silently on an empty transfer, labels CH2 data as CH1 when CH1 is disabled, and accepts an unsupported sample rate while programming 100 kHz.
+- 2026-12-02 components: Adopted libsigrok-drivers-scpi-instruments: .agentic/knowledge/libsigrok-drivers-scpi-instruments.md; 8 active requirements (REQ-FUNC-eee67ca9, REQ-FUNC-6186fc60, REQ-FUNC-c0c01b2d, REQ-DATA-2ac12b11, REQ-FUNC-c7de8e4f, REQ-FUNC-4bab452e, REQ-FUNC-662cdc3f, REQ-PLAT-f25b8f09); all Manual: bench verification. fluke-45 is left out of the reading-labelling requirement because it writes the unit of the second display onto channel 0.
+- 2026-12-02 components: Finding libsigrok-drivers-scpi-instruments (suspected defects, not fixed): scpi-pps config_list indexes devc->device->channels, which is NULL for the dynamically probed profiles (Chroma 62000P, EA, EEZ, PM2800), a crash when listing ranges (api.c:810-814); scpi-pps decodes regulation and protection replies even when the query failed and *data is unset (api.c:496-646); EA PS 20xx nominal ratings read as 0 because response[ret]=0 runs with ret==SR_OK (profiles.c:319-353); one failed query stalls scpi-pps acquisition forever (protocol.c:97-98); rigol-dg leaves CH2 disabled after a DG8xx/9xx counter acquisition and MSO5000 acquisition never produces data; siglent-sdl10x0 reads the OCP threshold as a bool and its listed regulation strings cannot be set; fluke-45 dereferences a NULL reading after a '!>' or '?>' prompt (protocol.c:265) and maps dB to power factor; hp-3457a stop never removes the source or sends the end packet and compares card_id with the REAR_TERMINALS enum; hp-3478a reads past digits_map when setting DIGITS (api.c:280-281); rohde-schwarz-sme-0x discards set errors and uses the serial acquisition-stop helper on a SCPI device.
+- 2026-12-02 components: Adopted libsigrok-drivers-psu-load: .agentic/knowledge/libsigrok-drivers-psu-load.md; 8 active requirements (REQ-FUNC-8db9bd81, REQ-REL-bab5268e, REQ-FUNC-d269448c, REQ-DATA-777666b9, REQ-FUNC-f35c0216, REQ-FUNC-cd1324ad, REQ-FUNC-4c4929ab, REQ-PLAT-7be9a66e); all Manual: bench verification. maynuo-m97 is left out of the reading and limit requirements because its poll callback reads a reply that was never requested.
+- 2026-12-02 components: Finding libsigrok-drivers-psu-load (suspected defects, not fixed): maynuo-m97 acquisition calls sr_modbus_read_holding_registers with address -1 ('reply to a request already sent') but never sends a request (protocol.c:227; api.c:365-384), so it likely produces no samples, and creates V1 and I1 with index 0; rdtech-dps multipliers are set only on range paths or a state read containing STATE_RANGE (protocol.c:252-263,706-715), so values read before that divide by zero for single-range models (inferred); arachnid-labs-re-load-pro returns from three getters with the acquisition mutex locked (protocol.c:165-168,201-204,238-241) and tests the pointer's bytes instead of the reply for 'err ' (protocol.c:59); manson-hcs-3xxx and gwinstek-gpd write two bytes past their receive buffer (manson protocol.c:72-80, gpd protocol.c:62-87) and manson reads with no timeout; motech-lps-30x compares a real-time timestamp with the monotonic clock so lost replies stall forever, and never clears acq_running; zketech-ebd-usb reads buf[message_length - 1] with message_length 0 and reports every multi-byte command as failed; atten-pps3xxx's channel-mode check '(1 << ival) == 0' is always false; gwinstek-gpd and gwinstek-psp parse with locale-dependent sscanf %f; several drivers clear a mutex in dev_close that is only initialized at scan.
+- 2026-12-02 components: Adopted libsigrok-drivers-dmm: .agentic/knowledge/libsigrok-drivers-dmm.md; 8 active requirements (REQ-FUNC-744b9265, REQ-DATA-161d77ce, REQ-DATA-487d21f4, REQ-FUNC-4154eb5f, REQ-FUNC-916c6f4a, REQ-DATA-56a27084, REQ-PLAT-4d65fdd2, REQ-FUNC-beab6aff); all Manual: bench verification. The quantity-mapping requirement covers only agilent-dmm and uni-t-ut181a, and fluke-dmm and norma-dmm are left out of the identification and overload requirements, because of the defects below.
+- 2026-12-02 components: Finding libsigrok-drivers-dmm (suspected defects, not fixed): fluke-dmm's model table has no sentinel while the lookup loops until model == 0, so an unknown model reads past the array (api.c:55-63,115), and fluke-28x maps 'A' to SR_MQ_VOLTAGE with unit ampere; norma-dmm's xgittoint returns 0-5 for hex digits a-f (protocol.c:73) and combines flag nibbles with <<8 instead of <<4, so modes 0xa/0xb, MAN, LOBATT and continuity are misdecoded; uni-t-ut181a passes the serial instance where an sdi is expected when setting the measured quantity (api.c:412), writes one byte past fixed text buffers (protocol.c:1720), always requests recording 1 for follow-up chunks, sends setmode instead of setrange for range auto, and leaves the device in a state that cannot be restarted or closed after stop; mooshimeter-dmm's buffer-mode scale factor is never set (protocol.c:798,808) so buffer samples are 0, writes past tree_id_lookup[0x7F], frees channel lists in close that open does not rebuild, and never sends an end packet on stop; gmc-mh-1x-2x forgets the model on close so a reopen decodes 2x meters with 1x tables; agilent-dmm loops forever with no enabled channel.
+- 2026-12-02 components: Adopted libsigrok-drivers-sensors: .agentic/knowledge/libsigrok-drivers-sensors.md; 8 active requirements (REQ-DATA-55ea1284, REQ-DATA-42d555c7, REQ-DATA-84b1a93b, REQ-FUNC-b23a1c63, REQ-DATA-ee7d3ab0, REQ-FUNC-c78f23be, REQ-DATA-d8bf2f6b, REQ-FUNC-f331bbd7); all Manual: bench verification. testo and mastech-ms6514 are left out of every requirement, and kecheng-kc-330b and pce-322a out of the memory download requirement, because of the defects below.
+- 2026-12-02 components: Finding libsigrok-drivers-sensors (suspected defects, not fixed): testo can never detect a device because the probe calls sr_dev_open before sdi->driver is set (protocol.c:70; device.c:730); mastech-ms6514 passes a 36-byte buffer with packet size 36 to serial_stream_detect, which needs twice the packet size, so scan always fails (api.c:55,85; serial.c:832); lascar-el-usb receives a 256-byte bulk read into resp[4] on the stack (api.c:272,312-313); kecheng-kc-330b writes one byte past buf[32], stalls its memory download after the first chunk and sends one value per chunk, and configures (clearing the logger) on close when the config is not dirty; cem-dt-885x writes buf[100] before its bounds check and appends without bound on an unknown record header; colead-slm compares a signed char buffer with an unsigned checksum and fails for bytes >= 0x80 on x86 and Windows; appa-55ii loops forever in memory mode when the log record count is 0; tondaj-sl-814 reads with no timeout; mic-985xx and lascar-el-usb drop decimal resolution by integer division; several drivers return FALSE from callbacks without sending an end packet.
+- 2026-12-02 components: Adopted libsigrok-drivers-energy-relay-misc: .agentic/knowledge/libsigrok-drivers-energy-relay-misc.md; 8 active requirements (REQ-DATA-ef4b5db4, REQ-REL-41c29f91, REQ-FUNC-adb55604, REQ-FUNC-a60addea, REQ-FUNC-706a5c90, REQ-FUNC-1ab491d9, REQ-FUNC-872247c2, REQ-FUNC-4b280f74); all Manual: bench verification. Teleinfo decoding has no requirement because its scan cannot succeed.
+- 2026-12-02 components: Finding libsigrok-drivers-energy-relay-misc (suspected defects, not fixed): teleinfo passes the whole buffer length as packet size to serial_stream_detect, so the scan always fails (api.c:53,79-80; serial.c:832), and its parser writes past data[13] and optarif[5] with sscanf/strcpy; rdtech-tc and rdtech-um stop polling for good after one lost or partial response and have no resynchronisation; rdtech-tc uses the fixed vendor AES-256 key in ECB mode (format obfuscation, not a secret) and configure checks nettle without the 3.0 minimum its aes256_* API needs; atorch stores a negative read result in size_t and corrupts its buffer index, and has no checksum check; baylibre-acme writes gpioN/direction before export so export never happens, treats GPIO errors as 'power on', passes NULL from g_dir_read_name to sscanf, and divides by zero at sample rate 0; bkprecision-1856d parses with locale-dependent strtod and never talks to the device at scan; dcttech-usbrelay calls wcslen on unread buffers and shifts 1U by a relay count that can reach 32; devantech-eth008 leaks one of the board's five TCP connections per scan; juntek-jds6600 blocks forever on a silent device and loses frequency precision above about 167 kHz through strtof.
+- 2026-12-02 components: All 25 components adopted: 25 knowledge pages (.agentic/knowledge/libsigrok-*.md) and 244 active requirements, 31 of them linked to existing tests (libsigrok tests/*.c or the 02_Tools driver-listing scripts); 117 driver requirements use Manual: bench verification. python .agentic/aegis.py check --full: errors=0; the only findings on these records are no-linked-tests warnings and manual-verification notes. Proceeding to close as instructed by the orchestrating session (parent RULING-003 automation); the owner still decides the close.
+- 2026-12-02 components: completed; next close (1 Done checklist item(s) left unticked)
+- 2026-12-02 close: Correction to the previous entry, measured over the 244 requirement files: 24 are linked to existing tests (not 31) and 108 use Manual: bench verification (not 117); the remaining 112 have empty linked_tests and are the post-adoption test backlog.
 
 ## Rulings
 
@@ -230,12 +243,24 @@ means no test exercises the component.
 ## State
 
 status: waiting
-reported: components - paused
-next: Continue with libsigrok-drivers-scpi-instruments
+reported: close - paused
+next: Close the adoption?
 must_read: .agentic/tasks/TASK-ccc346c1.md, .agentic/steps/adopt.md
-changed: Batch 4: knowledge pages libsigrok-drivers-la-usb-fx2, -la-usb-vendor, -la-ftdi-serial-net, -scope-scpi, -scope-direct; 42 active group-level requirements; 5 components ticked (20/25); 10 Log entries
-evidence: python .agentic/aegis.py check --full (exit 0; errors=0; my records show only no-linked-tests and manual-verification); claims spot-checked with sed/grep in 05_Software/libsigrok/src/hardware; no tests run (RULING-006)
-issues: All 42 batch-4 requirements rely on Manual bench verification with no hardware here; several upstream drivers have memory-safety defects on device-reported data (ols metadata, gwinstek-gds-800 buffers, hung-chang num_samples, bm85x earlier); hameg-hmo ignores frame limits above 1; zeroplus samplerate loop reads past its table
+changed: Batch 5 and close: knowledge pages libsigrok-drivers-scpi-instruments, -psu-load, -dmm, -sensors, -energy-relay-misc; 40 active requirements; all 25 components ticked; 25 pages and 244 requirements in total (24 linked to existing tests, 108 Manual bench, 112 backlog); delivery report appended
+evidence: python .agentic/aegis.py check --full (exit 0; errors=0 warnings=341 notes=120; my records show only no-linked-tests and manual-verification); python .agentic/aegis.py report TASK-ccc346c1 (exit 0); no tests run (RULING-006)
+issues: Owner close decision pending; .agentic/context/* reconciliation belongs to the orchestrator (RULING-002); report diff counts the whole shared branch since 970cdd8; no libsigrok test suite runs in any project build; many upstream drivers carry logged suspected defects
 spec_compliance:
 implementation_quality:
 review_round:
+
+## Delivery report (2026-12-02)
+
+- stage: close; type: adopt; branch: aegis/adopt-05-software
+- requirements: none linked
+- deviations: 1 recorded
+  - components: no characterization tests are written in this pass; untested behavior keeps empty linked_tests - parent RULING-006 (no libsigrok test suite is run by any 02_Tools script, so a new unrun test would be unverified evidence); cost: the post-adoption test backlog stays as check warnings.
+- explicit review: enabled; spec_compliance=not recorded; implementation_quality=not recorded; review_round=not recorded
+- diff vs task base 970cdd8: 542 file(s) changed, 21633 line(s) added
+- checks: errors=0 warnings=341 notes=120
+- checklist: 8/9 done; open: report appended and the owner agreed to close
+- components: 25/25 adopted

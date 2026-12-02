@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-FUNC-f331bbd7"
+
+title = "Stop environmental meter acquisitions at the configured limits"
+
+status = "active"
+
+requirement = """
+When the configured sample limit, or time limit where offered, is reached, the appa-55ii, center-3xx, mic-985xx, uni-t-ut32x, cem-dt-885x, colead-slm, pce-322a and tondaj-sl-814 drivers shall stop the acquisition and end the datafeed.
+"""
+
+verification = "Manual: capture --samples 7 from each meter and count seven sample lines before exit; where a time limit is offered, --time 3s ends within about 3 s plus one sample period."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/appa-55ii/protocol.c",
+    "05_Software/libsigrok/src/hardware/center-3xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/mic-985xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut32x/protocol.c",
+    "05_Software/libsigrok/src/hardware/cem-dt-885x/protocol.c",
+    "05_Software/libsigrok/src/hardware/colead-slm/protocol.c",
+    "05_Software/libsigrok/src/hardware/pce-322a/protocol.c",
+    "05_Software/libsigrok/src/hardware/tondaj-sl-814/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

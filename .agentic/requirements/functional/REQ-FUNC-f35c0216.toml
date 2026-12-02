@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-f35c0216"
+
+title = "Report regulation and protection state changes of power supplies and loads"
+
+status = "active"
+
+requirement = """
+When a polled regulation mode, output state or protection state differs from the value last reported, the rdtech-dps, rdtech-rd, korad-kaxxxxp, gwinstek-psp and itech-it8500 drivers shall send a meta packet carrying the corresponding configuration key with the new value.
+"""
+
+verification = "Manual: during a continuous capture force a CV to CC transition, toggle the output from the front panel and trip OVP or OCP where supported; one meta line appears per change."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rdtech-dps/protocol.c",
+    "05_Software/libsigrok/src/hardware/korad-kaxxxxp/protocol.c",
+    "05_Software/libsigrok/src/hardware/gwinstek-psp/protocol.c",
+    "05_Software/libsigrok/src/hardware/itech-it8500/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

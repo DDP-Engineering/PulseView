@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-DATA-84b1a93b"
+
+title = "Flag sound level readings with frequency and time weighting"
+
+status = "active"
+
+requirement = """
+While acquiring, the cem-dt-885x, colead-slm, kecheng-kc-330b, pce-322a and tondaj-sl-814 drivers shall emit each sound level sample in dB SPL with one frequency weighting flag and one time weighting flag matching the meter's current setting.
+"""
+
+verification = "Manual: place each meter in a 94 dB 1 kHz calibrator and capture 5 samples in A/F, A/S, C/F and C/S; the flags match the setting and the level reads 94 dB within 1 dB."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/cem-dt-885x/protocol.c",
+    "05_Software/libsigrok/src/hardware/colead-slm/protocol.c",
+    "05_Software/libsigrok/src/hardware/kecheng-kc-330b/protocol.c",
+    "05_Software/libsigrok/src/hardware/pce-322a/protocol.c",
+    "05_Software/libsigrok/src/hardware/tondaj-sl-814/protocol.c",
+    "05_Software/libsigrok/src/hardware/kecheng-kc-330b/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

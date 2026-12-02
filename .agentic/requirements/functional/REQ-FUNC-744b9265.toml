@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-744b9265"
+
+title = "Identify dedicated multimeters by their identification reply"
+
+status = "active"
+
+requirement = """
+When a scan is requested with a connection, the agilent-dmm, gmc-mh-1x-2x-rs232 and gmc-mh-2x-bd232 drivers shall create a device instance only after the meter's identification reply, or for GMC send mode its info message, matches a model in the driver's table, and set vendor and model from it.
+"""
+
+verification = "Manual: connect one known meter per driver, scan with conn=<port> and compare vendor and model with the label; a port with another serial device yields no device."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/agilent-dmm/api.c",
+    "05_Software/libsigrok/src/hardware/gmc-mh-1x-2x/api.c",
+    "05_Software/libsigrok/src/hardware/gmc-mh-1x-2x/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

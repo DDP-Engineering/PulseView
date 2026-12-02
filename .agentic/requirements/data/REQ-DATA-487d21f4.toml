@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-DATA-487d21f4"
+
+title = "Report multimeter overload as a non-finite value"
+
+status = "active"
+
+requirement = """
+When the meter reports an overload or invalid reading, the agilent-dmm, uni-t-ut181a and gmc-mh-1x-2x drivers shall emit a non-finite value, infinity where the protocol marks over-range and NaN otherwise.
+"""
+
+verification = "Manual: leave the resistance input open so the display shows OL, then apply more than full scale on a manual range; the captured values print inf or nan, never a finite number."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/agilent-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut181a/protocol.c",
+    "05_Software/libsigrok/src/hardware/gmc-mh-1x-2x/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

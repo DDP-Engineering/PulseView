@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-PLAT-f25b8f09"
+
+title = "Operate the HP 3457A and 3478A over an explicit GPIB connection"
+
+status = "active"
+
+requirement = """
+When given an explicit GPIB connection, the hp-3457a and hp-3478a drivers shall identify the meter by its native query, ID? answering HP3457A or the 3478A status bytes, and acquire readings over that connection, and without a connection they shall not scan.
+"""
+
+verification = "Manual: on Linux with linux-gpib, capture 5 samples from a 3478A in DCV across a 1.5 V cell and see about 1.5 V; set a quantity on a 3457A and capture 5 samples; without conn neither driver scans."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hp-3457a/api.c",
+    "05_Software/libsigrok/src/hardware/hp-3457a/protocol.c",
+    "05_Software/libsigrok/src/hardware/hp-3478a/api.c",
+    "05_Software/libsigrok/src/hardware/hp-3478a/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

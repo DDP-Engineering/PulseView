@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-6186fc60"
+
+title = "Create the channels and channel groups of the matched instrument profile"
+
+status = "active"
+
+requirement = """
+When a scpi-pps or rigol-dg device is created, the driver shall create the analog channels and per-output channel groups defined by the matched profile and report that profile's option list for each group.
+"""
+
+verification = "Manual: --show on a DP832 lists groups 1 to 3 with V, I and P channels and per-group voltage and current ranges; --show on a DG1022Z lists groups 1 and 2 and the counter channels FREQ1, PERIOD1, DUTY1 and WIDTH1."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/scpi-pps/api.c",
+    "05_Software/libsigrok/src/hardware/scpi-pps/profiles.c",
+    "05_Software/libsigrok/src/hardware/rigol-dg/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

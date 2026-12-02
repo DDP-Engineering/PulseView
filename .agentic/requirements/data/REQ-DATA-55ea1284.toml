@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-DATA-55ea1284"
+
+title = "Discard environmental meter frames that fail their framing check"
+
+status = "active"
+
+requirement = """
+When a received frame fails its driver-specific checksum, start or end byte or ASCII pattern check, the appa-55ii, center-3xx, mic-985xx, uni-t-ut32x, colead-slm, kecheng-kc-330b, pce-322a and tondaj-sl-814 drivers shall discard that frame without emitting an analog packet for it.
+"""
+
+verification = "Manual: replay captured APPA 55II and UT32x frames through a pty pair with every third frame corrupted and capture 10 samples; only the intact frames produce samples."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/appa-55ii/protocol.c",
+    "05_Software/libsigrok/src/hardware/center-3xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/mic-985xx/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-ut32x/protocol.c",
+    "05_Software/libsigrok/src/hardware/colead-slm/protocol.c",
+    "05_Software/libsigrok/src/hardware/kecheng-kc-330b/protocol.c",
+    "05_Software/libsigrok/src/hardware/pce-322a/protocol.c",
+    "05_Software/libsigrok/src/hardware/tondaj-sl-814/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

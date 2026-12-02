@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-DATA-2ac12b11"
+
+title = "Emit labelled analog readings from polled SCPI instruments"
+
+status = "active"
+
+requirement = """
+While an acquisition runs, the scpi-pps, scpi-dmm, rigol-dg, siglent-sdl10x0, hp-3457a and hp-3478a drivers shall poll the instrument and emit one analog value per reading whose measured quantity, unit and channel correspond to the quantity measured.
+"""
+
+verification = "Manual: with DP832 CH1 at 5 V into 10 ohm, capture V1 and I1 for 5 samples and see about 5 V and 0.5 A; on a 34465A in DCV capture 5 samples and see volts with the DC flag."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/scpi-pps/protocol.c",
+    "05_Software/libsigrok/src/hardware/scpi-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/rigol-dg/protocol.c",
+    "05_Software/libsigrok/src/hardware/siglent-sdl10x0/protocol.c",
+    "05_Software/libsigrok/src/hardware/hp-3457a/protocol.c",
+    "05_Software/libsigrok/src/hardware/hp-3478a/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

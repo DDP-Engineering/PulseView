@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-REL-41c29f91"
+
+title = "Discard power meter packets that fail their validity check"
+
+status = "active"
+
+requirement = """
+If a received packet fails its driver's validity check, decryption with magic and CRC for rdtech-tc, model id with trailer or XOR checksum for rdtech-um, or header, message type and length for atorch, then the atorch, rdtech-tc and rdtech-um drivers shall emit no analog values from that packet.
+"""
+
+verification = "Manual: insert a serial tap that flips one byte in the meter's response; the debug log reports the rejected packet and no sample with corrupted values appears in the capture."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/rdtech-tc/protocol.c",
+    "05_Software/libsigrok/src/hardware/rdtech-um/protocol.c",
+    "05_Software/libsigrok/src/hardware/atorch/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

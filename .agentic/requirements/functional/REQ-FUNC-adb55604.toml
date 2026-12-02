@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-adb55604"
+
+title = "Switch relays through per-relay channel groups"
+
+status = "active"
+
+requirement = """
+When an application sets the enabled state on a relay channel group of dcttech-usbrelay, icstation-usbrelay or devantech-eth008, or on the device without a group, the driver shall switch that relay or all relays and return the new state on later reads of the enabled state.
+"""
+
+verification = "Manual: toggle each relay group and the device-level enabled state on each board and confirm the click and contact continuity with a DMM, then read back enabled per group."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/dcttech-usbrelay/api.c",
+    "05_Software/libsigrok/src/hardware/dcttech-usbrelay/protocol.c",
+    "05_Software/libsigrok/src/hardware/icstation-usbrelay/api.c",
+    "05_Software/libsigrok/src/hardware/icstation-usbrelay/protocol.c",
+    "05_Software/libsigrok/src/hardware/devantech-eth008/api.c",
+    "05_Software/libsigrok/src/hardware/devantech-eth008/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
