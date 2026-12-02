@@ -1,6 +1,6 @@
 # TASK-6ec546a4 - Adopt the migration-affected repositories in 05_Software
 
-stage: close
+stage: done
 type: adopt
 interaction: checkpoint
 requirements:
@@ -95,6 +95,7 @@ Proposed behaviors: none - adoption records existing behavior only.
 - 2026-12-02 components: All three children adopted every agreed component: pulseview 16/16 (154 requirements), libsigrok 25/25 (244), libsigrokdecode 13/13 (85); 54 knowledge pages; each child is paused at close awaiting the owner.
 - 2026-12-02 components: Context reconciled by the orchestrator (RULING-002): .agentic/context/project.md and environment.md populated from the surveyed checkout and the children's hand-off facts.
 - 2026-12-02 components: completed; next close (9 Done checklist item(s) left unticked)
+- 2026-12-02 close: completed; next done (2 Done checklist item(s) left unticked; review verdicts not both approved)
 
 ## Rulings
 
@@ -104,16 +105,17 @@ Proposed behaviors: none - adoption records existing behavior only.
 - RULING-004 | date=2026-12-02 | decision=Owner approved all three child component lists as proposed: pulseview 16, libsigrok 25, libsigrokdecode 13; pulseview-resources and pulseview-docs get knowledge pages only, no requirements | reason=Owner reply 'Aprob toate' to the lists presented on 2026-12-02; the boundary-only default for resources/docs was stated with the lists and not objected to | source=user | supersedes=none
 - RULING-005 | date=2026-12-02 | decision=Phase 2 runs in batches of up to five components per child-session turn; after each batch the orchestrator verifies and commits, then tells the child to continue | reason=Gives commit checkpoints and review points without per-component owner pauses (RULING-003) | source=technical | supersedes=none
 - RULING-006 | date=2026-12-02 | decision=No new characterization tests in this adoption pass; untested behavior stays visible through empty linked_tests | reason=None of the three repositories' test suites is run by any 02_Tools script and building them needs the container builders; an unbuilt, unrun test would be unverified evidence | source=technical | supersedes=none
+- RULING-007 | date=2026-12-02 | decision=Close the adoption | reason=Owner replied 'Închide adopția' on 2026-12-02 after reviewing the summary and findings presented by the orchestrating session | source=user | supersedes=none
 
 
 ## State
 
-status: blocked
-reported: close - blocked
-next: Close the adoption (parent and three children)?
-must_read: .agentic/tasks/TASK-6ec546a4.md, .agentic/steps/adopt.md
-changed: Children done to close; context pages reconciled; report appended
-evidence: aegis.py check --full: errors=0 warnings=342 notes=119
+status: done
+reported: close - completed
+next: implementation guidance complete; commit, push and integration belong to the developer
+must_read: .agentic/tasks/TASK-6ec546a4.md
+changed: Adoption closed with owner agreement
+evidence: aegis.py check --full: errors=0
 issues: Suspected defects are logged as consolidated findings in the child journals, not yet opened as fix tasks; test backlog = 342 no-linked-tests warnings
 spec_compliance:
 implementation_quality:
