@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-96fded0e"
+
+title = "Find USB devices by vendor and product id or by bus and address"
+
+status = "active"
+
+requirement = """
+When sr_usb_find() receives a connection string of four hexadecimal digits, a period and four hexadecimal digits, or a decimal bus number up to 255, a period and a decimal address up to 127, libsigrok shall return one USB device instance for every attached device whose vendor and product id, or bus and address, match.
+"""
+
+verification = "With known devices attached, look up by 'vvvv.pppp' and by 'bus.addr' and compare the returned instances; out-of-range and malformed strings return no devices."
+
+affected_paths = [
+    "05_Software/libsigrok/src/usb.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

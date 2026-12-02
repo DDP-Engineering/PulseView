@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-20ea9f4a"
+
+title = "Resolve UART-over-HID chips by name or USB identifiers"
+
+status = "active"
+
+requirement = """
+When a HID port specification names one of the chips bu86x, ch9325, cp2110 or victor, or a HID device reports a USB vendor and product id listed for one of those chips, the HID serial backend shall use that chip's transfer routines.
+"""
+
+verification = "Resolve each chip name and each listed VID:PID pair (0820:0001, 1a86:e008, 04fa:2490, 10c4:ea80, 1244:d237) and an unknown pair; open 'hid/cp2110/raw=<path>' on a CP2110 cable and exchange loopback data."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial_hid.c",
+    "05_Software/libsigrok/src/serial_hid.h",
+    "05_Software/libsigrok/src/serial_hid_bu86x.c",
+    "05_Software/libsigrok/src/serial_hid_ch9325.c",
+    "05_Software/libsigrok/src/serial_hid_cp2110.c",
+    "05_Software/libsigrok/src/serial_hid_victor.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

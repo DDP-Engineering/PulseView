@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-d1fc0abd"
+
+title = "Select the serial backend from the port name prefix"
+
+status = "active"
+
+requirement = """
+When serial_open() is called, libsigrok shall use the HID backend for a port name 'hid' or starting with 'hid/', otherwise the Bluetooth backend for 'bt' or 'bt/...', otherwise the raw TCP backend for 'tcp-raw/...', and otherwise libserialport, returning SR_ERR_NA when the selected backend is not compiled in.
+"""
+
+verification = "Open ports named 'hid/ch9325', 'bt/rfcomm/00:11:22:33:44:55', 'tcp-raw/localhost/2000' and '/dev/ttyUSB0' with backend stubs and check which backend's open was called; in a build without HID support 'hid/...' returns SR_ERR_NA."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial.c",
+    "05_Software/libsigrok/src/serial_hid.c",
+    "05_Software/libsigrok/src/serial_bt.c",
+    "05_Software/libsigrok/src/serial_tcpraw.c",
+    "05_Software/libsigrok/src/serial_libsp.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

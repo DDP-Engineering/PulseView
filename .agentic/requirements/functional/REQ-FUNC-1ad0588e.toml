@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-1ad0588e"
+
+title = "Initialize the UT-D04 HID cable before reading meter data"
+
+status = "active"
+
+requirement = """
+When the uni-t-dmm driver first polls a device during acquisition, it shall send the HID feature report that sets the cable's baud rate from the model entry before reading data chunks.
+"""
+
+verification = "Capture USB traffic from a UT-D04 (CH9325) cable during acquisition start and check that the baud-rate feature report precedes the first interrupt read."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/uni-t-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-dmm/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

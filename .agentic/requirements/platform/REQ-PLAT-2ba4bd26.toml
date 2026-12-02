@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-2ba4bd26"
+
+title = "Upload EZ-USB firmware with the CPU held in reset"
+
+status = "active"
+
+requirement = """
+When ezusb_upload_firmware() is called, libsigrok shall set the USB configuration, write 1 to the CPUCS register at 0xE600, send the firmware image in chunks of at most 4 KiB with vendor request 0xA0 at increasing offsets, and then write 0 to CPUCS.
+"""
+
+verification = "Record the control transfers of an fx2lafw firmware upload with usbmon or Wireshark and compare the sequence, request codes, offsets and chunk sizes."
+
+affected_paths = [
+    "05_Software/libsigrok/src/ezusb.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

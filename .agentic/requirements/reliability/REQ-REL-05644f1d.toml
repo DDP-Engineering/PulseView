@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-05644f1d"
+
+title = "Resynchronize meter streams by skipping invalid bytes"
+
+status = "active"
+
+requirement = """
+While acquiring, if the buffered bytes at the current position fail the model's packet validity check, the serial-dmm driver shall discard one byte and check again at the next position without parsing the rejected bytes.
+"""
+
+verification = "Inject garbage bytes before and between valid packets of a replayed stream; the emitted samples equal those of the clean stream."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-dmm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

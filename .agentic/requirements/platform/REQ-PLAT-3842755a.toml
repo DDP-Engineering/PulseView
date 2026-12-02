@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-3842755a"
+
+title = "Frame USBTMC bulk messages and match their tags"
+
+status = "active"
+
+requirement = """
+When the USBTMC transport sends a command or a request for device-dependent data, it shall frame the bulk-OUT message with a 12-byte header holding the message id, a non-zero tag incremented per message, its complement and the little-endian transfer size, padded to a multiple of 4 bytes, and shall accept a bulk-IN response only when its message id, tag and complemented tag match the request.
+"""
+
+verification = "Capture USB traffic with usbmon or Wireshark against a USBTMC instrument and check headers, padding and the tag wrapping from 255 to 1; inject a response with a mismatched tag and observe it is rejected."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi_usbtmc_libusb.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

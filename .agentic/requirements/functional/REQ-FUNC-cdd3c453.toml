@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-cdd3c453"
+
+title = "Detect line termination in serial SCPI responses"
+
+status = "active"
+
+requirement = """
+When the serial SCPI transport receives a chunk ending in a line feed, or in a line feed followed by a carriage return, it shall mark the response complete and exclude that trailing carriage return from the returned data.
+"""
+
+verification = "Over a pty or loopback port, send '1.0\\n', '1.0\\n\\r' and '1.0'; the first two complete the response without the carriage return, the third does not."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi_serial.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

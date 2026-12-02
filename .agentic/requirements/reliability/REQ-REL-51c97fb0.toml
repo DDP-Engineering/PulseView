@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-51c97fb0"
+
+title = "Time out SCPI reads after a period of inactivity"
+
+status = "active"
+
+requirement = """
+While libsigrok reads an SCPI response and the transport reports neither completion nor new data, libsigrok shall return SR_ERR_TIMEOUT once the instance's read timeout, 1 second by default, has elapsed since the last received chunk.
+"""
+
+verification = "With a mock transport that never returns data, a query fails with SR_ERR_TIMEOUT after about one second; with a mock that trickles bytes every half second, the query completes."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

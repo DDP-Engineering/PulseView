@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-055e0e83"
+
+title = "Parse configuration strings into typed variants"
+
+status = "active"
+
+requirement = """
+When ConfigKey::parse_string() is given text for a configuration data type of uint64, string, bool, float, rational period, rational voltage, int32 or uint32, libsigrokcxx shall return a variant of GVariant type t, s, b, d, (tt), (tt), i or u respectively holding the parsed value.
+"""
+
+verification = "Table-driven test: '1k' for uint64 gives t 1000, '1/10' for a period gives (tt) 1,10, 'true' gives b true, '2.5' gives d 2.5."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/cxx/ConfigKey_methods.cpp",
+    "05_Software/libsigrok/bindings/cxx/ConfigKey_methods.hpp",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

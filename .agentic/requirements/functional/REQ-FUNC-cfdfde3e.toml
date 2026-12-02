@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-cfdfde3e"
+
+title = "Parse Bluetooth port specifications with per-type defaults"
+
+status = "active"
+
+requirement = """
+When a port named bt/<type>/<address> with optional channel, handle_rx, handle_tx, handle_cccd, value_cccd or mtu options is opened, the Bluetooth serial backend shall connect to that address using the connection type's default RFCOMM channel or BLE handles, CCCD value and MTU, with each given option replacing its default.
+"""
+
+verification = "Parse specifications for each connection type with and without overrides and compare the resulting settings; a specification with fewer than three fields or an unknown type is refused."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial_bt.c",
+    "05_Software/libsigrok/src/bt/bt_bluez.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

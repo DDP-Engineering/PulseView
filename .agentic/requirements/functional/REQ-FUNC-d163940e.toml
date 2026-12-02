@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-d163940e"
+
+title = "Wrap libsigrok initialization in a shared C++ context"
+
+status = "active"
+
+requirement = """
+When Context::create() is called, libsigrokcxx shall initialize libsigrok, register every hardware driver, input format and output format by name, and return a shared Context whose final release exits libsigrok.
+"""
+
+verification = "Create a context and check that drivers(), input_formats() and output_formats() contain 'demo', 'csv' and 'srzip'; release the last reference and observe sr_exit() being called."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/cxx/classes.cpp",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-69ffa822"
+
+title = "Read IEEE 488.2 definite-length block responses"
+
+status = "active"
+
+requirement = """
+When sr_scpi_get_block() receives a response starting with '#', a digit n from 1 to 9 and n decimal length digits, libsigrok shall return only the announced number of data bytes without the header, and shall return SR_ERR_DATA for a response not starting with '#' and SR_ERR_NA for an indefinite-length header, a hash sign followed by the digit zero.
+"""
+
+verification = "Deliver '#15hello' in several fragments through a mock transport and receive exactly 'hello'; a response starting with 'X' yields SR_ERR_DATA and one starting with a hash sign and the digit zero yields SR_ERR_NA."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

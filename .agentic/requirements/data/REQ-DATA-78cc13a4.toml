@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-78cc13a4"
+
+title = "Adopt configuration values returned by libsigrok without extra references"
+
+status = "active"
+
+requirement = """
+When Configurable::config_get() or config_list() succeeds, libsigrokcxx shall return a Glib::VariantBase or Glib::VariantContainerBase that takes over the single reference returned by libsigrok, and config_set() shall pass the caller's value to libsigrok without transferring ownership.
+"""
+
+verification = "On the demo driver, get, list and set samplerate under a GLib reference-count trace or leak checker and observe no leaked or over-released variants."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/cxx/classes.cpp",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

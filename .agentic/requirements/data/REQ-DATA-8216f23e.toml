@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-DATA-8216f23e"
+
+title = "Frame Modbus RTU messages with a CRC and validate replies"
+
+status = "active"
+
+requirement = """
+When a Modbus request is exchanged over serial RTU, libsigrok shall send the slave address, the request PDU and a CRC16 seeded with 0xFFFF, and shall report an error for a reply with a different slave address, a wrong CRC, an exception function code, or a function code or length that does not match the request.
+"""
+
+verification = "Replay recorded RTU frames through a serial stub into sr_modbus_read_holding_registers(): a good frame succeeds; frames with a bad CRC, another slave address or an exception code fail."
+
+affected_paths = [
+    "05_Software/libsigrok/src/modbus/modbus.c",
+    "05_Software/libsigrok/src/modbus/modbus_serial_rtu.c",
+    "05_Software/libsigrok/src/crc.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

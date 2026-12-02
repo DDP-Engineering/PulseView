@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-3c97d1c1"
+
+title = "Reject malformed serialcomm strings before configuring the port"
+
+status = "active"
+
+requirement = """
+If a serialcomm string lacks a leading non-zero speed, continues with text not starting with '/', or gives an rts, dtr or flow value outside its allowed digits, then serial_set_paramstr() shall return SR_ERR_ARG without changing the port configuration.
+"""
+
+verification = "With a stubbed backend set_params, parse 'abc', '0', '9600x', '9600/8n1/rts=2' and '9600/8n1/flow=3'; each returns SR_ERR_ARG and set_params is not called."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-b56759ed"
+
+title = "Parse module option strings using the option's default type"
+
+status = "active"
+
+requirement = """
+When Option::parse_string() is called, libsigrokcxx shall choose the target data type from the GVariant type of the option's default value, one of uint64, string, boolean, double, int32 or uint32, and parse the text with ConfigKey::parse_string().
+"""
+
+verification = "Parse strings for the csv input options samplerate (uint64), header (boolean) and column_separator (string) and compare the resulting variant types and values."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/cxx/classes.cpp",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

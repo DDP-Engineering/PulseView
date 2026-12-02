@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-aae75cc8"
+
+title = "Detect table-driven serial meters by a valid packet"
+
+status = "active"
+
+requirement = """
+When a serial-dmm model is scanned with a connection, the serial-dmm driver shall report a device only after it receives, within 3000 ms, a packet that passes the model's packet validity check, using the given serialcomm or otherwise the model's default serialcomm.
+"""
+
+verification = "Replay a valid and an invalid byte stream for one model through a virtual serial port; the valid stream yields one device, the invalid stream none."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-dmm/api.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

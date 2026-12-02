@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-af545e19"
+
+title = "Poll *OPC? a bounded number of times"
+
+status = "active"
+
+requirement = """
+When sr_scpi_get_opc() is called, libsigrok shall query *OPC? up to 100 times with a 10 ms pause between attempts, returning SR_OK on the first true response and SR_ERR after the last unsuccessful attempt.
+"""
+
+verification = "With a mock transport answering 0 k times and then 1, count the queries and observe SR_OK; with answers that are always 0, observe SR_ERR after 100 queries."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

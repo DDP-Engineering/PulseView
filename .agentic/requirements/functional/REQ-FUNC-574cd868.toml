@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-574cd868"
+
+title = "Detect a valid packet in a serial byte stream"
+
+status = "active"
+
+requirement = """
+When serial_stream_detect() has received at least one packet length of bytes from its current check position and the validity callback accepts them before the timeout, libsigrok shall return SR_OK with the number of received bytes and the packet length, advancing past rejected leading bytes, and shall return SR_ERR_ARG when the buffer is smaller than twice the packet size.
+"""
+
+verification = "Feed leading garbage followed by a valid packet through a stubbed non-blocking read and observe SR_OK with the expected counts; call with a buffer smaller than twice the packet size and observe SR_ERR_ARG."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

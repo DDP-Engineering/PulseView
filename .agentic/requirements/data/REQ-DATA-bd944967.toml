@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-bd944967"
+
+title = "Emit meter samples only for recognized quantities on enabled channels"
+
+status = "active"
+
+requirement = """
+When a meter packet has been parsed for a channel, the serial-dmm driver shall send an analog packet for that channel only if the parser set a measured quantity and the channel is enabled.
+"""
+
+verification = "Replay packets with the channel disabled and with a mode the parser does not map; no analog packet is sent, while a normal reading on an enabled channel is sent."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-dmm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

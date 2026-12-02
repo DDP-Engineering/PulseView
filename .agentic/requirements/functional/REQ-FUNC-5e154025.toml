@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-5e154025"
+
+title = "Read one terminated line from a serial port"
+
+status = "active"
+
+requirement = """
+When serial_readline() receives a carriage return or line feed before its buffer is full or its timeout expires, libsigrok shall return SR_OK with the line, without the terminator, NUL-terminated in the buffer and its length in the length argument.
+"""
+
+verification = "Feed the bytes 'OK\\r' through a stubbed backend and observe 'OK' with length 2; with no data until the timeout, observe SR_OK with length 0."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

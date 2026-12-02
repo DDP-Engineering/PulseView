@@ -1,0 +1,35 @@
+schema = 1
+
+id = "REQ-FUNC-41d1ed29"
+
+title = "Select the SCPI transport from the connection string prefix"
+
+status = "active"
+
+requirement = """
+When an SCPI device instance is created for a resource string, libsigrok shall use the first compiled-in transport, in the order tcp-raw, tcp-rigol, usbtmc, vxi, visa, libgpib and serial, whose prefix starts the resource string, with the serial transport accepting any resource that no other prefix matches.
+"""
+
+verification = "Create instances for 'tcp-raw/host/5025', 'tcp-rigol/host/5555', 'vxi/host' and '/dev/ttyUSB0' and inspect the selected transport; 'tcp-raw/host' without a port yields no instance."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+    "05_Software/libsigrok/src/scpi.h",
+    "05_Software/libsigrok/src/scpi/scpi_tcp.c",
+    "05_Software/libsigrok/src/scpi/scpi_serial.c",
+    "05_Software/libsigrok/src/scpi/scpi_vxi.c",
+    "05_Software/libsigrok/src/scpi/scpi_usbtmc_libusb.c",
+    "05_Software/libsigrok/src/scpi/scpi_visa.c",
+    "05_Software/libsigrok/src/scpi/scpi_libgpib.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-5effdc63"
+
+title = "Build the C++ bindings only when their prerequisites are present"
+
+status = "active"
+
+requirement = """
+If no C++11 or newer compiler mode, no glibmm, no Doxygen or no suitable Python is available, then configure shall disable the C++ bindings and list the missing prerequisites in its summary.
+"""
+
+verification = "Run configure with doxygen removed from PATH and observe the C++ bindings reported as disabled with Doxygen listed as missing."
+
+affected_paths = [
+    "05_Software/libsigrok/configure.ac",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

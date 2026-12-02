@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-PLAT-0493b64a"
+
+title = "Open and close VXI instrument links"
+
+status = "active"
+
+requirement = """
+When a VXI SCPI instance is opened, libsigrok shall create a TCP RPC client for the DEVICE_CORE program at the configured host and create a device link through it, and on close shall destroy the link before destroying the RPC client.
+"""
+
+verification = "Against a VXI instrument or simulator, trace the RPC calls on open and close: create_link after client creation, destroy_link before the client is destroyed."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi_vxi.c",
+    "05_Software/libsigrok/src/scpi/vxi_clnt.c",
+    "05_Software/libsigrok/src/scpi/vxi_xdr.c",
+    "05_Software/libsigrok/src/scpi/vxi.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

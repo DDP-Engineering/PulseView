@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-708a79f3"
+
+title = "Create one analog channel per meter display"
+
+status = "active"
+
+requirement = """
+When a serial-dmm device of a multi-display family is found, the serial-dmm driver shall create one analog channel per display: two for bm52x and bm86x, three named main, sub and bar for eev121gw, two named main and sub for ms2115b, and four for metex14 four-packet meters.
+"""
+
+verification = "Scan each multi-display model against a replayed stream and compare the created channel count and names."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-dmm/api.c",
+    "05_Software/libsigrok/src/dmm/eev121gw.c",
+    "05_Software/libsigrok/src/dmm/ms2115b.c",
+    "05_Software/libsigrok/src/dmm/metex14.c",
+    "05_Software/libsigrok/src/dmm/bm52x.c",
+    "05_Software/libsigrok/src/dmm/bm86x.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

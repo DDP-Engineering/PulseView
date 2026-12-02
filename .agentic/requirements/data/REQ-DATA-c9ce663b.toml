@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-c9ce663b"
+
+title = "Parse SCPI scalar responses independently of the locale"
+
+status = "active"
+
+requirement = """
+When sr_scpi_get_bool(), sr_scpi_get_int(), sr_scpi_get_float() or sr_scpi_get_double() receives a response, libsigrok shall remove one trailing line feed and one trailing carriage return, parse the value independently of the process locale, and return SR_ERR_DATA for text that is not a valid value of the requested type, including a non-integral value for an integer query.
+"""
+
+verification = "Under LC_NUMERIC=de_DE, query responses '1.5E-3\\r\\n', 'ON', '2.0', '2.5' and 'abc' through a mock transport and compare the parsed values and SR_ERR_DATA results."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

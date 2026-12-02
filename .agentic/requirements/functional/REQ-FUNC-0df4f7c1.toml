@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-0df4f7c1"
+
+title = "Deliver datafeed packets to C++ callbacks as typed wrappers"
+
+status = "active"
+
+requirement = """
+When a session emits a datafeed packet, libsigrokcxx shall call each registered datafeed callback with the Device wrapper of the emitting device and a Packet whose payload is the Header, Meta, Logic or Analog wrapper matching the packet type.
+"""
+
+verification = "Run the demo driver with a sample limit and a C++ datafeed callback; check that the payload type matches each packet's PacketType and the device is the demo device."
+
+affected_paths = [
+    "05_Software/libsigrok/bindings/cxx/classes.cpp",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

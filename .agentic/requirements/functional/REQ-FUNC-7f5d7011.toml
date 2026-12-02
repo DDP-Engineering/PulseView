@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-7f5d7011"
+
+title = "Open raw TCP serial connections"
+
+status = "active"
+
+requirement = """
+When a port named tcp-raw/<host>/<port> with a non-empty host and port is opened, libsigrok shall resolve the address and connect a stream socket to the first resolved address that accepts the connection, returning SR_ERR_ARG for a malformed name and an error when no address accepts.
+"""
+
+verification = "Open 'tcp-raw/localhost/<port>' against a local listener and exchange data; open a closed port and 'tcp-raw/localhost' and observe the errors."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial_tcpraw.c",
+    "05_Software/libsigrok/src/tcp.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

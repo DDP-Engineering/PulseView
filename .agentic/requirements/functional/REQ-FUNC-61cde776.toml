@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-61cde776"
+
+title = "Send table commands with cached channel selection"
+
+status = "active"
+
+requirement = """
+When sr_scpi_cmd() or sr_scpi_cmd_resp() is invoked with a command identifier and a channel name, libsigrok shall send the table's channel-select command formatted with that channel name only when it differs from the last selected channel, and then send the table's command for the identifier.
+"""
+
+verification = "With a recording mock transport, issue two commands for the same channel and one for another channel; the select command is sent twice in total, once per channel change, each followed by the requested command."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+    "05_Software/libsigrok/src/scpi.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

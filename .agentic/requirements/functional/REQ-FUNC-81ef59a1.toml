@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-81ef59a1"
+
+title = "Stop table-driven meter acquisitions at the software limits"
+
+status = "active"
+
+requirement = """
+When the configured sample or time limit of a serial-dmm, serial-lcr, uni-t-dmm or kern-scale acquisition is reached, the driver shall stop the acquisition.
+"""
+
+verification = "Run each driver against a replayed stream with LIMIT_SAMPLES set to N and with LIMIT_MSEC set, and observe the acquisition end after N samples or the time limit."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/serial-lcr/protocol.c",
+    "05_Software/libsigrok/src/hardware/uni-t-dmm/protocol.c",
+    "05_Software/libsigrok/src/hardware/kern-scale/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

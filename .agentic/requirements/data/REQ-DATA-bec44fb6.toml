@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-DATA-bec44fb6"
+
+title = "Report continuity mode as a boolean reading"
+
+status = "active"
+
+requirement = """
+When an fs9721, fs9922 or es519xx packet indicates continuity mode, the meter parser shall report the continuity quantity with the boolean unit and a value of 1 for a closed circuit and 0 otherwise.
+"""
+
+verification = "Feed continuity packets with a low reading and with an open-circuit overload for each family and observe 1 and 0 respectively."
+
+affected_paths = [
+    "05_Software/libsigrok/src/dmm/fs9721.c",
+    "05_Software/libsigrok/src/dmm/fs9922.c",
+    "05_Software/libsigrok/src/dmm/es519xx.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

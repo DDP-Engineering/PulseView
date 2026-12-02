@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-32f418f0"
+
+title = "Parse the *IDN? response into instrument identity fields"
+
+status = "active"
+
+requirement = """
+When sr_scpi_get_hw_id() receives a comma-separated *IDN? response with at least three fields, libsigrok shall return the manufacturer without any leading 'IDN ' marker, the model, the serial number and the firmware version with surrounding whitespace removed, using 'Unknown' as serial number when exactly three fields are present, and shall return SR_ERR_DATA for fewer fields.
+"""
+
+verification = "With a mock transport, return four-field, three-field, 'IDN '-prefixed and two-field responses and compare the identity fields; the two-field response yields SR_ERR_DATA."
+
+affected_paths = [
+    "05_Software/libsigrok/src/scpi/scpi.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

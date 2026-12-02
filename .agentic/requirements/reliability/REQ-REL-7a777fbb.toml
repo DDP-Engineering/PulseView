@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-7a777fbb"
+
+title = "Re-request packets from polled meters"
+
+status = "active"
+
+requirement = """
+While acquiring from a serial-dmm model that has a packet request routine, the serial-dmm driver shall send a new request after each processed packet, waiting the model's request delay, and again whenever the model's request timeout expires without a packet.
+"""
+
+verification = "Use a mock serial port that records writes and answers some requests: a request follows each answer after the delay, and an unanswered request is repeated after the timeout."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-dmm/protocol.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

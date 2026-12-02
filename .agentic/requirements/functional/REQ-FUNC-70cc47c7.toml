@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-70cc47c7"
+
+title = "Configure a serial port from a serialcomm string"
+
+status = "active"
+
+requirement = """
+When serial_set_paramstr() receives a string of the form <baud>[/<5-8><n|e|o><1|2>] followed by optional /rts=0|1, /dtr=0|1 and /flow=0|1|2 options, libsigrok shall apply the parsed speed, data bits, stop bits, flow control and handshake lines, defaulting to 8 data bits, no parity, 1 stop bit, no flow control and unchanged RTS and DTR.
+"""
+
+verification = "With a stubbed backend set_params, parse '9600', '9600/7o2' and '9600/8n1/rts=1/dtr=0/flow=2' and compare the recorded speed, data bits, stop bits, flow control, RTS and DTR arguments."
+
+affected_paths = [
+    "05_Software/libsigrok/src/serial.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-5ad59219"
+
+title = "Frame LCR readings with their measurement parameters"
+
+status = "active"
+
+requirement = """
+When the serial-lcr driver processes a valid packet that yields at least one value, it shall send meta packets for a changed output frequency or equivalent circuit model, followed by the primary and secondary values inside one frame.
+"""
+
+verification = "Replay ES51919 packets whose test frequency changes and record the datafeed: meta packets appear only on change, and each packet's values are enclosed by frame begin and end."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/serial-lcr/protocol.c",
+    "05_Software/libsigrok/src/lcr/es51919.c",
+    "05_Software/libsigrok/src/lcr/vc4080.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

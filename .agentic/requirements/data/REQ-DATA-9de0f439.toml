@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-DATA-9de0f439"
+
+title = "Derive meter reading digits from the decoded decimal exponent"
+
+status = "active"
+
+requirement = """
+When an fs9721, es519xx, ut71x or vc870 parser decodes a value, it shall set the analog encoding digits and specification digits to the negative of the decimal exponent applied to the raw display integer.
+"""
+
+verification = "Feed one packet per range of each family and compare the encoding and specification digits with the expected decimal places."
+
+affected_paths = [
+    "05_Software/libsigrok/src/dmm/fs9721.c",
+    "05_Software/libsigrok/src/dmm/es519xx.c",
+    "05_Software/libsigrok/src/dmm/ut71x.c",
+    "05_Software/libsigrok/src/dmm/vc870.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = ""        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
