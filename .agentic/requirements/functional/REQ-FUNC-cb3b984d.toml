@@ -1,0 +1,39 @@
+schema = 1
+
+id = "REQ-FUNC-cb3b984d"
+
+title = "Annotate the frames of the leaf serial-bus decoders"
+
+status = "active"
+
+requirement = """
+Each leaf decoder in the serial-bus group shall annotate the frame fields of its protocol: ssi32 the CTRL or ACK frame of each SPI chip-select period, sdq the BREAK, bits and LSB-first bytes from low-pulse widths at the configured bitrate, lfast the sync, header, payload and sleep bit of each frame (publishing data-channel payloads as (ss, es, byte) lists), sipi the header, address, data and CRC-CCITT verdict of each LFAST payload, ps2 the start, data, odd-parity and stop bits of device-to-host frames, and lpc the START, cycle type, address, turn-around, SYNC and data fields of LPC cycles.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated capture of one valid frame and asserts the field annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ssi32/pd.py",
+    "05_Software/libsigrokdecode/decoders/ssi32/__init__.py",
+    "05_Software/libsigrokdecode/decoders/sdq/pd.py",
+    "05_Software/libsigrokdecode/decoders/sdq/__init__.py",
+    "05_Software/libsigrokdecode/decoders/lfast/pd.py",
+    "05_Software/libsigrokdecode/decoders/lfast/__init__.py",
+    "05_Software/libsigrokdecode/decoders/sipi/pd.py",
+    "05_Software/libsigrokdecode/decoders/sipi/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ps2/pd.py",
+    "05_Software/libsigrokdecode/decoders/ps2/__init__.py",
+    "05_Software/libsigrokdecode/decoders/lpc/pd.py",
+    "05_Software/libsigrokdecode/decoders/lpc/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "These decoders end their stacks; their annotations are the user-visible result."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

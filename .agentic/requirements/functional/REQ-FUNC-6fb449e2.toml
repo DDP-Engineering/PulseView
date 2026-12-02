@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-6fb449e2"
+
+title = "Decode ARM TPIU, ITM and ETMv3 trace streams"
+
+status = "active"
+
+requirement = """
+When arm_tpiu is stacked on uart, it shall strip 16-byte TPIU frames synchronized on FF FF FF 7F (shifted by sync_offset) and re-publish the bytes of the selected stream as uart-style ['DATA', 0, (byte, [])] packets; when arm_itm or arm_etmv3 is stacked on that byte stream, it shall decode ITM/DWT packets (stimulus text per port, timestamps, exception trace, PC samples, watchpoints) or ETMv3 I-sync, branch and P-header packets, and, when elffile is set, name source lines and functions by running the objdump command with objdump_opts.
+"""
+
+verification = "Untested. A settling test decodes a recorded SWO capture through uart, arm_tpiu and arm_itm and asserts stimulus text and timestamps; the objdump mapping needs a test ELF and the ARM binutils."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/arm_tpiu/pd.py",
+    "05_Software/libsigrokdecode/decoders/arm_tpiu/__init__.py",
+    "05_Software/libsigrokdecode/decoders/arm_itm/pd.py",
+    "05_Software/libsigrokdecode/decoders/arm_itm/__init__.py",
+    "05_Software/libsigrokdecode/decoders/arm_etmv3/pd.py",
+    "05_Software/libsigrokdecode/decoders/arm_etmv3/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "SWO trace through a UART-capable analyzer is a cheap alternative to a trace probe."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

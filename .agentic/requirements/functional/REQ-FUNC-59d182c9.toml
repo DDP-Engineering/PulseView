@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-59d182c9"
+
+title = "Refuse timing-based serial decoding without a samplerate"
+
+status = "active"
+
+requirement = """
+If uart, onewire_link or sdq starts decoding without a samplerate, then the decoder shall raise SamplerateError and emit no annotations.
+"""
+
+verification = "Untested. A settling test runs each decoder through the engine without srd_session_metadata_set and expects the SamplerateError message in the log and no annotation output."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/uart/pd.py",
+    "05_Software/libsigrokdecode/decoders/onewire_link/pd.py",
+    "05_Software/libsigrokdecode/decoders/sdq/pd.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "These decoders convert time to bits; without a samplerate every result would be wrong."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

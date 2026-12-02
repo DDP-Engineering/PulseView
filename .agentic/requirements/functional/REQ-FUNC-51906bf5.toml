@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-FUNC-51906bf5"
+
+title = "Decode smart-card, serial EEPROM and secure-memory devices"
+
+status = "active"
+
+requirement = """
+Each remaining memory decoder shall annotate its device protocol: sle44xx the reset/ATR, START/STOP, LSB-first bytes, 3-byte commands, outgoing data and processing time of SLE4432/4442 cards (bytes also as binary class bytes), sda2506 the read, write and erase commands and data words, x2444m the instruction, register address and value of each SPI transaction, ds243x the function commands, CRC16 verdicts and Read Memory bytes (binary class mem_read) of DS2432/DS2433 chosen by the ROM family code, and atsha204a the word address, count, opcode, parameters, data, CRC and response status of each I2C command.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated capture of one valid command and asserts the field annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/sle44xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/sle44xx/__init__.py",
+    "05_Software/libsigrokdecode/decoders/sda2506/pd.py",
+    "05_Software/libsigrokdecode/decoders/sda2506/__init__.py",
+    "05_Software/libsigrokdecode/decoders/x2444m/pd.py",
+    "05_Software/libsigrokdecode/decoders/x2444m/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ds243x/pd.py",
+    "05_Software/libsigrokdecode/decoders/ds243x/__init__.py",
+    "05_Software/libsigrokdecode/decoders/atsha204a/pd.py",
+    "05_Software/libsigrokdecode/decoders/atsha204a/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "These are leaf decoders; their annotations are the user-visible result."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

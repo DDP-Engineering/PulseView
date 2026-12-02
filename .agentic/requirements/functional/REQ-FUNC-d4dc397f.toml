@@ -1,0 +1,38 @@
+schema = 1
+
+id = "REQ-FUNC-d4dc397f"
+
+title = "Decode MCU programming and vendor debug interfaces"
+
+status = "active"
+
+requirement = """
+Each remaining debug decoder shall annotate its protocol: avr_isp the 4-byte SPI ISP commands (programming enable, signature with part names from parts.py, chip erase, fuse and lock bits, EEPROM and flash read, page load and write), avr_pdi the PDI UART frames, BREAK and instructions (LDS, LD, STS, ST, LDCS, STCS, REPEAT, KEY) with frame bytes as binary class bytes, swim the STM8 SWIM entry sequence, synchronization frame and SRST/ROTF/WOTF commands with byte count, address and acknowledged data (binary classes tx and rx), aud the Renesas AUD command and address nibbles, and signature the HP-style 16-bit signature of the data line between start and stop edges.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated capture of one valid command and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/avr_isp/pd.py",
+    "05_Software/libsigrokdecode/decoders/avr_isp/parts.py",
+    "05_Software/libsigrokdecode/decoders/avr_isp/__init__.py",
+    "05_Software/libsigrokdecode/decoders/avr_pdi/pd.py",
+    "05_Software/libsigrokdecode/decoders/avr_pdi/__init__.py",
+    "05_Software/libsigrokdecode/decoders/swim/pd.py",
+    "05_Software/libsigrokdecode/decoders/swim/__init__.py",
+    "05_Software/libsigrokdecode/decoders/aud/pd.py",
+    "05_Software/libsigrokdecode/decoders/aud/__init__.py",
+    "05_Software/libsigrokdecode/decoders/signature/pd.py",
+    "05_Software/libsigrokdecode/decoders/signature/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Leaf decoders; their annotations are the user-visible result."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

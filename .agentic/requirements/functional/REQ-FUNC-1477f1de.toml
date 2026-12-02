@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-1477f1de"
+
+title = "Track the JTAG TAP state and publish scanned bitstrings"
+
+status = "active"
+
+requirement = """
+When jtag runs on tdi, tdo, tck and tms, it shall follow the 16-state TAP controller from RUN-TEST/IDLE on each rising TCK, annotate states and shifted IR and DR bits, and publish OUTPUT_PYTHON ['NEW STATE', state] and ['IR TDI'|'IR TDO'|'DR TDI'|'DR TDO', [bitstring, [[ss, es], ...]]] with the bitstring MSB first; when cjtag runs on tckc and tmsc, it shall detect escape sequences and the OScan1 format of IEEE 1149.7 and publish the same packets.
+"""
+
+verification = "Untested. A settling test decodes a generated IDCODE scan through jtag and through cjtag in OScan1 and asserts the state sequence and the 32-bit DR TDO bitstring."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/jtag/pd.py",
+    "05_Software/libsigrokdecode/decoders/jtag/__init__.py",
+    "05_Software/libsigrokdecode/decoders/cjtag/pd.py",
+    "05_Software/libsigrokdecode/decoders/cjtag/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "jtag_ejtag and jtag_stm32 stack on these packets."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

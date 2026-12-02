@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-a090485a"
+
+title = "Decode SPI flash commands for the selected chip"
+
+status = "active"
+
+requirement = """
+When spiflash is stacked on spi, it shall decode each chip-select transaction's first MOSI byte as a command from the cmds table, annotate the command's address, dummy, status and data bytes per its handler, name the device for RDID, RES and REMS replies from the device table of the selected chip's vendor, and annotate read and written data blocks when chip select is released.
+"""
+
+verification = "Untested. A settling test decodes generated READ, PP, RDSR, WREN and RDID transactions for a macronix and a winbond part and asserts the command, address, data and device-name annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/spiflash/pd.py",
+    "05_Software/libsigrokdecode/decoders/spiflash/lists.py",
+    "05_Software/libsigrokdecode/decoders/spiflash/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "SPI NOR flash firmware reads and writes are a frequent debugging target."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

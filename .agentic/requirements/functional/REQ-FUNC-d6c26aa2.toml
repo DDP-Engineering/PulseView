@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-d6c26aa2"
+
+title = "Decode SD card commands and responses in SD and SPI modes"
+
+status = "active"
+
+requirement = """
+When sdcard_sd runs on cmd and clk, it shall sample CMD on rising CLK, decode 48-bit command tokens (CMD and ACMD names from common.sdcard) and their R1, R1b, R2 (CID and CSD fields), R3, R6 and R7 responses; when sdcard_spi is stacked on spi, it shall decode 6-byte command tokens, R1 responses bit by bit, CMD17 and CMD24 data blocks after the 0xFE start token, the data-response token and the busy period.
+"""
+
+verification = "Untested. A settling test decodes a generated CMD0, CMD8, ACMD41, CMD17 sequence in SPI mode and a CMD2/CMD3 sequence in SD mode and asserts command names, response fields and data-block annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/sdcard_sd/pd.py",
+    "05_Software/libsigrokdecode/decoders/sdcard_sd/__init__.py",
+    "05_Software/libsigrokdecode/decoders/sdcard_spi/pd.py",
+    "05_Software/libsigrokdecode/decoders/sdcard_spi/__init__.py",
+    "05_Software/libsigrokdecode/decoders/common/sdcard/mod.py",
+    "05_Software/libsigrokdecode/decoders/common/sdcard/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Card initialization failures are diagnosed from exactly this command/response sequence."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

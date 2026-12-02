@@ -1,0 +1,37 @@
+schema = 1
+
+id = "REQ-FUNC-a0a8887b"
+
+title = "Decode register accesses of I2C sensor and RTC chips"
+
+status = "active"
+
+requirement = """
+When an I2C chip decoder of the sensor group (ds1307, rtc8564, lm75, ltc26x7, mcp230xx, mlx90614, mxc6225xu, nunchuk, pca9571, tca6408a) is stacked on i2c, it shall take the first DATA WRITE after the slave address as the register pointer, decode each following written or read byte with the handler of the current register while auto-incrementing the pointer, and annotate register names, field values and converted physical values (time and date, temperature in degrees Celsius and kelvin, DAC voltage, acceleration, joystick and button states, port states).
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated pointer write plus read of known register values and asserts the register and value annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ds1307/pd.py",
+    "05_Software/libsigrokdecode/decoders/rtc8564/pd.py",
+    "05_Software/libsigrokdecode/decoders/lm75/pd.py",
+    "05_Software/libsigrokdecode/decoders/ltc26x7/pd.py",
+    "05_Software/libsigrokdecode/decoders/mcp230xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/mlx90614/pd.py",
+    "05_Software/libsigrokdecode/decoders/mxc6225xu/pd.py",
+    "05_Software/libsigrokdecode/decoders/nunchuk/pd.py",
+    "05_Software/libsigrokdecode/decoders/pca9571/pd.py",
+    "05_Software/libsigrokdecode/decoders/tca6408a/pd.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "These decoders share one copied pointer/auto-increment state machine; a change to the pattern affects all of them."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

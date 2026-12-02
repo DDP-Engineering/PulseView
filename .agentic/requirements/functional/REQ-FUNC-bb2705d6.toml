@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-bb2705d6"
+
+title = "Filter and demultiplex I2C traffic by slave address"
+
+status = "active"
+
+requirement = """
+When i2cfilter is stacked on i2c, it shall forward unchanged the i2c packets of each transfer segment whose slave address equals the address option (0 matches any) and whose direction matches the direction option (read, write or both); when i2cdemux is stacked on i2c, it shall re-emit each completed transfer unchanged on a separate OUTPUT_PYTHON stream per slave address with protocol ID i2c-0x<address>.
+"""
+
+verification = "Untested. A settling test feeds a capture with two slave addresses through i2cfilter with each address and direction and through i2cdemux, and checks which packets each output carries."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/i2cfilter/pd.py",
+    "05_Software/libsigrokdecode/decoders/i2cfilter/__init__.py",
+    "05_Software/libsigrokdecode/decoders/i2cdemux/pd.py",
+    "05_Software/libsigrokdecode/decoders/i2cdemux/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Lets a chip decoder see only its own device on a shared bus."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

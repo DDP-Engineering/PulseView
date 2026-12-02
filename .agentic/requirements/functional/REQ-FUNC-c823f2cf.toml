@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-c823f2cf"
+
+title = "Publish GPIO expander output states as logic"
+
+status = "active"
+
+requirement = """
+When pca9571 or tca6408a decodes a write to the expander's output register, it shall emit the new port state as OUTPUT_LOGIC data for the logic output group, and pca9571 shall warn when a read differs from the last written value.
+"""
+
+verification = "Untested. A settling test writes two port values and reads one back with a mismatch, and asserts the logic output and the warning."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/pca9571/pd.py",
+    "05_Software/libsigrokdecode/decoders/pca9571/__init__.py",
+    "05_Software/libsigrokdecode/decoders/tca6408a/pd.py",
+    "05_Software/libsigrokdecode/decoders/tca6408a/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "The logic output lets front ends draw the expander pins as traces."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

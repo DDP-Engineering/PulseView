@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-98a45831"
+
+title = "Decode Microwire and parallel bus samples for stacked decoders"
+
+status = "active"
+
+requirement = """
+When microwire runs on cs, sk, si and so, it shall publish each chip-select period as a list of PyPacket(ss, es, si, so) bits, with SI sampled on rising and SO on falling SK, and a busy/ready status check when no start bit is clocked; when parallel runs, it shall sample the connected data lines d0..d15 on the chosen clock edge (or on any data change without a clock), annotate items and words of wordsize items in the chosen endianness, and publish ['ITEM', (item, bus_width)] and ['WORD', (word, bus_width, wordsize)].
+"""
+
+verification = "Untested. A settling test decodes a generated 93C46 read and an 8-bit parallel capture with wordsize 2 in both endiannesses and asserts the published packets."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/microwire/pd.py",
+    "05_Software/libsigrokdecode/decoders/microwire/__init__.py",
+    "05_Software/libsigrokdecode/decoders/parallel/pd.py",
+    "05_Software/libsigrokdecode/decoders/parallel/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "eeprom93xx stacks on microwire; parallel is the generic bus view and feeds the z80 and mcs48 style use."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

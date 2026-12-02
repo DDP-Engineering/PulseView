@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-d323b7b9"
+
+title = "Decode I2C transactions and publish them to stacked decoders"
+
+status = "active"
+
+requirement = """
+When the i2c decoder runs on scl and sda, it shall detect START, repeated START and STOP, read bytes on rising SCL with their ACK or NACK, decode 7-bit and 10-bit addresses with the read/write bit, report addresses shifted (7-bit value) or unshifted per address_format, annotate them, and publish OUTPUT_PYTHON [ptype, pdata] packets (START, START REPEAT, STOP, ACK, NACK, ADDRESS READ, ADDRESS WRITE, DATA READ, DATA WRITE, BITS) for stacked decoders.
+"""
+
+verification = "Untested. A settling test decodes a generated capture with a write, a repeated-start read and a NACK and asserts the annotations and the packet sequence a stacked probe decoder receives."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/i2c/pd.py",
+    "05_Software/libsigrokdecode/decoders/i2c/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "i2c is the base of eeprom24xx, edid, hdcp, atsha204a, xfp and every I2C sensor decoder."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

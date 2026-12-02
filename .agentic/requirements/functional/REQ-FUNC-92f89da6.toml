@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-92f89da6"
+
+title = "Decode MIDI messages and IEEE-488 bus traffic"
+
+status = "active"
+
+requirement = """
+When midi is stacked on uart, it shall decode channel voice and mode messages with running status, System Exclusive (terminated by EOX or any status byte), System Common and System Real-Time messages, naming controllers and manufacturers from lists.py; when ieee488 runs on the GPIB lines (or the Commodore IEC lines when clk is connected), it shall decode DAV handshakes, ATN commands, talk and listen addresses, secondary addresses, data bytes and parallel polls, publish [ptype, addr, pdata] packets, and emit raw and talker bytes as binary classes raw and data.
+"""
+
+verification = "Untested. A settling test decodes a generated MIDI Note On/Control Change stream and a GPIB talker/listener exchange and asserts the decoded messages."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/midi/pd.py",
+    "05_Software/libsigrokdecode/decoders/midi/lists.py",
+    "05_Software/libsigrokdecode/decoders/midi/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ieee488/pd.py",
+    "05_Software/libsigrokdecode/decoders/ieee488/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Instrument and synthesizer buses captured with a logic analyzer."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

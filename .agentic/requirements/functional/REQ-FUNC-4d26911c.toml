@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-4d26911c"
+
+title = "Decode 93xx Microwire EEPROM instructions"
+
+status = "active"
+
+requirement = """
+When eeprom93xx is stacked on microwire, it shall decode each packet's 2-bit opcode into READ, WRITE, ERASE or (from the address MSBs) EWEN, EWDS, ERAL and WRAL, annotate the address of addresssize bits and data words of wordsize bits in hex or ascii, and emit addresses and data as binary classes address and data.
+"""
+
+verification = "Untested. A settling test decodes generated microwire packets for READ and WRITE with 8-bit and 6-bit address sizes and asserts the annotations and binary output."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/eeprom93xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/eeprom93xx/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Microwire EEPROMs hold configuration in many older boards."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

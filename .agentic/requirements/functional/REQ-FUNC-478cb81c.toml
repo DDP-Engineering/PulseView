@@ -1,0 +1,41 @@
+schema = 1
+
+id = "REQ-FUNC-478cb81c"
+
+title = "Decode SPI ADC, DAC and sensor register traffic"
+
+status = "active"
+
+requirement = """
+When an SPI chip decoder of the sensor group is stacked on spi, it shall decode each chip-select transaction: ad5626 the DAC code as a voltage, ad79x0 the conversion code scaled by vref and the operating mode, ltc242x the signed conversion and channel scaled by vref, ade77xx and adns5020 the register name, direction and value, and adxl345 the register address, read/write and multi-byte flags and per-register fields in physical units.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated transaction with a known code or register value and asserts the converted annotation."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ad5626/pd.py",
+    "05_Software/libsigrokdecode/decoders/ad5626/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ad79x0/pd.py",
+    "05_Software/libsigrokdecode/decoders/ad79x0/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ltc242x/pd.py",
+    "05_Software/libsigrokdecode/decoders/ltc242x/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ade77xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/ade77xx/lists.py",
+    "05_Software/libsigrokdecode/decoders/ade77xx/__init__.py",
+    "05_Software/libsigrokdecode/decoders/adns5020/pd.py",
+    "05_Software/libsigrokdecode/decoders/adns5020/__init__.py",
+    "05_Software/libsigrokdecode/decoders/adxl345/pd.py",
+    "05_Software/libsigrokdecode/decoders/adxl345/lists.py",
+    "05_Software/libsigrokdecode/decoders/adxl345/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Converted values let users check analog front ends without manual arithmetic."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

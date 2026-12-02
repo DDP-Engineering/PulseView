@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-c3919232"
+
+title = "Decode USB signalling, packets and requests as one stack"
+
+status = "active"
+
+requirement = """
+When usb_signalling runs with a samplerate on dp and dm, it shall recover low- or full-speed bits (automatic speed detection by idle level, or the signalling option), report SOP, EOP, stuff bits, keep-alive and reset, and publish [ptype, pdata] symbol and bit packets; when usb_packet is stacked on it, it shall decode SYNC, PID, address, endpoint, frame number, data bytes and CRC5/CRC16 verdicts and publish them plus a ['PACKET', [category, pidname, fields]] summary; when usb_request is stacked on usb_packet with a samplerate, it shall group token, data and handshake packets into SETUP and BULK requests per address and endpoint, annotate them, and emit a pcap stream of usbmon SUBMIT and COMPLETE records as binary class pcap.
+"""
+
+verification = "Untested. A settling test decodes a generated full-speed GET_DESCRIPTOR control transfer through the three decoders and asserts the PIDs, CRC verdicts, the request annotation and that the pcap output opens in a pcap reader."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/usb_signalling/pd.py",
+    "05_Software/libsigrokdecode/decoders/usb_signalling/__init__.py",
+    "05_Software/libsigrokdecode/decoders/usb_packet/pd.py",
+    "05_Software/libsigrokdecode/decoders/usb_packet/__init__.py",
+    "05_Software/libsigrokdecode/decoders/usb_request/pd.py",
+    "05_Software/libsigrokdecode/decoders/usb_request/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "USB 1.x enumeration problems are diagnosed with this stack; the pcap export opens in Wireshark."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

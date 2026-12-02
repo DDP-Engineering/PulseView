@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-e2581f60"
+
+title = "Decode I2C EEPROM accesses for the selected 24xx part"
+
+status = "active"
+
+requirement = """
+When eeprom24xx is stacked on i2c, it shall use the chip option (17 entries in lists.py, default generic) to choose the number of word-address bytes, address pins and page size, classify each transfer as byte write, page write, current-address read, random read or sequential random read, annotate control word, address pins, word address and data bytes, warn when a write exceeds or crosses a page, and emit the written or read bytes as binary class binary.
+"""
+
+verification = "Untested. A settling test decodes generated i2c traffic for the generic part and for a 2-address-byte part and asserts the transfer classification, page warnings and binary output."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/eeprom24xx/pd.py",
+    "05_Software/libsigrokdecode/decoders/eeprom24xx/lists.py",
+    "05_Software/libsigrokdecode/decoders/eeprom24xx/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "24xx EEPROMs are the most common I2C memory; the chip table decides how addresses are parsed."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

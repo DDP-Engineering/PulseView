@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-1d864abd"
+
+title = "Decode SPI words according to the selected mode"
+
+status = "active"
+
+requirement = """
+When the spi decoder runs, it shall sample MOSI and MISO on the clock edge selected by cpol and cpha only while the optional chip select is asserted per cs_polarity (or always when no chip select is connected), assemble wordsize-bit words in bitorder, restart a partial word on a chip-select change, annotate bits and words, and publish OUTPUT_PYTHON ['CS-CHANGE', old, new], ['BITS', mosi_bits, miso_bits], ['DATA', mosi, miso] and ['TRANSFER', mosi_words, miso_words] packets for stacked decoders.
+"""
+
+verification = "Untested. A settling test decodes generated mode 0 and mode 3 captures with and without CS and asserts the DATA values and the packet sequence a stacked probe decoder receives."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/spi/pd.py",
+    "05_Software/libsigrokdecode/decoders/spi/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "spi is the base of every SPI chip decoder (spiflash, sdcard_spi, avr_isp, adxl345, cc1101, nrf24l01, ...)."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

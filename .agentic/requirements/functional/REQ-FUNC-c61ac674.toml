@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-c61ac674"
+
+title = "Decode JTAG target registers for EJTAG and STM32"
+
+status = "active"
+
+requirement = """
+When jtag_ejtag is stacked on jtag, it shall map 5-bit EJTAG instruction codes to registers and annotate CONTROL register fields, FASTDATA and processor-access (PrAcc) transfers; when jtag_stm32 is stacked on jtag, it shall treat the chain as a 5-bit boundary-scan TAP plus a 4-bit Cortex-M3 TAP and annotate IDCODE, DPACC, APACC, ABORT and BYPASS scans.
+"""
+
+verification = "Untested. A settling test feeds recorded jtag packets for an EJTAG CONTROL write and an STM32 DPACC read and asserts the register annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/jtag_ejtag/pd.py",
+    "05_Software/libsigrokdecode/decoders/jtag_ejtag/__init__.py",
+    "05_Software/libsigrokdecode/decoders/jtag_stm32/pd.py",
+    "05_Software/libsigrokdecode/decoders/jtag_stm32/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Target-specific views of raw JTAG scans."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

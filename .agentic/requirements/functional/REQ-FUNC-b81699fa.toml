@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-b81699fa"
+
+title = "Summarize RTC date and time transfers"
+
+status = "active"
+
+requirement = """
+When ds1307 or rtc8564 decodes a transfer of its time registers, it shall annotate a summary of the written or read date and time at the end of the transfer, in addition to the per-register annotations.
+"""
+
+verification = "Untested. A settling test writes a known date and time to each chip and reads it back, and asserts both summaries."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ds1307/pd.py",
+    "05_Software/libsigrokdecode/decoders/ds1307/__init__.py",
+    "05_Software/libsigrokdecode/decoders/rtc8564/pd.py",
+    "05_Software/libsigrokdecode/decoders/rtc8564/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "The summary is what users look for when checking clock setup."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

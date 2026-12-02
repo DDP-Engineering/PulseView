@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-a73f1653"
+
+title = "Decode the 1-Wire link and network layers"
+
+status = "active"
+
+requirement = """
+When onewire_link runs with a samplerate on owr, it shall classify reset, presence and bit slots against the standard or overdrive timing tables, switch to overdrive after an Overdrive Skip or Overdrive Match ROM command (or always when overdrive is yes) and back after a normal-speed reset, and publish ['RESET/PRESENCE', bool] and ['BIT', bit]; when onewire_network is stacked on it, it shall decode the ROM command, the 64-bit ROM code or search triplets and the following transport bytes, and publish ['RESET/PRESENCE', bool], ['ROM', rom] and ['DATA', byte].
+"""
+
+verification = "Untested. A settling test decodes a generated Read ROM and a Match ROM followed by data at standard speed and an Overdrive Skip sequence, and asserts the ROM value, data bytes and the overdrive switch."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/onewire_link/pd.py",
+    "05_Software/libsigrokdecode/decoders/onewire_link/__init__.py",
+    "05_Software/libsigrokdecode/decoders/onewire_network/pd.py",
+    "05_Software/libsigrokdecode/decoders/onewire_network/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "ds2408, ds243x and ds28ea00 stack on onewire_network."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

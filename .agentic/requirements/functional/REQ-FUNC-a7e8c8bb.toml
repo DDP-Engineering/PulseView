@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-a7e8c8bb"
+
+title = "Decode UART frames and publish them to stacked decoders"
+
+status = "active"
+
+requirement = """
+When the uart decoder runs with a samplerate on its optional rx and tx channels, it shall sample each line at sample_point percent of the bit width samplerate/baudrate, decode start bit, data_bits data bits in bit_order, optional parity and stop_bits stop bits per frame, annotate data in the chosen format plus parity, frame, BREAK and IDLE conditions, and publish OUTPUT_PYTHON [ptype, rxtx, pdata] packets (STARTBIT, DATA (value, [[bit, ss, es], ...]), PARITYBIT, PARITY ERROR, STOPBIT, INVALID STARTBIT, INVALID STOPBIT, FRAME (value, valid), BREAK, IDLE) for stacked decoders.
+"""
+
+verification = "Untested in this repository beyond loading (appimage_runtime_smoke.sh only runs -P uart --show). A settling test decodes a generated 8N1 and 7E2 capture and asserts the data annotations, a parity error, a BREAK and the OUTPUT_PYTHON packet sequence seen by a stacked probe decoder."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/uart/pd.py",
+    "05_Software/libsigrokdecode/decoders/uart/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "uart is the base of midi, lin, dmx512, modbus, arm_tpiu/itm/etmv3, amulet_ascii, pan1321 and sbus_futaba."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

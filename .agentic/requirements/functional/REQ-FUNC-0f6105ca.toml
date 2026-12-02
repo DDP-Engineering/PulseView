@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-0f6105ca"
+
+title = "Decode single-wire sensors, calipers and the TLC5620 DAC from logic"
+
+status = "active"
+
+requirement = """
+When am230x runs with a samplerate on sda, it shall validate the start and bit timings and annotate humidity, temperature (scaled per the device option) and the checksum verdict; when caliper runs on clk and data, it shall decode each 24-bit frame into a measurement in mm or inch (optionally converted, optionally only on changes); when tlc5620 runs on clk and data with load and ldac, it shall decode 11-bit DAC commands into channel, gain and code and annotate the resulting voltages from the vref options.
+"""
+
+verification = "Untested. A settling test per decoder decodes a generated frame with known values and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/am230x/pd.py",
+    "05_Software/libsigrokdecode/decoders/am230x/__init__.py",
+    "05_Software/libsigrokdecode/decoders/caliper/pd.py",
+    "05_Software/libsigrokdecode/decoders/caliper/__init__.py",
+    "05_Software/libsigrokdecode/decoders/tlc5620/pd.py",
+    "05_Software/libsigrokdecode/decoders/tlc5620/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Logic-level sensors whose protocol is not a standard bus."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-bd0adfa4"
+
+title = "Decode DS2408 and DS28EA00 1-Wire function commands"
+
+status = "active"
+
+requirement = """
+When ds2408 or ds28ea00 is stacked on onewire_network, it shall name each function command that follows a ROM command, and ds2408 shall annotate the target address, PIO data, the channel-write inversion check and the 0xAA success byte.
+"""
+
+verification = "Untested. A settling test feeds onewire_network packets for a Match ROM followed by a DS2408 channel-access write and a DS28EA00 Convert T and asserts the annotations."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ds2408/pd.py",
+    "05_Software/libsigrokdecode/decoders/ds2408/__init__.py",
+    "05_Software/libsigrokdecode/decoders/ds28ea00/pd.py",
+    "05_Software/libsigrokdecode/decoders/ds28ea00/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Leaf decoders for two Maxim 1-Wire parts."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
