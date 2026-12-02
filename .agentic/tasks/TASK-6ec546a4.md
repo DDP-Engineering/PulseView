@@ -1,6 +1,6 @@
 # TASK-6ec546a4 - Adopt the migration-affected repositories in 05_Software
 
-stage: components
+stage: close
 type: adopt
 interaction: checkpoint
 requirements:
@@ -15,18 +15,18 @@ end each session with `advance` or `pause`.
 
 ## Done checklist (current stage)
 
-- [ ] component breakdown proposed and reviewed by the owner
-- [ ] every agreed component has a knowledge page
-- [ ] every knowledge page routes a request to owned source and focused tests,
+- [x] component breakdown proposed and reviewed by the owner
+- [x] every agreed component has a knowledge page
+- [x] every knowledge page routes a request to owned source and focused tests,
       with boundaries and invariants derived from current evidence
-- [ ] agreed component behaviors are covered by requirements; disputed
+- [x] agreed component behaviors are covered by requirements; disputed
       behavior is recorded with evidence for owner clarification
-- [ ] `linked_tests` point at the existing tests that verify them
-- [ ] untested behaviors visible through requirement links and `check`, not
+- [x] `linked_tests` point at the existing tests that verify them
+- [x] untested behaviors visible through requirement links and `check`, not
       duplicated line by line in the Log
 - [ ] suspected defects logged as future tasks, with requirement prose
       reserved for agreed behavior
-- [ ] `check` reports no errors over the whole tree
+- [x] `check` reports no errors over the whole tree
 - [ ] report appended and the owner agreed to close
 
 ## Frame
@@ -73,9 +73,9 @@ Proposed behaviors: none - adoption records existing behavior only.
 
 ## Components
 
-- [ ] pulseview - Qt GUI, whole repository; `05_Software/pulseview/**`
-- [ ] libsigrok - acquisition library, core, bindings and all drivers; `05_Software/libsigrok/**`
-- [ ] libsigrokdecode - decoder engine and all decoders; `05_Software/libsigrokdecode/**`
+- [x] pulseview - Qt GUI, whole repository; `05_Software/pulseview/**`
+- [x] libsigrok - acquisition library, core, bindings and all drivers; `05_Software/libsigrok/**`
+- [x] libsigrokdecode - decoder engine and all decoders; `05_Software/libsigrokdecode/**`
 
 ## Requirement coverage
 
@@ -92,6 +92,9 @@ Proposed behaviors: none - adoption records existing behavior only.
 - 2026-12-02 survey: Child finding accepted: the six 100BASE-FX decoders are ATK-Logic imports, not first-party, and the single PyEval_InitThreads call is already version-guarded; 00_Planning/Stack_Modernization_Assessment.md corrected.
 - 2026-12-02 survey: DEVIATION components: characterization tests deferred for all three repositories - the post-adoption test backlog is the check list of requirements with empty linked_tests.
 - 2026-12-02 survey: completed; next components (9 Done checklist item(s) left unticked)
+- 2026-12-02 components: All three children adopted every agreed component: pulseview 16/16 (154 requirements), libsigrok 25/25 (244), libsigrokdecode 13/13 (85); 54 knowledge pages; each child is paused at close awaiting the owner.
+- 2026-12-02 components: Context reconciled by the orchestrator (RULING-002): .agentic/context/project.md and environment.md populated from the surveyed checkout and the children's hand-off facts.
+- 2026-12-02 components: completed; next close (9 Done checklist item(s) left unticked)
 
 ## Rulings
 
@@ -105,13 +108,26 @@ Proposed behaviors: none - adoption records existing behavior only.
 
 ## State
 
-status: ready
-reported: survey - completed
-next: start components: read .agentic/steps/adopt.md
+status: blocked
+reported: close - blocked
+next: Close the adoption (parent and three children)?
 must_read: .agentic/tasks/TASK-6ec546a4.md, .agentic/steps/adopt.md
-changed: Owner approved the three component lists
-evidence: Owner reply in chat
-issues: Thin test baselines: pulseview-test, libsigrok tests/main and libsigrokdecode tests/main are not run by any 02_Tools script
+changed: Children done to close; context pages reconciled; report appended
+evidence: aegis.py check --full: errors=0 warnings=342 notes=119
+issues: Suspected defects are logged as consolidated findings in the child journals, not yet opened as fix tasks; test backlog = 342 no-linked-tests warnings
 spec_compliance:
 implementation_quality:
 review_round:
+
+## Delivery report (2026-12-02)
+
+- stage: close; type: adopt; branch: aegis/adopt-05-software
+- requirements: none linked
+- deviations: 2 recorded
+  - survey: aegis init created a root assistant.md pointer; removed, not adopted - not requested, regenerable by init.
+  - components: characterization tests deferred for all three repositories - the post-adoption test backlog is the check list of requirements with empty linked_tests.
+- explicit review: enabled; spec_compliance=not recorded; implementation_quality=not recorded; review_round=not recorded
+- diff vs task base 970cdd8: 544 file(s) changed, 21722 line(s) added
+- checks: errors=0 warnings=341 notes=120
+- checklist: 7/9 done; open: suspected defects logged as future tasks, with requirement prose reserved for agreed behavior; report appended and the owner agreed to close
+- components: 3/3 adopted
