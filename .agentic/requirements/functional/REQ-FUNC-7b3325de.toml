@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-7b3325de"
+
+title = "Validate decoder instance options against their defaults"
+
+status = "active"
+
+requirement = """
+When srd_inst_option_set() runs on an instance, libsigrokdecode shall set every option the decoder declares, using the supplied value when one is given and the declared default otherwise, shall return an error when a supplied value's GVariant type differs from the default's type, and shall accept and only warn about supplied option names the decoder does not declare.
+"""
+
+verification = "Run the Check suite: test_inst_option_set_empty expects SRD_OK for an empty option table and test_inst_option_set_bogus expects SRD_OK for unknown option names. The type-mismatch error path has no test."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/instance.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/inst.c::test_inst_option_set_empty",
+    "05_Software/libsigrokdecode/tests/inst.c::test_inst_option_set_bogus",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Decoders read self.options[...] unconditionally in start(); every declared option must be present."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

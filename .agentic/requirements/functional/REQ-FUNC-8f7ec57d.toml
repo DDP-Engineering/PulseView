@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-8f7ec57d"
+
+title = "Reset a session's decoder stacks on terminate_reset"
+
+status = "active"
+
+requirement = """
+When srd_session_terminate_reset() is called, libsigrokdecode shall stop and join each instance's worker thread, clear its sample position, conditions and initial pin state, and call reset() on every instance of every stack that defines it, so that the session can decode a new acquisition from sample 0.
+"""
+
+verification = "Run the Check suite: test_session_reset_nodata calls srd_session_terminate_reset() on a new session and after start() and metadata, and expects SRD_OK. Behavior with a running worker thread has no test."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/instance.c",
+    "05_Software/libsigrokdecode/session.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/session.c::test_session_reset_nodata",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "PulseView re-runs decoding after every capture or settings change on the same session."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

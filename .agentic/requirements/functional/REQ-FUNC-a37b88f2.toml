@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-a37b88f2"
+
+title = "Allow one libsigrokdecode initialization at a time"
+
+status = "active"
+
+requirement = """
+While libsigrokdecode is initialized, srd_init() shall return an error code other than SRD_OK and leave the existing initialization in place; after srd_exit(), a new srd_init() shall succeed.
+"""
+
+verification = "Run the Check suite (make check, tests/main): test_init_exit, test_init_exit_2 and test_init_exit_3 call srd_init() up to three times and require only the first call to return SRD_OK, and every srd_exit() to return SRD_OK."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/srd.c",
+    "05_Software/libsigrokdecode/session.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/core.c::test_init_exit",
+    "05_Software/libsigrokdecode/tests/core.c::test_init_exit_2",
+    "05_Software/libsigrokdecode/tests/core.c::test_init_exit_3",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The library owns one process-wide embedded Python interpreter; a second initialization would re-run Py_InitializeEx on live state."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-ef9c8c94"
+
+title = "Provide shared bit and enum helpers to decoders"
+
+status = "active"
+
+requirement = """
+The common.srdhelper package shall provide bcd2int, bin2int, bitpack (LSB first), bitpack_lsb and bitpack_msb (each optionally selecting index idx of each item), bitunpack (LSB-first tuple padded to minbits), and SrdStrEnum and SrdIntEnum factories whose from_list and from_str build enums, with SrdIntEnum values starting at 0 and prefixes and suffixes returning the values whose names start or end with the given strings.
+"""
+
+verification = "Untested. A settling test imports common.srdhelper with the decoders directory on sys.path and checks each helper on fixed inputs, including bitpack_msb([1,0,0]) == 4 and SrdIntEnum.from_str('E', 'A B').B == 1."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/common/srdhelper/mod.py",
+    "05_Software/libsigrokdecode/decoders/common/srdhelper/__init__.py",
+    "05_Software/libsigrokdecode/decoders/common/__init__.py",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Dozens of decoders import these helpers; a change here changes their decoded values."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

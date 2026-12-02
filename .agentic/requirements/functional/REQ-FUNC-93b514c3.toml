@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-93b514c3"
+
+title = "Continue loading all decoders when one fails"
+
+status = "active"
+
+requirement = """
+When srd_decoder_load_all() runs, libsigrokdecode shall attempt to load every entry of every decoder search path directory (or the decoder packages inside a zip archive used as a search path), shall log each failure except for the shared common helper package, shall keep loading the remaining entries, and shall return SRD_OK when the library is initialized.
+"""
+
+verification = "Run the Check suite: test_load_all expects SRD_OK over the repository's decoders directory and test_load_all_no_init expects failure without srd_init(). On Windows, 02_Tools/test/windows_python_smoke.sh::all_installed_decoders_are_listed checks that every installed decoder directory except common appears in sigrok-cli -L."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoder.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load_all",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load_all_no_init",
+    "02_Tools/test/windows_python_smoke.sh::all_installed_decoders_are_listed",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "One broken third-party decoder must not take every other decoder down with it."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

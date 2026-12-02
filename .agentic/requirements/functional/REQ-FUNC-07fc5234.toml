@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-07fc5234"
+
+title = "Load only decoders that implement PD API version 3"
+
+status = "active"
+
+requirement = """
+When srd_decoder_load() imports a decoder module, libsigrokdecode shall add the decoder to the loaded list only if the module defines a class Decoder that subclasses sigrokdecode.Decoder, sets api_version to 3, has callable reset(), start() and decode() methods, has string attributes id, name, longname, desc and license, and has inputs, outputs and tags as lists of strings; otherwise it shall log the reason at error level, release the module and return an error code.
+"""
+
+verification = "Run the Check suite: test_load loads uart, spi and usb_signalling and expects SRD_OK; test_load_bogus expects failure for NULL, empty, blank, nonexisting, wrongly cased and space-padded names. No test covers a module that imports but violates the class contract."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoder.c",
+    "05_Software/libsigrokdecode/util.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load_bogus",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load_valid_and_bogus",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "Every decoder in decoders/ is written against PD API v3; the loader is the only gate between a decoder file and the front ends."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

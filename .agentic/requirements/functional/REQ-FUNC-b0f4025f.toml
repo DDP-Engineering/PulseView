@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-b0f4025f"
+
+title = "Frame Ethernet II packets and verify their FCS"
+
+status = "active"
+
+requirement = """
+When the ethernet decoder receives 4b5b output, it shall annotate the preamble and start frame delimiter (0xD5) after K, the destination MAC (marked Broadcast for FF:FF:FF:FF:FF:FF), the source MAC, the EtherType with its name from the EtherType table or UNKNOWN, and each payload byte; on the T control symbol it shall annotate 'Frame Check Sequence: OK' when the CRC32 over the frame including its FCS leaves the residue 0x2144DF1C and FAILED otherwise, append the frame to a pcapng binary stream that starts with a section and interface header, and pass (payload without FCS, per-byte sample blocks) to stacked decoders; on the R control symbol it shall reset for the next frame.
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh asserts 'Frame Check Sequence: OK', 'Destination MAC: FF:FF:FF:FF:FF:FF (Broadcast)' and 'EtherType: Address Resolution Protocol (0x0806)' on the ARP capture and FCS OK on the UDP capture. The pcapng output and a failing FCS are not asserted."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ethernet/pd.py",
+    "05_Software/libsigrokdecode/decoders/ethernet/dicts.py",
+    "05_Software/libsigrokdecode/decoders/ethernet/__init__.py",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
+    "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "The FCS verdict is the user's evidence that the lower layers decoded the frame bit-exactly."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

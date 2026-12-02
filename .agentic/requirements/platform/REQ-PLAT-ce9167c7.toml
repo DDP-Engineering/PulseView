@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-PLAT-ce9167c7"
+
+title = "Select the embedded Python through pkg-config in a fixed order"
+
+status = "active"
+
+requirement = """
+When configure runs, the libsigrokdecode build shall link against the first pkg-config module that exists in the order python-3.12-embed, python-3.11-embed, python-3.10-embed, python-3.9-embed, python-3.8-embed, python3-embed, python-3.8, python-3.7, python-3.6, python-3.5, python-3.4, python-3.3, python-3.2, python3 >= 3.2, and shall stop with 'Cannot find Python 3 development headers.' when none exists.
+"""
+
+verification = "02_Tools/build/build_windows_mxe.sh --offline --clean configures libsigrokdecode against the hand-written python3.pc and must link; the configure summary lists the selected module. The Linux and AppImage builds exercise the embed path with the builder's system Python. No test runs configure with no Python present."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/configure.ac",
+    "05_Software/libsigrokdecode/m4/sigrok.m4",
+]
+
+linked_tests = [
+    "02_Tools/build/build_windows_mxe.sh::offline_clean_build",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "Python 3.8 and later only add -lpythonX.Y through the -embed module; picking a non-embed module first would leave the library unlinked."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-253d8f29"
+
+title = "Recover NRZI bits after a clock-defining preamble"
+
+status = "active"
+
+requirement = """
+When the nrzi decoder runs with a known samplerate, it shall measure the first preamble_len rising-edge periods of the data channel (option preamble_len, 4 to 64, default 16), annotate them as 'Preamble (<clock rate>)', and from the next half symbol on emit one bit per symbol period, 1 when the symbol contains an edge and 0 when it does not, both as a bit annotation and as an OUTPUT_PYTHON boolean to stacked decoders; without a samplerate it shall raise SamplerateError.
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh decodes generated 100BASE-FX-style captures with -P nrzi:preamble_len=4,... and its downstream field assertions only pass when every bit is recovered. The preamble annotation text and the SamplerateError path are not asserted."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/nrzi/pd.py",
+    "05_Software/libsigrokdecode/decoders/nrzi/__init__.py",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
+    "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The NRZI layer has no separate clock; every higher layer depends on its symbol timing."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

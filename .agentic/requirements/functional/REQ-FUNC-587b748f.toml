@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-587b748f"
+
+title = "Annotate IR frames detected by the IRMP library"
+
+status = "active"
+
+requirement = """
+When the ir_irmp decoder runs on a capture whose samplerate is an integer multiple of the IRMP library rate (F_INTERRUPTS, 20000 Hz), it shall feed every rate-factor-th sample of the ir channel, inverted when the polarity option is active-high (default active-low), to libirmp, and for each frame the library reports it shall emit one annotation of class packet from the frame's start to end sample (library sample index times the rate factor) naming the protocol name and number, address, command and the repeat and release flags, with the name 'unknown' for protocol numbers that have no name.
+"""
+
+verification = "Untested. A settling test builds libirmp, decodes a capture of a known NEC frame sampled at 20 kHz and at 1 MHz with sigrok-cli -P ir_irmp, and expects 'Protocol: NEC (2), Address 0x..., Command: 0x...' at the frame's sample range, and the same frame with polarity=active-high on an inverted capture."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ir_irmp/pd.py",
+    "05_Software/libsigrokdecode/decoders/ir_irmp/irmp_library.py",
+    "05_Software/libsigrokdecode/irmp/irmp-main-sharedlib.c",
+    "05_Software/libsigrokdecode/irmp/irmp.c",
+    "05_Software/libsigrokdecode/irmp/irmpconfig.h",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "ir_irmp covers the protocols enabled in irmpconfig.h with one decoder; the pure-Python IR decoders cover only NEC, RC5, RC6 and SIRC."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,34 @@
+schema = 1
+
+id = "REQ-FUNC-e98ff29b"
+
+title = "Load a decoder module at most once and look it up by exact ID"
+
+status = "active"
+
+requirement = """
+When srd_decoder_load() is called for a module that is already imported, libsigrokdecode shall return SRD_OK without adding a second entry to the decoder list, and srd_decoder_get_by_id() shall return a loaded decoder only for an exact, case-sensitive match of its id attribute.
+"""
+
+verification = "Run the Check suite: test_load_multiple loads uart three times; test_decoder_list_correct_numbers expects the list length to stay at 3 after a repeated load; test_get_by_id, test_get_by_id_multiple and test_get_by_id_bogus check exact-match lookup and NULL for wrong case, padding and unknown IDs."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoder.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load_multiple",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_decoder_list_correct_numbers",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_get_by_id",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_get_by_id_multiple",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_get_by_id_bogus",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Front ends store decoder IDs in saved sessions and command lines (-P uart)."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

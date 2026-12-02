@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-c473abf6"
+
+title = "Accept only a uint64 samplerate as session metadata"
+
+status = "active"
+
+requirement = """
+When srd_session_metadata_set() receives the key SRD_CONF_SAMPLERATE with a uint64 GVariant, libsigrokdecode shall call metadata(SRD_CONF_SAMPLERATE, value) on every decoder instance of the session that defines metadata(), including instances stacked on top of them, and shall return SRD_ERR_ARG without calling any decoder for a NULL session, a zero or unknown key, a NULL value, or a value of another type.
+"""
+
+verification = "Run the Check suite: test_session_metadata_set sets a uint64 samplerate and expects SRD_OK; test_session_metadata_set_bogus passes a NULL session, an invalid key and a NULL value and expects failures."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/session.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/session.c::test_session_metadata_set",
+    "05_Software/libsigrokdecode/tests/session.c::test_session_metadata_set_bogus",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Decoders derive every timing value from the samplerate delivered through metadata()."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

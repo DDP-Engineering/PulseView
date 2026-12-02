@@ -1,0 +1,33 @@
+schema = 1
+
+id = "REQ-FUNC-dbe1abbf"
+
+title = "Map 4B5B symbols to control symbols and data bytes"
+
+status = "active"
+
+requirement = """
+When the 4b5b decoder receives bits from nrzi, it shall skip the first bit_offset bits (option, 0 to 4), group the rest MSB first into 5-bit symbols, emit each control symbol (HALT, IDLE, J, K, L, QUIET, RESET, SET, TERMINATE) as an annotation and as the OUTPUT_PYTHON tuple (letter, True), and, once both J and K have been seen, emit each data symbol's nibble and, for every two data symbols, the byte formed with the first nibble as the low nibble, as an annotation and as the OUTPUT_PYTHON tuple (byte, False).
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh: the Ethernet FCS and field assertions pass only when 4b5b delivers the frame bytes in order with J, K, T and R control symbols. Symbol tables and bit_offset other than 0 are not asserted."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/4b5b/pd.py",
+    "05_Software/libsigrokdecode/decoders/4b5b/symbols.py",
+    "05_Software/libsigrokdecode/decoders/4b5b/__init__.py",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
+    "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "100BASE-X carries Ethernet as 4B5B code groups delimited by J/K and T/R."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

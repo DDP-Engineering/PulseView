@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-5ce4f942"
+
+title = "Run each bottom decoder in its own worker thread"
+
+status = "active"
+
+requirement = """
+When srd_session_send() delivers a chunk to a bottom decoder instance, libsigrokdecode shall run that instance's decode() in a worker thread created on the first chunk and shall block the caller until decode() has consumed the whole chunk through wait() or has terminated; it shall then call flush() on the instance and its stacked instances, and shall return SRD_ERR_TERM_REQ when the instance has terminated.
+"""
+
+verification = "Untested in the Check suite. A settling test stacks a decoder whose decode() loops on wait(), sends chunks with srd_session_send(), and checks that each call returns only after samplenum reached the chunk end and that flush() ran; a decoder whose decode() returns early makes the next send return SRD_ERR_TERM_REQ."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/instance.c",
+    "05_Software/libsigrokdecode/type_decoder.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "PulseView and sigrok-cli reuse the caller's buffer after srd_session_send() returns; the decoder must be done with it."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

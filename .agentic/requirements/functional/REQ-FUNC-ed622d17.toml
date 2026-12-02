@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-ed622d17"
+
+title = "Reject decoders whose metadata is malformed or duplicated"
+
+status = "active"
+
+requirement = """
+When srd_decoder_load() reads a decoder's channels, optional_channels, options, annotations, annotation_rows, binary and logic_output_channels, libsigrokdecode shall refuse to load the decoder if any of them has the wrong container shape, if an option has values but no default or a value whose type differs from the default's, or if IDs are duplicated within inputs, outputs, tags, channels plus optional channels, options, annotation classes, annotation rows, annotation classes versus rows, or binary classes.
+"""
+
+verification = "Untested. A settling test places throwaway decoders in a temporary search path, each breaking one rule (duplicate channel ID, option values without default, mixed-type values, annotation row naming an unknown class), and expects srd_decoder_load() to fail for each and the decoder list to stay unchanged."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoder.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Front ends index annotation classes, rows and channels by position and ID; duplicates would mis-route output."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

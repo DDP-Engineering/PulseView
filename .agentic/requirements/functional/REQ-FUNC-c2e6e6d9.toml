@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-c2e6e6d9"
+
+title = "Decode UDP datagrams and verify their checksum"
+
+status = "active"
+
+requirement = """
+When the udp decoder receives an IPv4 payload, it shall annotate source port, destination port, length, 'Checksum: OK' or FAILED from the ones' complement sum over the IPv4 pseudo-header and the datagram, and each payload byte up to the UDP length in the format chosen by the format option (ascii, dec, hex default, oct, bin), and shall emit those payload bytes as binary class raw and as OUTPUT_PYTHON (payload, blocks).
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh runs udp:format=ascii and asserts 'Source Port: 40000', 'Destination Port: 5353' and 'Checksum: OK'. The other formats, the binary output and a failing checksum are not asserted."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/udp/pd.py",
+    "05_Software/libsigrokdecode/decoders/udp/__init__.py",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "UDP carries the application payload the user is usually after."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

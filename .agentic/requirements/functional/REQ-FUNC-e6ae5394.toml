@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-e6ae5394"
+
+title = "Route put() output by its registered output type"
+
+status = "active"
+
+requirement = """
+When a decoder calls self.put(start, end, output_id, data) with an output ID returned by register(), libsigrokdecode shall pass OUTPUT_ANN data [class, [strings]] with a registered annotation class, OUTPUT_BINARY data [class, bytes] with a registered binary class, OUTPUT_LOGIC data [group, bytes] with a registered logic output group, and OUTPUT_META values of the registered int or float type to the session's callback for that output type, and shall call decode(start, end, data) on every decoder stacked on this instance for OUTPUT_PYTHON data before passing it to the OUTPUT_PYTHON callback; malformed data and unknown output IDs shall be logged and not delivered.
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh decodes nrzi -> 4b5b -> ethernet -> arp and -> ipv4 -> udp chains through sigrok-cli and asserts annotation text produced at the top of each OUTPUT_PYTHON chain. Binary, logic and meta routing and the malformed-data paths are untested."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/type_decoder.c",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
+    "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "Stacked decoding and every front end display depend on this routing."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

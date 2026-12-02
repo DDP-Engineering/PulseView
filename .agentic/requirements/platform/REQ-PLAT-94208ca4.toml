@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-PLAT-94208ca4"
+
+title = "Install decoder Python files and declared extras"
+
+status = "active"
+
+requirement = """
+When make install runs, the libsigrokdecode build shall copy, for every directory under decoders/ and under decoders/common/, each .py file and each file named on an 'extra-install' line of that directory's config file into the same-named directory under $(pkgdatadir)/decoders, and shall copy no other files.
+"""
+
+verification = "Untested. A settling test runs tools/install-decoders -i decoders -o into an empty directory and compares the result with the expected set: every .py file, edid/pnpids.txt from edid/config, the common subpackages, and no config files."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/tools/install-decoders",
+    "05_Software/libsigrokdecode/Makefile.am",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Every packaged build (thin tarball, AppImage, Windows zip, deb) ships the decoders through this step; a missing data file breaks a decoder only at runtime."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-PLAT-e44b12cf"
+
+title = "Search decoder directories in a fixed precedence order"
+
+status = "active"
+
+requirement = """
+When srd_init() runs, libsigrokdecode shall prepend decoder directories to the Python module search path in this order, so that a directory added later shadows modules of the same name in one added earlier: each existing <XDG system data dir>/libsigrokdecode/decoders (lowest-priority system directory first), the build-time DECODERS_DIR when defined, the existing <XDG user data dir>/libsigrokdecode/decoders, the path argument when non-NULL, the SIGROKDECODE_DIR environment variable when set, and each non-empty entry of the SIGROKDECODE_PATH environment variable in list order.
+"""
+
+verification = "Untested. A settling test calls srd_init() with a path argument while SIGROKDECODE_DIR and a two-entry SIGROKDECODE_PATH point at directories that each hold a decoder of the same module name, then checks that srd_searchpaths_get() lists the paths newest first and that the module loaded comes from the last SIGROKDECODE_PATH entry."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/srd.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Packaged builds (AppImage, Windows) and developers rely on SIGROKDECODE_DIR/SIGROKDECODE_PATH and the bundled DECODERS_DIR to choose which copy of a decoder loads."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

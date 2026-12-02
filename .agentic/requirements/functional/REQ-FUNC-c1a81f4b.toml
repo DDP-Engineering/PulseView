@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-c1a81f4b"
+
+title = "Decode IPv4 headers and verify their checksum"
+
+status = "active"
+
+requirement = """
+When the ipv4 decoder receives an Ethernet payload carrying an IPv4 header of 20 bytes, it shall annotate version and header length, DSCP/ECN, total length, identification, flags, fragment offset, TTL, protocol (named from its table or UNKNOWN), 'Header Checksum: OK' when the ones' complement sum of the header is 0xFFFF and FAILED otherwise, source and destination address and each payload byte, and pass (payload after the header, its sample blocks, source address, destination address) to stacked decoders.
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh asserts 'Header Checksum: OK', 'Protocol: User Datagram Protocol (UDP)', 'Source IP Address: 10.0.0.5' and 'Destination IP Address: 10.0.0.2'. A failing checksum and the flag fields are not asserted."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/ipv4/pd.py",
+    "05_Software/libsigrokdecode/decoders/ipv4/dicts.py",
+    "05_Software/libsigrokdecode/decoders/ipv4/__init__.py",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The header checksum verdict tells the user whether the IP layer decoded bit-exactly."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

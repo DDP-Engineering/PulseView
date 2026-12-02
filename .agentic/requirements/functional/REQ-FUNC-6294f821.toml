@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-6294f821"
+
+title = "Route libsigrokdecode log messages by level and callback"
+
+status = "active"
+
+requirement = """
+libsigrokdecode shall emit a log message only when its level is at or below the current log level, which defaults to SRD_LOG_WARN, and shall deliver it to the callback set with srd_log_callback_set(), or to stderr prefixed with 'srd: ' when the default callback is in effect.
+"""
+
+verification = "Untested. A settling test installs a log callback, sets levels from SRD_LOG_NONE to SRD_LOG_SPEW, triggers messages of each level, and checks that only messages at or below the current level reach the callback and that srd_log_loglevel_get() reports SRD_LOG_WARN after initialization."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/log.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "Decoder load and runtime errors reach the user only through this channel."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

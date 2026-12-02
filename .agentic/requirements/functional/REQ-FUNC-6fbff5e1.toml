@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-6fbff5e1"
+
+title = "Reuse output IDs for identical register() calls"
+
+status = "active"
+
+requirement = """
+When a decoder calls self.register(output_type, proto_id=..., meta=(type, name, description)), libsigrokdecode shall return the existing output ID if an output with the same type, protocol ID and, for OUTPUT_META, the same meta type, name and description is already registered on the instance, shall otherwise append a new output whose ID is its zero-based position, shall default proto_id to the instance ID, and shall raise TypeError for an OUTPUT_META type other than int or float.
+"""
+
+verification = "Untested. A settling test registers the same output twice, a different proto_id, and meta outputs with int, float and str types, and checks the returned IDs and the TypeError."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/type_decoder.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Decoders call register() in start(), which runs again after every reset; IDs must stay stable."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

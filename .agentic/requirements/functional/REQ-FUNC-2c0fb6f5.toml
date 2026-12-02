@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-2c0fb6f5"
+
+title = "Reject decoder instances without their required channels"
+
+status = "active"
+
+requirement = """
+When srd_inst_channel_set_all() receives a non-empty channel map, libsigrokdecode shall return an error and keep the previous mapping if a value is not an int32, a name is not a channel or optional channel of the decoder, or a required channel is left unmapped; otherwise it shall replace the mapping, and unmapped optional channels shall read as 0xff in the pin tuple that wait() returns.
+"""
+
+verification = "Untested. A settling test maps channels of a decoder with required and optional channels: a missing required channel, an unknown name and a non-int32 value each return an error and keep the old map; a valid map with one optional channel unmapped makes wait() return 0xff for that channel."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/instance.c",
+    "05_Software/libsigrokdecode/type_decoder.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Front ends map logic channels to decoder pins through this call; a silently missing required pin would decode garbage."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

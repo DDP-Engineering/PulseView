@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-bf5cbec2"
+
+title = "Expose the sigrokdecode module to decoders"
+
+status = "active"
+
+requirement = """
+When the embedded interpreter starts, libsigrokdecode shall provide a built-in module named sigrokdecode that exports the subclassable Decoder base type with put, register, wait and has_channel methods, the integer constants OUTPUT_ANN, OUTPUT_PYTHON, OUTPUT_BINARY, OUTPUT_LOGIC and OUTPUT_META matching the C enum srd_output_type, and SRD_CONF_SAMPLERATE.
+"""
+
+verification = "Every decoder load in the Check suite imports sigrokdecode (test_load_all); a settling test imports it in the embedded interpreter and compares the constants to the C enum values."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/module_sigrokdecode.c",
+    "05_Software/libsigrokdecode/type_decoder.c",
+    "05_Software/libsigrokdecode/srd.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/decoder.c::test_load_all",
+]
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "This is the import every decoder starts with: import sigrokdecode as srd."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

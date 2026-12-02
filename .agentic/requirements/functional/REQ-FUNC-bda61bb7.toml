@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-bda61bb7"
+
+title = "Return the decoder module docstring as its documentation"
+
+status = "active"
+
+requirement = """
+When srd_decoder_doc_get() is called for a loaded decoder, libsigrokdecode shall return a newly allocated copy of the decoder module's __doc__ string, and shall return NULL when the library is not initialized, the decoder or its module is NULL, or the module has no docstring.
+"""
+
+verification = "Run the Check suite: test_doc_get expects a non-NULL docstring for a loaded decoder and test_doc_get_null expects NULL for a NULL decoder and for a decoder with no module."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoder.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/decoder.c::test_doc_get",
+    "05_Software/libsigrokdecode/tests/decoder.c::test_doc_get_null",
+]
+
+
+spec = ""
+
+priority = "low"   # low | normal | high
+rationale = "PulseView and sigrok-cli --show display the module docstring as the decoder's help text."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

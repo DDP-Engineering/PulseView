@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-33da41e7"
+
+title = "Decode ARP packets from Ethernet payloads"
+
+status = "active"
+
+requirement = """
+When the arp decoder receives an Ethernet payload carrying an ARP packet, it shall annotate hardware type, protocol type, hardware and protocol address lengths, operation, sender and target MAC and IP addresses, and one message classifying the packet as Request ('Who has <target IP>? Tell <sender IP> (<sender MAC>)'), Announcement (sender IP equals target IP), Probe (sender IP 0.0.0.0) or Reply ('<sender IP> is at <sender MAC>').
+"""
+
+verification = "02_Tools/test/networking_stack_decode_smoke.sh asserts 'Operation: Request', 'Source IP: 10.0.0.5', 'Destination IP: 10.0.0.2' and 'Who has 10.0.0.2? Tell 10.0.0.5 (02:00:00:00:00:01)'. Reply, Announcement and Probe are not asserted."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/decoders/arp/pd.py",
+    "05_Software/libsigrokdecode/decoders/arp/dicts.py",
+    "05_Software/libsigrokdecode/decoders/arp/__init__.py",
+]
+
+linked_tests = [
+    "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "Address resolution is the first exchange on any IPv4 link and a common debugging target."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02

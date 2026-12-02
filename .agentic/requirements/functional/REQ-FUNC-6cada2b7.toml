@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-6cada2b7"
+
+title = "Match wait() conditions sample by sample"
+
+status = "active"
+
+requirement = """
+When a decoder calls self.wait(conditions), libsigrokdecode shall advance through the input samples until at least one condition matches, where conditions is a dict or a list of dicts, each dict matches when all its terms hold, a channel-index key takes 'h', 'l', 'r', 'f', 'e' or 'n' (high, low, rising, falling, either edge, no edge relative to the previous sample) and the key 'skip' takes a sample count; it shall then set self.samplenum to the matching sample, set self.matched to a tuple of booleans per condition, and return a tuple of pin values with 0xff for unmapped channels; a call with no or empty conditions shall advance by one sample, except that the very first call returns sample 0.
+"""
+
+verification = "Untested in this repository. A settling test drives a decoder with a known bit pattern and asserts samplenum, matched and pin values for each term type, a multi-term dict, a list of dicts, skip counts, and an empty wait() at sample 0 and later."
+
+affected_paths = [
+    "05_Software/libsigrokdecode/type_decoder.c",
+    "05_Software/libsigrokdecode/instance.c",
+]
+
+linked_tests = []
+
+
+spec = ""
+
+priority = "high"   # low | normal | high
+rationale = "wait() is the sampling primitive every logic-input decoder is built on."        # why this behavior exists, if not obvious
+
+created = 2026-12-02
+updated = 2026-12-02
