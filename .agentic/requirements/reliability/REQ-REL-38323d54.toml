@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-REL-38323d54"
+
+title = "Fail a segment append early when memory is about to run out"
+
+status = "active"
+
+requirement = """
+When a data segment starts a new chunk, it shall also allocate and release a probe buffer of twice the chunk size; if either allocation fails, then it shall release the new chunk, leave no current chunk and rethrow std::bad_alloc to the caller.
+"""
+
+verification = "Append to a segment under an address-space limit just above the current usage and observe std::bad_alloc thrown from append_samples with earlier samples still readable."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/segment.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = "Leaves headroom for the UI and lets the session stop acquisition cleanly."
+
+created = 2026-12-02
+updated = 2026-12-02

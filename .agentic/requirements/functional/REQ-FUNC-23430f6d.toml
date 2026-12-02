@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-23430f6d"
+
+title = "Choose analog-to-logic thresholds from presets or custom values"
+
+status = "active"
+
+requirement = """
+For threshold conversion the signal shall use the midpoint of the analog minimum and maximum (preset 'Signal average'), 0.9 V, 1.8 V, 2.5 V or 1.5 V (presets 1-4), or the custom option threshold_value; for Schmitt-trigger conversion it shall use the centre of the value range plus and minus 15% of the amplitude, 0.3/1.2 V, 0.7/2.5 V, 1.3/3.7 V or 0.8/2.0 V, or the custom options threshold_value_low and threshold_value_high; without a stored preset the signal-average preset applies.
+"""
+
+verification = "Call get_conversion_thresholds for each preset on a signal with min 0 V and max 3.3 V and compare with the listed values; set preset NoPreset with custom options and observe them returned."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/signalbase.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

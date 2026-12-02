@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-bc4585dc"
+
+title = "Restart math generation on a new expression or acquisition"
+
+status = "active"
+
+requirement = """
+When its expression is set or an acquisition starts, a math signal shall stop any running generation, discard its generated data and errors, recompile the expression and start generating again.
+"""
+
+verification = "Change the expression of a populated math signal and observe the trace cleared and regenerated; start a new acquisition and observe it regenerated from the new data."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

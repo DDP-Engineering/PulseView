@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-1233541b"
+
+title = "Shrink a segment's last chunk after acquisition"
+
+status = "active"
+
+requirement = """
+When asked to free unused memory, a data segment shall reallocate its last chunk to the size of the samples it holds; while sample iterators are active, it shall defer this until the last iterator ends.
+"""
+
+verification = "Append half a chunk, call free_unused_memory and observe the samples unchanged and the chunk shrunk; with an open iterator the shrink happens at end_sample_iteration."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/segment.cpp",
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

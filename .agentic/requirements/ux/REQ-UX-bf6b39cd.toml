@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-bf6b39cd"
+
+title = "Label listed device values in engineering units"
+
+status = "active"
+
+requirement = """
+The device binding shall label timebase choices with libsigrok's period string, volts/div choices with libsigrok's voltage string, voltage threshold pairs as 'L<loV H>hiV' with one decimal, probe factors as '<n>x' and average counts as the plain number.
+"""
+
+verification = "Open the device options of a scope driver and of a logic analyzer with threshold ranges and compare the labels with these formats."
+
+affected_paths = [
+    "05_Software/pulseview/pv/binding/device.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-908cd46d"
+
+title = "Apply the selected theme and widget style"
+
+status = "active"
+
+requirement = """
+When the theme setting is applied, PulseView shall load the style sheet of the selected theme (None, QDarkStyleSheet from :/themes/qdarkstyle/style.qss, or DarkStyle from :/themes/darkstyle/darkstyle.qss), apply the configured widget style or the platform default, apply a dark palette and report a dark theme for the two dark themes, and clear the pixmap cache.
+"""
+
+verification = "Switch the theme in Settings to each of the three entries and observe the style sheet and palette change; GlobalSettings::current_theme_is_dark() is true only for the two dark themes."
+
+affected_paths = [
+    "05_Software/pulseview/pv/globalsettings.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

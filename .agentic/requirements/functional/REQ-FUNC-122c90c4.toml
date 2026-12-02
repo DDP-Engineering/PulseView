@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-122c90c4"
+
+title = "Offer editors for the supported device configuration keys"
+
+status = "active"
+
+requirement = """
+The device binding shall create an editor for each configuration key the device can both get and set, as follows: capture ratio as an integer 0-100 with suffix '%'; frame limit as an integer 0-1000000 whose 0 shows 'No Limit'; pattern mode, buffer size, trigger source, trigger slope, coupling, clock edge, data source and external clock source as a choice from the device's list; filter, external clock, RLE, power off, averaging and continuous as a check box; timebase, volts/div and voltage threshold as a choice from the list; probe factor and average samples as a choice when the device lists values and otherwise as an integer (1-500 and 0-INT32_MAX); the sample rate and all other keys get no editor here.
+"""
+
+verification = "Open the device options popup for the demo device and a scope driver and compare the shown editors with the key list; a listed key whose list query fails is omitted and logged."
+
+affected_paths = [
+    "05_Software/pulseview/pv/binding/device.cpp",
+    "05_Software/pulseview/pv/binding/device.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

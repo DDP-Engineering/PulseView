@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-358c309f"
+
+title = "Toggle acquisition of the focused session or of all hardware sessions"
+
+status = "active"
+
+requirement = """
+When run/stop is triggered (toolbar button, Space key or SIGUSR1), PulseView shall stop the focused session if it is awaiting a trigger or running and start it otherwise; while the setting General_StartAllSessions is true, it shall instead stop every hardware-device session if any of them is running or awaiting a trigger, and start all of them otherwise.
+"""
+
+verification = "With two demo sessions and General_StartAllSessions off, Space starts only the focused one; with the setting on, Space starts both and a second Space stops both. A capture start failure is shown as a 'Capture failed' error dialog."
+
+affected_paths = [
+    "05_Software/pulseview/pv/mainwindow.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

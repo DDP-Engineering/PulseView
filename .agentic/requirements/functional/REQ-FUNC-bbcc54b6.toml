@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-bbcc54b6"
+
+title = "Restore the previous sessions on start unless --clean is given"
+
+status = "active"
+
+requirement = """
+When the main window closes, PulseView shall save every session whose device is not the demo device into consecutive QSettings groups Session0..SessionN-1 with the count under key 'sessions'; when it starts without -c/--clean, it shall recreate those sessions in order and let each restore its own settings.
+"""
+
+verification = "Open a session on a file input, close PulseView, inspect the settings file for 'sessions=1' and a Session0 group, restart and observe the session reopened; restart with -c and observe it is not restored; a demo-device session never appears in the saved groups."
+
+affected_paths = [
+    "05_Software/pulseview/pv/mainwindow.cpp",
+    "05_Software/pulseview/main.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

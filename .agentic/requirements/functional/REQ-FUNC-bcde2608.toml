@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-bcde2608"
+
+title = "Offer editors for input and output module options"
+
+status = "active"
+
+requirement = """
+The input/output binding shall initialise each module option to its default value and offer a choice when the option lists values, a check box for a boolean, a two-decimal number for a double, an integer for i, t or u types, and a text field for a string; options of any other type get no editor; the resulting option map shall hold the edited values keyed by option id.
+"""
+
+verification = "Open the import dialog for the csv input module and the export dialog for the csv output module and compare editors and defaults with the module option list; change a value and check options() returns it."
+
+affected_paths = [
+    "05_Software/pulseview/pv/binding/inputoutput.cpp",
+    "05_Software/pulseview/pv/binding/inputoutput.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

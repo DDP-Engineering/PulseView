@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-f57a87aa"
+
+title = "Report math expression errors and generate nothing"
+
+status = "active"
+
+requirement = """
+If a math expression is empty, fails to compile, names a symbol that is not an analog signal, or uses an input signal that is disabled, then the math signal shall set its error message to 'No expression defined, nothing to do', one '<mode> at line <l>, column <c>: <diagnostic>' line per compile error, '"<name>" isn't a valid analog signal', or 'No data will be generated as <names> must be enabled' respectively, and shall not generate samples; re-enabling the inputs shall clear the enable error.
+"""
+
+verification = "Enter an empty expression, 'A0 +', 'Z9 * 2' and 'A0' with A0 disabled; each shows the listed message on the trace and no samples; enable A0 and observe the message cleared."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

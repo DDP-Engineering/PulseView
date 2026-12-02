@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-30c3cf46"
+
+title = "Provide main-window keyboard shortcuts"
+
+status = "active"
+
+requirement = """
+PulseView's main window shall bind Space to run/stop, Ctrl+Q to closing the application, Ctrl+W to closing the current session tab, and the keys S, '.', G and B to toggling sticky scrolling, sampling points, the analog minor grid and the coloured trace background settings.
+"""
+
+verification = "Press each key in a session with a trace view and observe the corresponding setting toggle (visible in Settings > Views) or action."
+
+affected_paths = [
+    "05_Software/pulseview/pv/mainwindow.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

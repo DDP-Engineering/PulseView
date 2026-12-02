@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-SEC-86f43761"
+
+title = "Exclude file I/O from math expressions"
+
+status = "active"
+
+requirement = """
+Math expressions shall be compiled without ExprTk's file I/O and vector-operation runtime libraries and with case-sensitive symbol names, so that an expression cannot open or write files.
+"""
+
+verification = "Inspection: pv/data/mathsignal.hpp defines exprtk_disable_rtl_io_file, exprtk_disable_rtl_vecops and exprtk_disable_caseinsensitivity before including pv/exprtk.hpp and MathSignal::begin_generation registers no ExprTk package; entering open('x', 'w') as an expression yields a compile error, and t and T resolve to different symbols."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "high"
+rationale = "Setup files can carry expressions from other people; file access from them would be a write primitive."
+
+created = 2026-12-02
+updated = 2026-12-02

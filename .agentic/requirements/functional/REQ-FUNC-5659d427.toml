@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-5659d427"
+
+title = "Refuse to start acquisition without a device or enabled channel"
+
+status = "active"
+
+requirement = """
+If acquisition is started while the session has no device, then the session shall report 'No active device set, can't start acquisition.'; if the device has no enabled channel, then it shall report 'No channels enabled.'; in both cases no acquisition thread starts.
+"""
+
+verification = "Disable all channels of the demo device and press Run: the error appears and the state stays Stopped."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

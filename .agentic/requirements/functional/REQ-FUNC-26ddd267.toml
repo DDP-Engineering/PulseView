@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-26ddd267"
+
+title = "Print version and capability information on --version"
+
+status = "active"
+
+requirement = """
+When PulseView is started with -V or --version, it shall print its title and version, the versions of Qt, glibmm, Boost, ExprTk, libsigrok and (with decoding) libsigrokdecode and their build libraries, the firmware and decoder search paths, and the supported drivers, input formats, output formats and protocol decoders to standard output, and exit without opening the main window.
+"""
+
+verification = "Run 'pulseview --version' in a built stage; the exit code is 0, no window opens, and stdout contains the sections 'Libraries and features:', 'Firmware search paths:', 'Supported hardware drivers:', 'Supported input formats:', 'Supported output formats:' and, when built with decoding, 'Supported protocol decoders:'."
+
+affected_paths = [
+    "05_Software/pulseview/main.cpp",
+    "05_Software/pulseview/pv/application.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-4a7555b1"
+
+title = "Provide time, sample and signal symbols to math expressions"
+
+status = "active"
+
+requirement = """
+A math expression shall be able to use t (current time in seconds), s (current sample number), T (sampling interval at the time the expression is compiled), ExprTk's built-in constants and functions, the name of any analog signal of the session as that signal's value at the current sample of the same segment, and sample('name', n) as the value of sample n of the named signal; a sample number below 0 or beyond the signal's data, or an unknown name inside sample(), shall yield 0.
+"""
+
+verification = "With demo analog channels A0 and A1, set 'A0 * A1', 'sin(1e6 * 2 * pi * t)' and 'sample(\"A0\", s - 1)' and compare generated values with the inputs at matching sample numbers; sample('A0', -1) yields 0."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

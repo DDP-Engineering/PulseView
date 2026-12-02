@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-1251a29b"
+
+title = "Report capture state transitions"
+
+status = "active"
+
+requirement = """
+When acquisition starts, the session shall clear previous sample data and triggers, enter AwaitingTrigger if the libsigrok session has a trigger and Running otherwise, switch to Running when the first sample packet of a segment arrives, enter Stopped when the device run ends, and emit capture_state_changed for every change; after a run on a hardware device it shall mark the data as unsaved and reset the session name to its default.
+"""
+
+verification = "Configure a trigger on the demo device, press Run and observe the toolbar state progress Awaiting trigger -> Running -> Stopped, the tab renamed to the default and the unsaved-data prompt on close."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

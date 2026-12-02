@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-d1a76833"
+
+title = "Keep integer property values in their original variant type"
+
+status = "active"
+
+requirement = """
+The integer property editor shall limit its range to the explicit range when given and otherwise to the value's variant type (byte, int16, uint16, int32, uint32, int64, uint64) clamped to the platform int range, and when committing it shall create a value of the same variant type as the current value.
+"""
+
+verification = "Bind a uint64 key without range and observe the spin box maximum INT_MAX; commit and observe the setter receives a uint64 variant."
+
+affected_paths = [
+    "05_Software/pulseview/pv/prop/int.cpp",
+    "05_Software/pulseview/pv/prop/int.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

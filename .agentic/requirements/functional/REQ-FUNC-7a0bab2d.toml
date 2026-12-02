@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-7a0bab2d"
+
+title = "Skip device keys that cannot be both read and written"
+
+status = "active"
+
+requirement = """
+If a device configuration key lacks the GET or the SET capability, then the device binding shall create no editor for it and, unless the key is continuous, trigger match, conn, serialcomm, number of logic or analog channels, session file, capture file or capture unit size, log a note for device developers naming the key.
+"""
+
+verification = "Bind a driver exposing a GET-only key outside that list and observe the 'Note for device developers' log line and no editor."
+
+affected_paths = [
+    "05_Software/pulseview/pv/binding/device.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

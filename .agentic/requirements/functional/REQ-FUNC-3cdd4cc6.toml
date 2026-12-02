@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-3cdd4cc6"
+
+title = "Build analog min/max envelopes and track the value range"
+
+status = "active"
+
+requirement = """
+When samples are appended to an analog segment, it shall extend min/max envelopes at levels of 16, 256, ... samples per entry (up to 10 levels), update the segment's minimum and maximum (both starting at 0), and notify the analog data container when either changes; an envelope section request shall return the finest level coarser than half the minimum length for the requested range.
+"""
+
+verification = "Append 4096 samples of a known sine to an AnalogSegment, check get_min_max and an envelope section at min_length 32 against a brute-force min/max per 16 samples (the disabled AnalogSegmentTest describes the basic case)."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/analogsegment.cpp",
+    "05_Software/pulseview/pv/data/analogsegment.hpp",
+    "05_Software/pulseview/pv/data/analog.cpp",
+    "05_Software/pulseview/pv/data/analog.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

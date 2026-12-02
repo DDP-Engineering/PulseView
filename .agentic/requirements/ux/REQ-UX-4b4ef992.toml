@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-4b4ef992"
+
+title = "Show evenly spaced numeric choices as a slider"
+
+status = "active"
+
+requirement = """
+Where every listed value of a choice property is a double or a pair of doubles and the steps between successive values after the first differ by at most a tenth of the step, the property editor shall be a slider with a label showing the selected value's text; otherwise it shall be a combo box; the current value shall be selected when it equals a listed value within 2*DBL_EPSILON (or by variant equality for other types).
+"""
+
+verification = "Bind an enum of evenly spaced voltage thresholds and observe a slider whose label follows the value; bind uneven values and observe a combo box with the current value selected."
+
+affected_paths = [
+    "05_Software/pulseview/pv/prop/enum.cpp",
+    "05_Software/pulseview/pv/prop/enum.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

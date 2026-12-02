@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-4007f0e7"
+
+title = "Keep a bounded in-memory log of PulseView, libsigrok and libsigrokdecode messages"
+
+status = "active"
+
+requirement = """
+PulseView shall capture Qt messages, libsigrok log output and libsigrokdecode log output (split into lines) into an in-memory buffer limited to the Log_BufferSize setting, dropping the oldest entries first, tag each entry by source or highlight it as warning or error, echo Qt messages to standard output, and forward library messages to the previously installed library log callback.
+"""
+
+verification = "Set Log_BufferSize to 10, generate more than 10 messages and observe only the newest 10 in Settings > Logging; lowering the setting trims the buffer immediately; messages containing 'error' appear dark red."
+
+affected_paths = [
+    "05_Software/pulseview/pv/logging.cpp",
+    "05_Software/pulseview/pv/logging.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

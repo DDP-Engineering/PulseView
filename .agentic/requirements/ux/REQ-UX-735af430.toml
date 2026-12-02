@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-UX-735af430"
+
+title = "Name devices distinctly and list them in name order"
+
+status = "active"
+
+requirement = """
+PulseView shall display a hardware device as its vendor and model, adding version, '[S/N: serial]' and, without a serial number, '(connection ID)' only when another detected device has the same vendor and model; a file device shall display its file name without directory; the device list shall be sorted by display name.
+"""
+
+verification = "Connect two identical analyzers and observe both entries carry serial numbers or connection IDs; with one, observe vendor and model only; open a file and observe its bare file name."
+
+affected_paths = [
+    "05_Software/pulseview/pv/devices/hardwaredevice.cpp",
+    "05_Software/pulseview/pv/devices/file.cpp",
+    "05_Software/pulseview/pv/devicemanager.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-a9972f25"
+
+title = "List logic edges at a given level of detail"
+
+status = "active"
+
+requirement = """
+When asked for the edges of one logic channel between a start and an end sample with a minimum resolvable length, a logic segment shall return the state at the start sample, then each state change it can resolve using its 16-fold min/max mip-map levels (changes shorter than the minimum length may be merged), and finally the state at the end sample (repeated at end+1), with the end clamped to the sample count; with first_change_only it shall return only the first change after the start.
+"""
+
+verification = "Append a known pulse train to a LogicSegment and compare get_subsampled_edges at min_length 1 with the exact transitions, and at larger lengths with the expected merged transitions (the disabled LogicSegmentTest cases describe these vectors)."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/logicsegment.cpp",
+    "05_Software/pulseview/pv/data/logicsegment.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

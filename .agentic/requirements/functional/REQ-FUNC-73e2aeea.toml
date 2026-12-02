@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-73e2aeea"
+
+title = "Write an edited device setting to the device and announce it"
+
+status = "active"
+
+requirement = """
+When a bound device property is committed, the device binding shall set the value on the libsigrok configurable and emit config_changed.
+"""
+
+verification = "Change the capture ratio in the device options popup and read it back with sigrok-cli or the popup after reopening; observe the toolbar react to config_changed."
+
+affected_paths = [
+    "05_Software/pulseview/pv/binding/device.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-e43f7a9d"
+
+title = "Store each acquisition frame as a separate segment"
+
+status = "active"
+
+requirement = """
+The session shall start a new logic segment and a new segment per analog channel when sample data arrives with no current segment, complete the current segments at each frame end or at the end of the data feed, and emit new_segment for each newly highest segment number and segment_completed when a frame ends.
+"""
+
+verification = "Acquire several frames from a device or demo configuration that sends SR_DF_FRAME_BEGIN/END and observe one segment per frame in the segment selector, each marked complete."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

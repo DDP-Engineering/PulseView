@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-fc66a4b4"
+
+title = "Keep segment containers per logic group and per analog channel"
+
+status = "active"
+
+requirement = """
+The logic and analog data containers shall hold their segments in acquisition order, start with a sample rate of 1 Hz and adopt the first pushed segment's rate above 1 Hz, report the largest segment length as their maximum sample count, forward each segment's completion, and emit samples_cleared when clear() removes existing segments.
+"""
+
+verification = "Push two segments at 1 MHz into a Logic container and observe get_samplerate 1e6, get_segment_count 2 and max_sample_count of the longer one; clear and observe samples_cleared once."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/logic.cpp",
+    "05_Software/pulseview/pv/data/logic.hpp",
+    "05_Software/pulseview/pv/data/analog.cpp",
+    "05_Software/pulseview/pv/data/signaldata.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-22f915b1"
+
+title = "Save and restore math signal settings"
+
+status = "active"
+
+requirement = """
+A math signal shall save, in addition to the common signal settings, its expression, custom_sample_rate, custom_sample_count, use_custom_sample_rate and use_custom_sample_count, and restore each that is present.
+"""
+
+verification = "Create a math signal with an expression, save with setup, reload and observe the expression restored as generated_signal0/expression in the .pvs."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

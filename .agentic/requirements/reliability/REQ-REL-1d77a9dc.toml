@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-1d77a9dc"
+
+title = "Terminate on an exception escaping event dispatch"
+
+status = "active"
+
+requirement = """
+If an exception escapes a Qt event handler, then PulseView shall log its type and message and exit with status 1 (rethrow it where built with ENABLE_STACKTRACE); if an exception escapes main window construction or the event loop, then main shall log it and still shut down libsigrokdecode.
+"""
+
+verification = "Inject a throwing slot in a debug build and observe the 'Caught exception of type' log line and exit status 1."
+
+affected_paths = [
+    "05_Software/pulseview/pv/application.cpp",
+    "05_Software/pulseview/main.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

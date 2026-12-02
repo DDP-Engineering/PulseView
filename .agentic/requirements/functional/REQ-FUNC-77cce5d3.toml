@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-77cce5d3"
+
+title = "Store segment samples in chunks and read them back unchanged"
+
+status = "active"
+
+requirement = """
+A data segment shall accept samples of a fixed unit size appended one at a time or in batches of any length, store them in chunks of at most 10 MiB (a whole number of samples each), keep the sample count equal to the number appended, and return the same bytes for any single sample, any contiguous range across chunk boundaries, and any forward iteration from a start sample.
+"""
+
+verification = "Run pulseview-test --run_test=SegmentTest: 2 and 3 chunks' worth of 32-bit samples appended singly and at once read back identically by index, by range and by iterator."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/segment.cpp",
+    "05_Software/pulseview/pv/data/segment.hpp",
+]
+
+linked_tests = [
+    "05_Software/pulseview/test/data/segment.cpp::SegmentTest/MaxSize32Multi",
+    "05_Software/pulseview/test/data/segment.cpp::SegmentTest/MaxSize32MultiAtOnce",
+    "05_Software/pulseview/test/data/segment.cpp::SegmentTest/MaxSize32MultiIterated",
+]
+
+spec = ""
+
+priority = "high"
+rationale = "Every logic, analog, math and converted signal stores its samples through this class."
+
+created = 2026-12-02
+updated = 2026-12-02

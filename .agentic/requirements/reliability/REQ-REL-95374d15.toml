@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-REL-95374d15"
+
+title = "Return a default when a device configuration value cannot be read"
+
+status = "active"
+
+requirement = """
+If a device configuration key is not readable, its read fails, or the requested type is unsupported, then the device wrapper shall log a warning naming the key and return the caller's default value.
+"""
+
+verification = "Query SAMPLERATE on a device that lacks GET capability for it and observe the warning and the default (0) used as sample rate."
+
+affected_paths = [
+    "05_Software/pulseview/pv/devices/device.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

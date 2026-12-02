@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-REL-4be1e84a"
+
+title = "Report the stack trace of the previous crash"
+
+status = "active"
+
+requirement = """
+Where PulseView is built with ENABLE_STACKTRACE, it shall dump a stack trace to pv_stacktrace.dmp in the temporary directory on SIGSEGV or SIGABRT, and on the next start it shall convert that dump to pv_stacktrace.txt, write it to the log, delete the dump and, while Log_NotifyOfStacktrace is true, show a notice with a 'Don't show this message again' option.
+"""
+
+verification = "Build with ENABLE_STACKTRACE, send SIGSEGV, restart, and observe the notice, the trace in the log and pv_stacktrace.txt in the temporary directory, with the .dmp removed."
+
+affected_paths = [
+    "05_Software/pulseview/main.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

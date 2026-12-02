@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-16a759cc"
+
+title = "Parse an input format specification with options"
+
+status = "active"
+
+requirement = """
+When an input format is given as 'name[:key=value[:key...]]' (command-line -I), the session shall select the libsigrok input format with that name and convert each key=value (or bare key) into that format's option type; if the name is unknown, then it shall show 'Unexpected input format: <spec>' and not load the file; if a key is not an option of the format, then it shall log it as ignored and continue.
+"""
+
+verification = "Start with -I csv:samplerate=1000:bogus=1 file.csv: the file loads at 1 kHz and the log names 'bogus' as ignored; start with -I nosuchformat and observe the error dialog."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+    "05_Software/pulseview/main.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

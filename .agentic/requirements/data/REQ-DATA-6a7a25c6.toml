@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-DATA-6a7a25c6"
+
+title = "Save the session device identity for the next start"
+
+status = "active"
+
+requirement = """
+When saving session settings, the session shall record a hardware device as device_type 'hardware' with its vendor, model, version, serial number and connection ID, a session saved to srzip or opened from a session file as 'sessionfile' with its absolute file name, and an input file as 'inputfile' with file name, format name and options; restoring shall reselect a matching hardware device and its setup, or reopen and reload a readable session file or input file, and name the session after the file.
+"""
+
+verification = "Close PulseView with one session on a hardware device and one on a CSV input file, inspect the Session0/Session1 groups, restart and observe both sessions back with their data and setups."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+    "05_Software/pulseview/pv/devices/inputfile.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

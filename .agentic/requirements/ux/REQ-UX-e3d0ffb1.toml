@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-e3d0ffb1"
+
+title = "Edit math expressions inline or in a reference dialog"
+
+status = "active"
+
+requirement = """
+The math trace's popup shall show the expression in a line edit that applies the text 2 seconds after the last keystroke, and an edit action that opens the Math Expression Editor with reference tabs (basics, functions, trigonometry, logic, flow control) and examples with 'Copy to expression' buttons, where OK applies the edited expression and Cancel restores the expression from when the dialog opened.
+"""
+
+verification = "Type into the popup's expression field and observe the trace update about 2 s after stopping; open the editor, copy an example, press Cancel and observe the previous expression back."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/mathsignal.cpp",
+    "05_Software/pulseview/pv/views/trace/mathsignal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

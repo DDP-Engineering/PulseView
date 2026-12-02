@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-REL-6aab31d0"
+
+title = "Stop acquisition when sample memory runs out"
+
+status = "active"
+
+requirement = """
+If allocating storage for received logic or analog samples fails, then the session shall stop the device and, when the run has ended, report 'Out of memory, acquisition stopped.' through the acquisition error handler.
+"""
+
+verification = "Run a long demo acquisition under a memory limit (ulimit -v) and observe the error dialog and a Stopped state with the data captured so far kept."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

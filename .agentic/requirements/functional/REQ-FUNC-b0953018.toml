@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-b0953018"
+
+title = "Group multi-channel signals"
+
+status = "active"
+
+requirement = """
+A signal group shall keep a name and an ordered list of signals, set itself as the group of each appended signal, remove a given signal from its list, and reset the group of every member when it is cleared.
+"""
+
+verification = "Append two signals to a SignalGroup, check signals() order and each signal's group(); clear and check group() is null."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/signalbase.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

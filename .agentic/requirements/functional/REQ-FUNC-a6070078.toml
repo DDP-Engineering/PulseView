@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-a6070078"
+
+title = "Restore a companion setup file when loading a data file"
+
+status = "active"
+
+requirement = """
+When a session loads a data file, it shall restore the session setup from the given setup file or, when none is given, from the readable file with the same base name and the extension .pvs, then read the data, name the session after the file and, for a sigrok session file, remember its directory as the save path.
+"""
+
+verification = "Save capture.sr with setup, rename a channel, reload capture.sr and observe the channel names and decoders from capture.pvs restored and the tab named capture.sr."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

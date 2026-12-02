@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-a84ce6e9"
+
+title = "Omit a property editor when its value cannot be read"
+
+status = "active"
+
+requirement = """
+If reading a property's current value fails with a libsigrok error or yields no value, then the property shall provide no editor and log 'Querying config key <name> resulted in <error>' for the error case; if a later refresh fails, then the editor shall keep its previous value.
+"""
+
+verification = "Bind a getter that throws sigrok::Error and observe no widget and the warning line."
+
+affected_paths = [
+    "05_Software/pulseview/pv/prop/bool.cpp",
+    "05_Software/pulseview/pv/prop/double.cpp",
+    "05_Software/pulseview/pv/prop/enum.cpp",
+    "05_Software/pulseview/pv/prop/int.cpp",
+    "05_Software/pulseview/pv/prop/string.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

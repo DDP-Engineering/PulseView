@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-90afb105"
+
+title = "Open a data file through a matching input format or as a sigrok session file"
+
+status = "active"
+
+requirement = """
+When a session loads a file without an explicit input format, it shall use the libsigrok input format that matches the file and otherwise open the file as a sigrok session (srzip) file; if creating the file device fails, then it shall show 'Failed to load <file>' with the library's message and keep no file device.
+"""
+
+verification = "Load a .sr file and a .csv file without -I: the first opens as a session file, the second through the csv input module; load a corrupt file and observe the error dialog."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+    "05_Software/pulseview/pv/devices/sessionfile.cpp",
+    "05_Software/pulseview/pv/devices/inputfile.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

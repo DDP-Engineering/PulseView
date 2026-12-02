@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-b26bdd59"
+
+title = "Save and restore per-signal settings"
+
+status = "active"
+
+requirement = """
+A signal shall save its name, enabled state, colour (as RGBA integer), conversion type and each conversion option as conv_optionN_key/conv_optionN_value with the count in conv_options, and restore each of these that is present, accepting a colour stored either as QColor or as RGBA integer.
+"""
+
+verification = "Rename, recolour and set a threshold conversion on an analog channel, save a .pvs, reload and compare; edit the colour to a QColor-typed value and observe it accepted."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/signalbase.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-d14c6a59"
+
+title = "Format timestamps with precision relative to the chosen prefix"
+
+status = "active"
+
+requirement = """
+When pv::util::format_time_si_adjusted formats a Timestamp with a prefix smaller than none, it shall reduce the requested precision by the prefix's decimal order (never below zero) before formatting with format_time_si, so that the precision counts decimals of a second rather than of the prefixed unit.
+"""
+
+verification = "Run pulseview-test --run_test=UtilTest/format_time_si_adjusted_test: 1.5 s with milli and precision 6 gives '+1500.000 ms'; with nano and precision 9 gives '+1500000000 ns'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/util.cpp",
+]
+
+linked_tests = [
+    "05_Software/pulseview/test/util.cpp::UtilTest/format_time_si_adjusted_test",
+]
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-REL-7dc9bac4"
+
+title = "Handle UNIX signals through the Qt event loop"
+
+status = "active"
+
+requirement = """
+Where PulseView is built with ENABLE_SIGNALS, it shall close the main window on SIGINT or SIGTERM and toggle run/stop on SIGUSR1, delivering each signal to the Qt event loop through a socket pair; if the handlers cannot be installed, then it shall log 'Could not prepare signal handler.' and continue without them.
+"""
+
+verification = "Start the Linux build, send SIGUSR1 and observe acquisition start, send it again and observe stop, send SIGTERM and observe a normal close (with the unsaved-data prompt if applicable)."
+
+affected_paths = [
+    "05_Software/pulseview/signalhandler.cpp",
+    "05_Software/pulseview/signalhandler.hpp",
+    "05_Software/pulseview/main.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

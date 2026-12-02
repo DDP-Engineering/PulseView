@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-fd42f588"
+
+title = "Confirm before discarding unsaved acquisition data"
+
+status = "active"
+
+requirement = """
+If the user closes the main window, a session tab or a session's last trace view while a session reports unsaved data, then PulseView shall ask for confirmation and keep the window, tab or view open when the user answers No.
+"""
+
+verification = "Acquire from the demo device without saving, then close the tab, the main window and the trace view in turn; each shows a Yes/No confirmation and No leaves it open. With saved data no prompt appears."
+
+affected_paths = [
+    "05_Software/pulseview/pv/mainwindow.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

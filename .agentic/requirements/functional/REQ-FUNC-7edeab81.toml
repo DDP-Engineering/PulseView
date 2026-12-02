@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-7edeab81"
+
+title = "Match a saved device identity to a detected device"
+
+status = "active"
+
+requirement = """
+When finding a device from saved identity information, the device manager shall skip devices whose vendor or model differ, return the first remaining device whose serial number (other than '0'), connection ID or version (other than '0') equals the saved one, in that order of checks per device, and otherwise return the last remaining device.
+"""
+
+verification = "With two devices of the same model, save a session on the second (distinct serial numbers), restart and observe the second selected; with no serial and different connection IDs, the connection ID decides."
+
+affected_paths = [
+    "05_Software/pulseview/pv/devicemanager.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

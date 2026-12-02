@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-95f792a6"
+
+title = "Convert analog signals to logic in the background"
+
+status = "active"
+
+requirement = """
+While an analog signal has a threshold or Schmitt-trigger conversion, it shall provide a one-bit logic data container converted on a background thread, segment by segment, in blocks of 4096 samples (waiting for more input while a segment is incomplete), restart the conversion from the beginning when acquisition starts or the conversion type changes, and restart it one second after the value range changes when the signal-average preset is in use.
+"""
+
+verification = "Enable threshold conversion on a demo analog channel during acquisition and observe the logic trace follow the waveform, segment by segment; change the amplitude and observe the threshold follow after about one second."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/signalbase.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

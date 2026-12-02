@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-FUNC-5d3dc151"
+
+title = "Format timestamps with an automatic or fixed SI prefix"
+
+status = "active"
+
+requirement = """
+When pv::util::format_time_si formats a Timestamp, it shall scale the value to the given SI prefix (or, for SIPrefix::unspecified, to the largest prefix from yocto to yotta that keeps the magnitude at or below 999), print it with the requested number of decimals rounded to the nearest representable value, append a space, the prefix symbol (micro as U+03BC) and the unit, and prefix a '+' for positive values when sign is true; zero carries no sign.
+"""
+
+verification = "Run pulseview-test --run_test=UtilTest/format_time_si_test and UtilTest/exponent_test: values from 1e-24 to 1e27 select ys..Ys, fixed prefixes and precisions give the listed strings, and 0 prints as '0 s'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/util.cpp",
+    "05_Software/pulseview/pv/util.hpp",
+]
+
+linked_tests = [
+    "05_Software/pulseview/test/util.cpp::UtilTest/format_time_si_test",
+    "05_Software/pulseview/test/util.cpp::UtilTest/exponent_test",
+]
+
+spec = ""
+
+priority = "normal"
+rationale = "Every time readout in rulers, cursors and markers goes through this formatter."
+
+created = 2026-12-02
+updated = 2026-12-02

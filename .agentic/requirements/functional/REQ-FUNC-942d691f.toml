@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-942d691f"
+
+title = "Notify observers of metadata object changes"
+
+status = "active"
+
+requirement = """
+The metadata object manager shall create objects of type main view range, selection, time marker or mouse position with start sample, end sample and text values, and notify every registered observer when an object is created, deleted or one of its values is set.
+"""
+
+verification = "Register an observer, create a selection object, set its start sample and delete it; the observer receives created, changed (start sample) and deleted in that order."
+
+affected_paths = [
+    "05_Software/pulseview/pv/metadata_obj.cpp",
+    "05_Software/pulseview/pv/metadata_obj.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

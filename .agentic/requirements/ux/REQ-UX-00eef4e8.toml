@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-UX-00eef4e8"
+
+title = "Lay out properties as a form with optional help"
+
+status = "active"
+
+requirement = """
+The property form shall show each property as a name label and its editor (a check box carries its own label), and for a property with a description shall add a help button whose click toggles a word-wrapped description line below it; with auto-commit every edit shall be written immediately, otherwise only on commit().
+"""
+
+verification = "Open an input options dialog for a module whose options have descriptions; the help button shows and hides the text; in the device popup (auto-commit) an edit takes effect without a confirm button."
+
+affected_paths = [
+    "05_Software/pulseview/pv/binding/binding.cpp",
+    "05_Software/pulseview/pv/binding/binding.hpp",
+    "05_Software/pulseview/pv/prop/property.cpp",
+    "05_Software/pulseview/pv/prop/property.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

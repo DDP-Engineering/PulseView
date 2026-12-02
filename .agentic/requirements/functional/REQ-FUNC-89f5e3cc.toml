@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-89f5e3cc"
+
+title = "Notify registered handlers of every application setting change"
+
+status = "active"
+
+requirement = """
+When an application setting is written through GlobalSettings::setValue, PulseView shall store it and call on_setting_changed(key, value) on every registered GlobalSettingsInterface handler; while change tracking is active, it shall record the first previous value of each changed key so that undo_tracked_changes restores those values.
+"""
+
+verification = "Register a handler, set a key and observe one callback with the new value; start tracking, change a key twice, undo and observe the original value restored and handlers notified."
+
+affected_paths = [
+    "05_Software/pulseview/pv/globalsettings.cpp",
+    "05_Software/pulseview/pv/globalsettings.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

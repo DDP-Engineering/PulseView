@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-2db6e3ff"
+
+title = "Format timestamps as days, hours, minutes and seconds"
+
+status = "active"
+
+requirement = """
+When pv::util::format_time_minutes formats a Timestamp, it shall print [days:][hh:]m:ss with zero padding after the leading field, a '-' for negative values and a '+' for non-negative values when sign is true, followed for a non-zero precision by that many fractional-second digits grouped in threes separated by spaces.
+"""
+
+verification = "Run pulseview-test --run_test=UtilTest/format_time_minutes_test: 4000 s gives '+1:06:40', 10641906.007008009 s with precision 9 gives '+123:04:05:06.007 008 009', -100 s unsigned gives '-1:40'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/util.cpp",
+]
+
+linked_tests = [
+    "05_Software/pulseview/test/util.cpp::UtilTest/format_time_minutes_test",
+]
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

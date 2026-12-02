@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-6ebd8591"
+
+title = "Save and restore a session setup"
+
+status = "active"
+
+requirement = """
+The session setup shall store each channel's settings under its internal name, each decode signal under decode_signalN with the count in decode_signals, each generated signal under generated_signalN with its type and the count in generated_signals, each view under viewN with view0 being the main trace view and the count in views, and each enabled time marker (time and text) and the shown cursor pair (start and end time) under meta_objN with its view index; restoring it shall recreate math signals, decoders, extra views, markers and cursors, and log a warning for a generated signal of unknown type.
+"""
+
+verification = "Create a math signal, a decoder, a second view, a flag and cursors, save as .sr with setup, reload, and observe all of them back; edit a generated signal type to 99 in the .pvs and observe the warning."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

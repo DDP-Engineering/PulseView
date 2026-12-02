@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-534bf2d3"
+
+title = "Create math signals as generated analog signals"
+
+status = "active"
+
+requirement = """
+When a math signal is created, PulseView shall add a generated analog signal named 'Math<n>' (n counting math signals in the session from 1) with a colour from the analog palette, whose samples are computed from its ExprTk expression.
+"""
+
+verification = "Add two math signals from the toolbar and observe 'Math1' and 'Math2' with analog colours and analog traces once an expression is set."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.cpp",
+    "05_Software/pulseview/pv/data/mathsignal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

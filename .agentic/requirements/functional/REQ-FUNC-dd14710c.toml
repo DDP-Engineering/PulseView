@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-dd14710c"
+
+title = "Write a setup file next to an srzip save"
+
+status = "active"
+
+requirement = """
+While General_SaveWithSetup is true, saving to the srzip output format shall also write the session setup to a .pvs file with the same base name.
+"""
+
+verification = "Save capture.sr with the setting on and observe capture.pvs created; with the setting off no .pvs is written."
+
+affected_paths = [
+    "05_Software/pulseview/pv/storesession.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

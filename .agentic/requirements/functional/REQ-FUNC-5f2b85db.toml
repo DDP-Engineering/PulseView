@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-5f2b85db"
+
+title = "Scan drivers for logic analyzers and oscilloscopes"
+
+status = "active"
+
+requirement = """
+When PulseView starts, the device manager shall scan every libsigrok driver that reports the LOGIC_ANALYZER or OSCILLOSCOPE key (unless scanning is disabled with -D), then, when a driver spec 'driver[:key=value...]' is given with -d, scan that driver again with the parsed scan options and remember the first device found as the user-specified device; scan errors shall be logged per driver and not abort start-up.
+"""
+
+verification = "Start with -D -d demo and observe only the demo device in the device list and pre-selected; start without options and observe all detected devices; a driver whose scan throws produces one warning line."
+
+affected_paths = [
+    "05_Software/pulseview/pv/devicemanager.cpp",
+    "05_Software/pulseview/main.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

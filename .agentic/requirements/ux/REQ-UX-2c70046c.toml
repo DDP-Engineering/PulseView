@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-2c70046c"
+
+title = "Switch the user interface language at run time"
+
+status = "active"
+
+requirement = """
+PulseView shall offer 'en' plus every translation compiled into :/l10n/*.qm as interface languages, and when the language setting changes it shall install the matching application, qt_ and qtbase_ translators (logging a warning for any that is missing) and inform the user that some windows may keep the previous language until reopened.
+"""
+
+verification = "In Settings select 'de' and observe German labels and the information dialog; select 'en' and observe English; with a missing Qt translations package a warning naming the path is logged."
+
+affected_paths = [
+    "05_Software/pulseview/pv/application.cpp",
+    "05_Software/pulseview/pv/globalsettings.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

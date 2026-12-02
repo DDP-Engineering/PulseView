@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-a155958b"
+
+title = "Assign default signal colours by channel index"
+
+status = "active"
+
+requirement = """
+A logic channel signal shall get its default colour from a 10-entry logic palette and an analog channel signal from an 8-entry analog palette, indexed by channel index modulo the palette size; every signal's background colour shall be its colour with 8% alpha; a restored fully transparent black colour shall be replaced by gray.
+"""
+
+verification = "Open the demo device and compare D0..D9 and A0..A7 colours with the palettes in signalbase.cpp; set a colour to #00000000 in a .pvs and observe gray after restore."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/signalbase.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

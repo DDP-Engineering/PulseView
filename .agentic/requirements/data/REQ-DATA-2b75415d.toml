@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-2b75415d"
+
+title = "Persist timestamps and GVariant values in settings"
+
+status = "active"
+
+requirement = """
+PulseView shall store a Timestamp setting as a Boost text archive string and a GVariant or Glib::VariantBase setting as its serialized bytes under 'value' plus its type string under 'type'; if a stored Timestamp cannot be read back, then it shall log 'Could not restore setting' and return a zero Timestamp.
+"""
+
+verification = "Round-trip a Timestamp with 24 significant digits and a GVariant of type (u) through store_*/restore_* on a temporary QSettings and compare equal; corrupt the Timestamp string and observe a zero result and the log line."
+
+affected_paths = [
+    "05_Software/pulseview/pv/globalsettings.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = "Session setups and saved cursor positions depend on these encodings; a Boost upgrade can change the archive format."
+
+created = 2026-12-02
+updated = 2026-12-02

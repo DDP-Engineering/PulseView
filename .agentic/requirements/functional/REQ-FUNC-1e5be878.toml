@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-1e5be878"
+
+title = "Find the logic edges around a sample"
+
+status = "active"
+
+requirement = """
+When asked for the edges surrounding a sample of one logic channel, a logic segment shall return the last state change before that sample and the first state change after it, omitting either when it does not exist, and return nothing for a sample at or beyond the end.
+"""
+
+verification = "On a segment with edges at 10 and 20, query sample 15 and observe edges 10 and 20; query sample 5 and observe only 10; query beyond the end and observe none."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/logicsegment.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

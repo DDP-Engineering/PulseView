@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-af1ef3b4"
+
+title = "Generate math samples in the background as inputs arrive"
+
+status = "active"
+
+requirement = """
+A valid math signal shall generate samples on a background thread once a sample rate other than 1 Hz is known (its custom rate when enabled, otherwise the session rate), producing for each segment as many samples as all its input signals have (or, without inputs, as the session segment has, or the custom count for segment 0 when enabled), in chunks of up to 262144 samples (one at a time when the expression refers to the math signal itself), marking a segment complete when all inputs are complete and fully processed and then continuing with the next session segment.
+"""
+
+verification = "Acquire multi-segment demo data with expression 'A0 * 2' and observe one output segment per input segment with equal sample counts, each completed; an expression using sample('Math1', s - 1) still produces a full-length output."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/mathsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

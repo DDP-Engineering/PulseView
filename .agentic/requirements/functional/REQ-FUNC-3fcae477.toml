@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-3fcae477"
+
+title = "Name and enable signals through their libsigrok channel"
+
+status = "active"
+
+requirement = """
+A signal backed by a libsigrok channel shall take its name and enabled state from that channel and write renames and enable changes back to it; a generated signal (no channel) shall keep its own name and always be enabled; the display name shall be 'name (internal name)' when the name differs from a non-empty internal name and the name alone otherwise.
+"""
+
+verification = "Rename logic channel D0 to CLK and observe display name 'CLK (D0)' and the libsigrok channel renamed; disable it and observe channel->enabled() false."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/signalbase.cpp",
+    "05_Software/pulseview/pv/data/signalbase.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

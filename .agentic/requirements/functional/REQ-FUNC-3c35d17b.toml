@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-3c35d17b"
+
+title = "Rebuild signals when the session device changes"
+
+status = "active"
+
+requirement = """
+When a device is set on a session, the session shall stop any acquisition, close the previous device, discard all sample data, signal groups and signals, reset its views and its name, open the new device and create one signal per logic channel sharing one logic data container, one signal with its own analog data per analog channel, and one signal group per libsigrok channel group with more than one channel; if the device fails to open, then it shall show 'Failed to open device' and keep no device.
+"""
+
+verification = "Switch from the demo device to a file device and back; the views show the new channels only, groups appear for multi-channel groups, and a device that fails to open shows the error with an empty channel list."
+
+affected_paths = [
+    "05_Software/pulseview/pv/session.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02
