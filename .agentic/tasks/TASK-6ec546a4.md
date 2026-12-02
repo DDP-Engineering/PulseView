@@ -1,6 +1,6 @@
 # TASK-6ec546a4 - Adopt the migration-affected repositories in 05_Software
 
-stage: survey
+stage: components
 type: adopt
 interaction: checkpoint
 requirements:
@@ -90,23 +90,28 @@ Proposed behaviors: none - adoption records existing behavior only.
 - 2026-12-02 survey: DEVIATION survey: aegis init created a root assistant.md pointer; removed, not adopted - not requested, regenerable by init.
 - 2026-12-02 survey: Surveys complete: TASK-736a1760 pulseview 16 components / 382 files, TASK-ccc346c1 libsigrok 25 / 468, TASK-3356bb22 libsigrokdecode 13 / 350; each child reports every file owned exactly once; all three paused for owner review of their lists.
 - 2026-12-02 survey: Child finding accepted: the six 100BASE-FX decoders are ATK-Logic imports, not first-party, and the single PyEval_InitThreads call is already version-guarded; 00_Planning/Stack_Modernization_Assessment.md corrected.
+- 2026-12-02 survey: DEVIATION components: characterization tests deferred for all three repositories - the post-adoption test backlog is the check list of requirements with empty linked_tests.
+- 2026-12-02 survey: completed; next components (9 Done checklist item(s) left unticked)
 
 ## Rulings
 
 - RULING-001 | date=2026-12-02 | decision=Adopt whole repositories pulseview, libsigrok and libsigrokdecode; no other tree in 05_Software | reason=Owner: adoption applies to every repository the migration touches, in full, not to a component slice | source=user | supersedes=none
 - RULING-002 | date=2026-12-02 | decision=One child adopt journal per repository (--parent TASK-6ec546a4), each run by its own session in this checkout on branch aegis/adopt-05-software; only the orchestrating session commits; children do not edit .agentic/context/* or this journal | reason=Owner asked for orchestrated sub-sessions on a single branch cut from master; separate journals avoid a shared-journal merge hotspot (adopt.md phase 2) | source=user | supersedes=none
 - RULING-003 | date=2026-12-02 | decision=After the owner approves a repository's component list, its session adopts components back to back without a per-component owner pause; component lists and closing still wait for the owner | reason=Owner asked for the process to be as automated as possible | source=user | supersedes=none
+- RULING-004 | date=2026-12-02 | decision=Owner approved all three child component lists as proposed: pulseview 16, libsigrok 25, libsigrokdecode 13; pulseview-resources and pulseview-docs get knowledge pages only, no requirements | reason=Owner reply 'Aprob toate' to the lists presented on 2026-12-02; the boundary-only default for resources/docs was stated with the lists and not objected to | source=user | supersedes=none
+- RULING-005 | date=2026-12-02 | decision=Phase 2 runs in batches of up to five components per child-session turn; after each batch the orchestrator verifies and commits, then tells the child to continue | reason=Gives commit checkpoints and review points without per-component owner pauses (RULING-003) | source=technical | supersedes=none
+- RULING-006 | date=2026-12-02 | decision=No new characterization tests in this adoption pass; untested behavior stays visible through empty linked_tests | reason=None of the three repositories' test suites is run by any 02_Tools script and building them needs the container builders; an unbuilt, unrun test would be unverified evidence | source=technical | supersedes=none
 
 
 ## State
 
-status: working
-reported: survey - in_progress
-next: survey the repository components
+status: ready
+reported: survey - completed
+next: start components: read .agentic/steps/adopt.md
 must_read: .agentic/tasks/TASK-6ec546a4.md, .agentic/steps/adopt.md
-changed:
-evidence:
-issues:
+changed: Owner approved the three component lists
+evidence: Owner reply in chat
+issues: Thin test baselines: pulseview-test, libsigrok tests/main and libsigrokdecode tests/main are not run by any 02_Tools script
 spec_compliance:
 implementation_quality:
 review_round:
