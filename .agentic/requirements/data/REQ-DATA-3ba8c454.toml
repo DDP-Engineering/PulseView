@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_transpose",
+    "05_Software/libsigrok/tests/atk_dl16_api.c::test_buffered_session",
+]
 
 
 spec = ""

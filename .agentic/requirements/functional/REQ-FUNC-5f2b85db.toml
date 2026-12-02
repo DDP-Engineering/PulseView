@@ -17,7 +17,12 @@ affected_paths = [
     "05_Software/pulseview/main.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/only_logic_analyzers_and_oscilloscopes_are_scanned",
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/project_drivers_are_accepted",
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/driver_spec_scans_with_parsed_options",
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/unknown_driver_spec_finds_nothing",
+]
 
 spec = ""
 

@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/tca6408a/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_pca9571_and_tca6408a_logic_output",
+]
 
 
 spec = ""

@@ -25,7 +25,11 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/tca6408a/pd.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_ds1307_write_and_read_summary",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_lm75_decodes_pointer_byte_as_temperature",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_pca9571_and_tca6408a_logic_output",
+]
 
 
 spec = ""

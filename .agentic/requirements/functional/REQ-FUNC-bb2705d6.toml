@@ -19,7 +19,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/i2cdemux/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_i2cfilter_by_address_and_direction",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_i2cdemux_streams_per_address",
+]
 
 
 spec = ""

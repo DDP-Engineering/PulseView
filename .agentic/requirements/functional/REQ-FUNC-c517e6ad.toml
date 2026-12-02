@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_api.c::test_scan",
+]
 
 
 spec = ""

@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/xy2-100/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_stepper_motor_position",
+]
 
 
 spec = ""

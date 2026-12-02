@@ -162,3 +162,20 @@ GArray *srtest_get_enabled_logic_channels(const struct sr_dev_inst *sdi)
 
 	return channels;
 }
+
+/* sr_config_new() is private; frontends build these themselves. */
+struct sr_config *srtest_config_new(uint32_t key, GVariant *data)
+{
+	struct sr_config *src = g_malloc0(sizeof(*src));
+
+	src->key = key;
+	src->data = g_variant_ref_sink(data);
+
+	return src;
+}
+
+void srtest_config_free(struct sr_config *src)
+{
+	g_variant_unref(src->data);
+	g_free(src);
+}

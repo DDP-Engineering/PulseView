@@ -19,7 +19,10 @@
 
 #include <config.h>
 #include <libsigrokdecode.h> /* First, to avoid compiler warning. */
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 #include <check.h>
 #include "lib.h"
 
@@ -86,6 +89,94 @@ START_TEST(test_init_exit_3)
 }
 END_TEST
 
+static int count_log(void *cb_data, int loglevel, const char *format,
+		va_list args)
+{
+	(void)format;
+	(void)args;
+	((int *)cb_data)[loglevel]++;
+	return SRD_OK;
+}
+
+static int count_sum(const int *counts, int from, int to)
+{
+	int sum = 0;
+
+	for (; from <= to; from++)
+		sum += counts[from];
+	return sum;
+}
+
+/*
+ * REQ-FUNC-6294f821: the default level is SRD_LOG_WARN, and the callback
+ * only receives messages at or below the current level.
+ */
+START_TEST(test_log_level_filter)
+{
+	int counts[SRD_LOG_SPEW + 1];
+	srd_log_callback cb;
+	void *cb_data;
+
+	fail_unless(srd_log_loglevel_get() == SRD_LOG_WARN,
+		"default log level is %d.", srd_log_loglevel_get());
+	memset(counts, 0, sizeof(counts));
+	srd_log_callback_set(count_log, counts);
+	srd_log_callback_get(&cb, &cb_data);
+	fail_unless(cb == count_log && cb_data == counts, "callback not stored.");
+
+	srd_log_loglevel_set(SRD_LOG_ERR);
+	srd_init(DECODERS_TESTDIR);
+	srd_decoder_load("nonexisting");
+	fail_unless(counts[SRD_LOG_ERR] > 0, "no error message delivered.");
+	fail_unless(count_sum(counts, SRD_LOG_WARN, SRD_LOG_SPEW) == 0,
+		"messages above SRD_LOG_ERR delivered.");
+
+	memset(counts, 0, sizeof(counts));
+	srd_log_loglevel_set(SRD_LOG_NONE);
+	srd_decoder_load("nonexisting");
+	fail_unless(count_sum(counts, SRD_LOG_ERR, SRD_LOG_SPEW) == 0,
+		"messages delivered at SRD_LOG_NONE.");
+
+	srd_log_loglevel_set(SRD_LOG_SPEW);
+	srd_decoder_load("uart");
+	fail_unless(counts[SRD_LOG_DBG] > 0, "no debug message at SRD_LOG_SPEW.");
+	fail_unless(srd_log_loglevel_set(SRD_LOG_SPEW + 1) == SRD_ERR_ARG,
+		"invalid level accepted.");
+	srd_exit();
+}
+END_TEST
+
+/*
+ * REQ-FUNC-6294f821: the default callback writes 'srd: '-prefixed lines to
+ * stderr.
+ */
+START_TEST(test_log_default_stderr)
+{
+	char buf[256];
+	FILE *capture;
+	int saved, n;
+
+	capture = tmpfile();
+	fflush(stderr);
+	saved = dup(STDERR_FILENO);
+	dup2(fileno(capture), STDERR_FILENO);
+	srd_log_callback_set_default();
+	srd_log_loglevel_set(SRD_LOG_ERR);
+	srd_init(DECODERS_TESTDIR);
+	srd_decoder_load("nonexisting");
+	srd_exit();
+	fflush(stderr);
+	dup2(saved, STDERR_FILENO);
+	close(saved);
+	rewind(capture);
+	n = fread(buf, 1, sizeof(buf) - 1, capture);
+	buf[n] = '\0';
+	fclose(capture);
+	fail_unless(n > 5 && strncmp(buf, "srd: ", 5) == 0,
+		"stderr output '%s' lacks the 'srd: ' prefix.", buf);
+}
+END_TEST
+
 Suite *suite_core(void)
 {
 	Suite *s;
@@ -98,6 +189,11 @@ Suite *suite_core(void)
 	tcase_add_test(tc, test_init_exit);
 	tcase_add_test(tc, test_init_exit_2);
 	tcase_add_test(tc, test_init_exit_3);
+	suite_add_tcase(s, tc);
+
+	tc = tcase_create("log");
+	tcase_add_test(tc, test_log_level_filter);
+	tcase_add_test(tc, test_log_default_stderr);
 	suite_add_tcase(s, tc);
 
 	return s;

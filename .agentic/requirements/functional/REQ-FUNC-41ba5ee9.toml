@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/qi/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_qi_refuses_without_samplerate",
+]
 
 
 spec = ""

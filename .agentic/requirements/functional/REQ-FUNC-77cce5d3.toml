@@ -21,6 +21,11 @@ linked_tests = [
     "05_Software/pulseview/test/data/segment.cpp::SegmentTest/MaxSize32Multi",
     "05_Software/pulseview/test/data/segment.cpp::SegmentTest/MaxSize32MultiAtOnce",
     "05_Software/pulseview/test/data/segment.cpp::SegmentTest/MaxSize32MultiIterated",
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/chunk_holds_whole_samples_up_to_10_mib",
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/odd_unit_size_reads_back_across_chunk_boundary",
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/full_chunk_allocates_next_chunk_eagerly",
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/mixed_single_and_batch_appends_keep_order_and_count",
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/iteration_crosses_into_next_chunk",
 ]
 
 spec = ""

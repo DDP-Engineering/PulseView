@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/pulseview/test/test.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/pulseview_unit_test.sh",
+]
 
 spec = ""
 

@@ -19,7 +19,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/parallel/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_parallel_items_and_words",
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_microwire_and_eeprom93xx_read_write",
+]
 
 
 spec = ""

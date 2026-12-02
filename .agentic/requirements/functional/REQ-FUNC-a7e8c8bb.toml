@@ -17,7 +17,13 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/uart/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_uart_8n1_data_and_packets",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_uart_tx_line_and_formats",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_uart_7e2_parity_ok_and_error",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_uart_msb_first_and_inverted",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_uart_break_condition",
+]
 
 
 spec = ""

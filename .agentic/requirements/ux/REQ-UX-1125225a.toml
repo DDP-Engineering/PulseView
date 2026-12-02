@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/decode/row.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/row_and_class_colours_rotate_the_base_hue",
+]
 
 spec = ""
 

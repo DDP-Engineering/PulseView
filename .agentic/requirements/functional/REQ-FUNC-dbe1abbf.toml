@@ -21,6 +21,9 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
     "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_4b5b_control_symbols_and_bytes",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_4b5b_ignores_data_before_j_and_k",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_4b5b_bit_offset_skips_leading_bits",
 ]
 
 

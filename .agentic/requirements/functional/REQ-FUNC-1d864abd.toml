@@ -17,7 +17,11 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/spi/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_mode0_with_cs",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_mode3_wordsize_and_bitorder",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_without_cs",
+]
 
 
 spec = ""

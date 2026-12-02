@@ -16,7 +16,11 @@ affected_paths = [
     "05_Software/pulseview/pv/data/signalbase.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/threshold_presets",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/schmitt_trigger_presets",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/average_preset_uses_converted_segment_range",
+]
 
 spec = ""
 

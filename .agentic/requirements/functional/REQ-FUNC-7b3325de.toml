@@ -19,6 +19,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/libsigrokdecode/tests/inst.c::test_inst_option_set_empty",
     "05_Software/libsigrokdecode/tests/inst.c::test_inst_option_set_bogus",
+    "05_Software/libsigrokdecode/tests/inst.c::test_inst_option_set_wrong_type",
 ]
 
 

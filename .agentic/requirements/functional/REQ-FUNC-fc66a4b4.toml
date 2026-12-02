@@ -19,7 +19,13 @@ affected_paths = [
     "05_Software/pulseview/pv/data/signaldata.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/containers.cpp::SignalDataContainerTest/logic_adopts_first_rate_above_one_hertz",
+    "05_Software/pulseview/test/data/containers.cpp::SignalDataContainerTest/analog_adopts_first_rate_above_one_hertz",
+    "05_Software/pulseview/test/data/containers.cpp::SignalDataContainerTest/segments_keep_order_and_report_largest_length",
+    "05_Software/pulseview/test/data/containers.cpp::SignalDataContainerTest/segment_completion_is_forwarded",
+    "05_Software/pulseview/test/data/containers.cpp::SignalDataContainerTest/clear_signals_only_when_segments_existed",
+]
 
 spec = ""
 

@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/instance.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_wait_condition_terms",
+    "02_Tools/test/libsigrokdecode/test_core.py::test_wait_without_conditions_starts_at_sample_zero",
+]
 
 
 spec = ""

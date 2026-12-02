@@ -12,6 +12,9 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - AEGIS adoption of pulseview, libsigrok and libsigrokdecode: 54 knowledge pages, 483 requirements.
 - `REUSE.toml` declares every path's licence; `VERSION` and SemVer; release notes in `06_SoftwareDocu/release-notes/`.
 - Packages are named `pulseview-<version>-<rev>-*` from `VERSION`; the verifier rejects a set with another version.
+- libsigrok characterization tests: 112 Check tests for both drivers and the core, linked to 91 of 244 requirements.
+- libsigrokdecode characterization tests: Check tests and 87 decode tests, linked to 66 of 87 requirements.
+- PulseView characterization tests: 130 Boost.Test cases for data, session, math and decode, linked to 46 of 154 REQs.
 
 ### Changed
 
@@ -22,6 +25,7 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 ### Fixed
 
 - README names the 100BASE-FX decoders as imported from ATK-Logic, not first-party.
+- `networking_stack_decode_smoke.sh` no longer aborts on an unset variable when run with `BUILDER_TAG`.
 
 ### Added - September 2026
 

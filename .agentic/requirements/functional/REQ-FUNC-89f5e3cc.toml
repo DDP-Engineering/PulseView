@@ -17,7 +17,11 @@ affected_paths = [
     "05_Software/pulseview/pv/globalsettings.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/set_value_stores_and_notifies_every_handler",
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/undo_restores_first_tracked_value",
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/stop_tracking_forgets_changes",
+]
 
 spec = ""
 

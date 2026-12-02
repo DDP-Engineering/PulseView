@@ -16,7 +16,11 @@ affected_paths = [
     "05_Software/pulseview/pv/data/signalbase.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/default_colours_follow_channel_index_modulo_palette",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/background_colour_is_colour_with_eight_percent_alpha",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/restore_accepts_qcolor_and_replaces_transparent_black",
+]
 
 spec = ""
 

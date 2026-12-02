@@ -22,6 +22,7 @@
 #include <libsigrokdecode.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 #include <check.h>
 #include "lib.h"
 
@@ -260,6 +261,132 @@ START_TEST(test_session_reset_nodata)
 }
 END_TEST
 
+static void count_output(struct srd_proto_data *pdata, void *cb_data)
+{
+	(void)pdata;
+	(*(int *)cb_data)++;
+}
+
+/*
+ * A started session with one uart instance whose rx is input channel 0.
+ * With NULL options the instance keeps no option defaults at all.
+ */
+static struct srd_session *uart_session(int *outputs, gboolean null_options)
+{
+	struct srd_session *sess;
+	struct srd_decoder_inst *inst;
+	GHashTable *channels, *options;
+
+	srd_init(DECODERS_TESTDIR);
+	srd_decoder_load("uart");
+	srd_session_new(&sess);
+	srd_pd_output_callback_add(sess, SRD_OUTPUT_ANN, count_output, outputs);
+	options = g_hash_table_new_full(g_str_hash, g_str_equal, g_free,
+			(GDestroyNotify)g_variant_unref);
+	inst = srd_inst_new(sess, "uart", null_options ? NULL : options);
+	g_hash_table_destroy(options);
+	channels = g_hash_table_new_full(g_str_hash, g_str_equal, g_free,
+			(GDestroyNotify)g_variant_unref);
+	g_hash_table_insert(channels, g_strdup("rx"),
+			g_variant_ref_sink(g_variant_new_int32(0)));
+	srd_inst_channel_set_all(inst, channels);
+	g_hash_table_destroy(channels);
+	srd_session_metadata_set(sess, SRD_CONF_SAMPLERATE,
+			g_variant_new_uint64(1000000));
+	srd_session_start(sess);
+	return sess;
+}
+
+/*
+ * REQ-FUNC-22b86682: srd_session_send() rejects unusable chunks with
+ * SRD_ERR_ARG and keeps accepting the next contiguous chunk.
+ */
+START_TEST(test_session_send_bogus)
+{
+	struct srd_session *sess;
+	uint8_t idle[16];
+	int ret, outputs = 0;
+
+	memset(idle, 0xff, sizeof(idle));
+	sess = uart_session(&outputs, FALSE);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_OK, "valid chunk failed: %d.", ret);
+	ret = srd_session_send(sess, 8, 16, NULL, 8, 1);
+	fail_unless(ret == SRD_ERR_ARG, "NULL buffer: %d.", ret);
+	ret = srd_session_send(sess, 8, 16, idle, 0, 1);
+	fail_unless(ret == SRD_ERR_ARG, "empty buffer: %d.", ret);
+	ret = srd_session_send(sess, 8, 16, idle, 8, 0);
+	fail_unless(ret == SRD_ERR_ARG, "unit size 0: %d.", ret);
+	ret = srd_session_send(sess, 9, 17, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_ARG, "start skips ahead: %d.", ret);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_ARG, "start goes back: %d.", ret);
+	ret = srd_session_send(sess, 8, 7, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_ARG, "end below start: %d.", ret);
+	ret = srd_session_send(NULL, 8, 16, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_ARG, "NULL session: %d.", ret);
+	ret = srd_session_send(sess, 8, 16, idle, 8, 1);
+	fail_unless(ret == SRD_OK, "next contiguous chunk failed: %d.", ret);
+	fail_unless(outputs == 0, "idle input produced %d annotations.", outputs);
+	srd_session_destroy(sess);
+	srd_exit();
+}
+END_TEST
+
+/*
+ * REQ-FUNC-8f7ec57d: after srd_session_terminate_reset() a session that
+ * already decoded samples accepts a new acquisition from sample 0.
+ */
+START_TEST(test_session_reset_after_data)
+{
+	struct srd_session *sess;
+	uint8_t idle[8];
+	int ret, outputs = 0;
+
+	memset(idle, 0xff, sizeof(idle));
+	sess = uart_session(&outputs, FALSE);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_OK, "first chunk failed: %d.", ret);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_ARG, "restart without reset: %d.", ret);
+	ret = srd_session_terminate_reset(sess);
+	fail_unless(ret == SRD_OK, "terminate_reset failed: %d.", ret);
+	/* uart's reset() clears its samplerate, as PulseView expects. */
+	ret = srd_session_metadata_set(sess, SRD_CONF_SAMPLERATE,
+			g_variant_new_uint64(1000000));
+	fail_unless(ret == SRD_OK, "metadata after reset failed: %d.", ret);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_OK, "restart after reset failed: %d.", ret);
+	ret = srd_session_terminate_reset(sess);
+	fail_unless(ret == SRD_OK, "second terminate_reset failed: %d.", ret);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_TERM_REQ,
+		"restart without samplerate: %d.", ret);
+	srd_session_destroy(sess);
+	srd_exit();
+}
+END_TEST
+
+/*
+ * Pinned defect: srd_inst_new() with NULL options never calls
+ * srd_inst_option_set(), so the decoder's self.options stays the class
+ * tuple and uart's decode() fails on its first chunk.
+ */
+START_TEST(test_session_null_options_terminate)
+{
+	struct srd_session *sess;
+	uint8_t idle[8];
+	int ret, outputs = 0;
+
+	memset(idle, 0xff, sizeof(idle));
+	sess = uart_session(&outputs, TRUE);
+	ret = srd_session_send(sess, 0, 8, idle, 8, 1);
+	fail_unless(ret == SRD_ERR_TERM_REQ, "NULL options decoded: %d.", ret);
+	srd_session_destroy(sess);
+	srd_exit();
+}
+END_TEST
+
 Suite *suite_session(void)
 {
 	Suite *s;
@@ -284,6 +411,13 @@ Suite *suite_session(void)
 
 	tc = tcase_create("reset");
 	tcase_add_test(tc, test_session_reset_nodata);
+	tcase_add_test(tc, test_session_reset_after_data);
+	suite_add_tcase(s, tc);
+
+	tc = tcase_create("send");
+	tcase_add_checked_fixture(tc, srdtest_setup, srdtest_teardown);
+	tcase_add_test(tc, test_session_send_bogus);
+	tcase_add_test(tc, test_session_null_options_terminate);
 	suite_add_tcase(s, tc);
 
 	return s;

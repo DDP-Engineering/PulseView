@@ -24,7 +24,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/nes_gamepad/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_nes_gamepad_and_rgb_led_spi",
+]
 
 
 spec = ""

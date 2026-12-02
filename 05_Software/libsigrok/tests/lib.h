@@ -41,6 +41,9 @@ void srtest_check_samplerate(struct sr_context *sr_ctx, const char *drivername,
 
 GArray *srtest_get_enabled_logic_channels(const struct sr_dev_inst *sdi);
 
+struct sr_config *srtest_config_new(uint32_t key, GVariant *data);
+void srtest_config_free(struct sr_config *src);
+
 Suite *suite_core(void);
 Suite *suite_driver_all(void);
 Suite *suite_input_all(void);
@@ -54,5 +57,9 @@ Suite *suite_device(void);
 Suite *suite_trigger(void);
 Suite *suite_analog(void);
 Suite *suite_conv(void);
+Suite *suite_core_api(void);
+Suite *suite_demo_session(void);
+Suite *suite_input_formats(void);
+Suite *suite_output_formats(void);
 
 #endif

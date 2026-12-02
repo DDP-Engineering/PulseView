@@ -17,7 +17,17 @@ affected_paths = [
     "05_Software/pulseview/pv/data/logicsegment.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/full_resolution_lists_every_change",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/change_on_last_sample_is_listed_before_end_marker",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/matches_reference_for_8_channels",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/matches_reference_for_16_channel_atk_dl16_samples",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/matches_reference_when_appended_in_odd_pieces",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/matches_reference_for_generic_unit_sizes",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/coarse_resolution_marks_short_glitch_without_state_change",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/coarse_resolution_keeps_start_end_and_sampled_states",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/first_change_only_returns_one_change_or_nothing",
+]
 
 spec = ""
 

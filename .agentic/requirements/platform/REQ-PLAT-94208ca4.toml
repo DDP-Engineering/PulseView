@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/Makefile.am",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_install_decoders_copies_py_and_extras",
+]
 
 
 spec = ""

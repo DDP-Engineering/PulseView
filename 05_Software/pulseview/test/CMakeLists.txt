@@ -96,11 +96,26 @@ set(pulseview_TEST_SOURCES
 	${PROJECT_SOURCE_DIR}/pv/widgets/timestampspinbox.cpp
 	${PROJECT_SOURCE_DIR}/pv/widgets/wellarray.cpp
 	data/analogsegment.cpp
+	data/analogsegment_envelope.cpp
+	data/containers.cpp
 	data/logicsegment.cpp
+	data/logicsegment_edges.cpp
+	data/mathsignal.cpp
 	data/segment.cpp
+	data/segment_chunks.cpp
+	data/signalbase.cpp
 	view/ruler.cpp
+	view/ruler_format.cpp
+	demo_session.cpp
+	devices.cpp
+	fixture.cpp
+	globalsettings.cpp
+	logging.cpp
+	metadata_obj.cpp
+	session.cpp
 	test.cpp
 	util.cpp
+	util_value.cpp
 )
 
 # This list includes only QObject derived class headers.
@@ -188,6 +203,7 @@ if(ENABLE_DECODE)
 		${PROJECT_SOURCE_DIR}/pv/views/trace/decodetrace.cpp
 		${PROJECT_SOURCE_DIR}/pv/widgets/decodergroupbox.cpp
 		${PROJECT_SOURCE_DIR}/pv/widgets/decodermenu.cpp
+		data/decodesignal.cpp
 	)
 
 	list(APPEND pulseview_TEST_HEADERS

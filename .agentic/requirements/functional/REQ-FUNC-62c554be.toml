@@ -25,7 +25,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/st7735/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_nes_gamepad_and_rgb_led_spi",
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_seven_segment_digits",
+]
 
 
 spec = ""

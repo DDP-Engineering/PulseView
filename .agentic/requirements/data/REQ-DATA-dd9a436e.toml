@@ -18,7 +18,10 @@ affected_paths = [
     "05_Software/pulseview/main.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/defaults_fill_missing_settings",
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/defaults_keep_existing_values_and_migrate_export_format",
+]
 
 spec = ""
 

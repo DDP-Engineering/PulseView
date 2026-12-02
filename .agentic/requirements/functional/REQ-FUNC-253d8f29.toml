@@ -20,6 +20,10 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
     "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_nrzi_preamble_rate_and_bits",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_nrzi_preamble_rate_units",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_nrzi_default_preamble_len_is_16",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_nrzi_requires_samplerate",
 ]
 
 

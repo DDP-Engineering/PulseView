@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/devicemanager.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/saved_identity_matches_on_vendor_and_model",
+]
 
 spec = ""
 

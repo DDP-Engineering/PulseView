@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/pan1321/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_pan1321_command_and_reply",
+]
 
 
 spec = ""

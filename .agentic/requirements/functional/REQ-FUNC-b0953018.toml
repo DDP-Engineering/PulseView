@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/signalbase.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/signal_group_membership",
+]
 
 spec = ""
 

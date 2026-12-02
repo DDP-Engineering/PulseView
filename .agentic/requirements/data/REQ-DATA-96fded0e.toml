@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrok/src/usb.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/core_internal.c::test_usb_find",
+]
 
 
 spec = ""

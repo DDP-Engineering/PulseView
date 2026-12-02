@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrok/src/input/feed_queue.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/core_internal.c::test_feed_queue",
+]
 
 
 spec = ""

@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrok/src/session.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/core_api.c::test_session_start_refusals",
+]
 
 
 spec = ""

@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/type_decoder.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_register_reuses_matching_outputs",
+]
 
 
 spec = ""

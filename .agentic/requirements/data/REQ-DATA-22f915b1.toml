@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/mathsignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/settings_round_trip",
+]
 
 spec = ""
 

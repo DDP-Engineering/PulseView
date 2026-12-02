@@ -20,7 +20,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/irmp/irmpconfig.h",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_irmp_nec_at_library_rate_and_oversampled",
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_irmp_polarity_active_high",
+]
 
 
 spec = ""

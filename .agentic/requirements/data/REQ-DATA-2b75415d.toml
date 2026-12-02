@@ -16,7 +16,12 @@ affected_paths = [
     "05_Software/pulseview/pv/globalsettings.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/timestamp_round_trips_through_text_archive",
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/unreadable_timestamp_restores_as_zero",
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/variantbase_is_stored_as_bytes_and_type",
+    "05_Software/pulseview/test/globalsettings.cpp::GlobalSettingsTest/gvariant_is_stored_as_bytes_and_type",
+]
 
 spec = ""
 

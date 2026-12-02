@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrok/src/output/output.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/output_formats.c::test_output_options",
+]
 
 
 spec = ""

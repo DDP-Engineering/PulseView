@@ -18,7 +18,10 @@ affected_paths = [
     "05_Software/pulseview/pv/devicemanager.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/hardware_device_names",
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/file_device_shows_file_name_only",
+]
 
 spec = ""
 

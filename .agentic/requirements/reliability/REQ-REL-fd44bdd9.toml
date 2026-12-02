@@ -18,7 +18,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/ir_irmp/irmp_library.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_irmp_instance_lock_is_exclusive",
+]
 
 
 spec = ""

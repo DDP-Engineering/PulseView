@@ -16,7 +16,11 @@ affected_paths = [
     "05_Software/pulseview/pv/data/signalbase.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/threshold_conversion_produces_one_bit_logic",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/schmitt_conversion_keeps_state_between_thresholds",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/disabling_conversion_drops_converted_logic",
+]
 
 spec = ""
 

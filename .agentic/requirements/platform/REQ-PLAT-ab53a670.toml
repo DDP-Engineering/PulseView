@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/Makefile.am",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode_check_test.sh",
+]
 
 
 spec = ""

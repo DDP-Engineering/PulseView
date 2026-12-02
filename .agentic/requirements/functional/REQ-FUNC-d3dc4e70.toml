@@ -18,7 +18,12 @@ affected_paths = [
     "05_Software/libsigrok/src/hardware/atk-dl16/protocol.h",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_proto.c::test_pwm_frames",
+    "05_Software/libsigrok/tests/atk_dl16_proto.c::test_pwm_apply",
+    "05_Software/libsigrok/tests/atk_dl16_api.c::test_pwm_config",
+    "05_Software/libsigrok/tests/atk_dl16_api.c::test_pwm_applied_on_open",
+]
 
 
 spec = ""

@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrok/Makefile.am",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrok_unit_test.sh",
+]
 
 
 spec = ""

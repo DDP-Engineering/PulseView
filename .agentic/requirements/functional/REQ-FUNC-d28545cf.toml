@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/decodesignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/uart_frames_decode_into_ordered_annotations",
+]
 
 spec = ""
 

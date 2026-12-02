@@ -16,7 +16,13 @@ affected_paths = [
     "05_Software/pulseview/pv/data/mathsignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/expression_uses_signal_values_and_sample_number",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/time_follows_sample_rate",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/interval_constant_is_compiled_before_rate_is_known",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/sample_function_reads_neighbours_and_zero_outside",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/sample_function_keeps_first_signal_it_resolved",
+]
 
 spec = ""
 

@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/segment.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/segment_chunks.cpp::SegmentChunkTest/failed_memory_probe_drops_new_chunk_and_rethrows",
+]
 
 spec = ""
 

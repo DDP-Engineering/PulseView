@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrok/include/libsigrok/libsigrok.h",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/core_api.c::test_config_key_checks",
+]
 
 
 spec = ""

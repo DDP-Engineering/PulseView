@@ -19,7 +19,15 @@ affected_paths = [
     "05_Software/pulseview/pv/data/analog.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/range_starts_at_zero_for_positive_signals",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/short_segment_updates_range_without_notifying",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/range_change_is_notified_once_a_block_is_complete",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/incomplete_trailing_block_is_left_out_of_range",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/envelope_scale_follows_minimum_length",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/envelope_holds_block_minimum_and_maximum",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/envelope_grows_across_appends",
+]
 
 spec = ""
 

@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/decodesignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/annotation_subset_overlaps_range_and_filters_classes",
+]
 
 spec = ""
 

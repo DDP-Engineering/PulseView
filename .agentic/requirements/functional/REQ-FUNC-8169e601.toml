@@ -19,7 +19,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/graycode/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_counter_edges_and_words",
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_graycode_quadrature_count",
+]
 
 
 spec = ""

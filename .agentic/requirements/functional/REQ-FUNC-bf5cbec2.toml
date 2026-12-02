@@ -20,6 +20,7 @@ affected_paths = [
 
 linked_tests = [
     "05_Software/libsigrokdecode/tests/decoder.c::test_load_all",
+    "02_Tools/test/libsigrokdecode/test_core.py::test_sigrokdecode_module_exports",
 ]
 
 

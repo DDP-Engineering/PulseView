@@ -16,7 +16,13 @@ affected_paths = [
     "05_Software/pulseview/pv/data/logicsegment.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/surrounding_edges_between_two_changes",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/surrounding_edges_count_a_change_at_origin_as_before",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/surrounding_edges_after_last_change",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/surrounding_edges_before_first_change_return_nothing",
+    "05_Software/pulseview/test/data/logicsegment_edges.cpp::LogicSegmentEdgeTest/surrounding_edges_at_or_beyond_end_return_nothing",
+]
 
 spec = ""
 

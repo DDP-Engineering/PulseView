@@ -16,7 +16,12 @@ affected_paths = [
     "05_Software/pulseview/pv/data/decodesignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/empty_stack_reports_no_decoders",
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/unassigned_channels_report_error",
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/missing_required_channel_reports_error",
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/assigned_signal_without_data_reports_no_input",
+]
 
 spec = ""
 

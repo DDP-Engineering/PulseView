@@ -17,7 +17,13 @@ affected_paths = [
     "05_Software/pulseview/pv/views/trace/ruler.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/view/ruler_format.cpp::RulerFormatTest/zero_is_plain_zero",
+    "05_Software/pulseview/test/view/ruler_format.cpp::RulerFormatTest/samples_use_unit_sa",
+    "05_Software/pulseview/test/view/ruler_format.cpp::RulerFormatTest/below_60_seconds_uses_si_seconds",
+    "05_Software/pulseview/test/view/ruler_format.cpp::RulerFormatTest/sixty_seconds_and_beyond_use_minutes",
+    "05_Software/pulseview/test/view/ruler_format.cpp::RulerFormatTest/wide_tick_distance_forces_minutes_below_60_seconds",
+]
 
 spec = ""
 

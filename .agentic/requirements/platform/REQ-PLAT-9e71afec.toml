@@ -56,7 +56,9 @@ affected_paths = ["05_Software/libsigrokdecode/decoders", "02_Tools/build/STATUS
 
 # "tests/path/test_file.py::test_name" entries. Kept current during build;
 # these select the impacted regression set.
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_atk_logic_decoder_metadata",
+]
 
 # --- optional below this line ---
 

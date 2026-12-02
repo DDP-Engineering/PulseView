@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/libsigrok/src/input/input.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/input_formats.c::test_input_options",
+]
 
 
 spec = ""

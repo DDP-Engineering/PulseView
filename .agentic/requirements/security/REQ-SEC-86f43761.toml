@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/pulseview/pv/data/mathsignal.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/expressions_cannot_reach_files",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/symbol_names_are_case_sensitive",
+]
 
 spec = ""
 

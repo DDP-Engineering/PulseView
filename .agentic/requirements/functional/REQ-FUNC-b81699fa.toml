@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/rtc8564/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_ds1307_write_and_read_summary",
+]
 
 
 spec = ""

@@ -16,7 +16,12 @@ affected_paths = [
     "05_Software/pulseview/pv/data/mathsignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/empty_expression_reports_nothing_to_do",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/unknown_or_logic_symbol_is_not_a_valid_analog_signal",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/compile_error_names_line_and_column",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/disabled_input_blocks_generation_until_enabled",
+]
 
 spec = ""
 

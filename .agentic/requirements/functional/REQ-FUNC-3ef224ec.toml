@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/libsigrok/src/session.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/demo_session.c::test_run_to_limit",
+    "05_Software/libsigrok/tests/demo_session.c::test_transforms",
+]
 
 
 spec = ""

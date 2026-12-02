@@ -17,7 +17,11 @@ affected_paths = [
     "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/hantek_dso3062l_proto.c::test_read_calibration",
+    "05_Software/libsigrok/tests/hantek_dso3062l_configure.c::test_configure_calibrated_dac",
+    "05_Software/libsigrok/tests/hantek_dso3062l_capture.c::test_read_record_analog_volts",
+]
 
 
 spec = ""

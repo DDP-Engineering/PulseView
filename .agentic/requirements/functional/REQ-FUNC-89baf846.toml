@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/instance.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_wait_raises_eof_at_end_of_input",
+]
 
 
 spec = ""

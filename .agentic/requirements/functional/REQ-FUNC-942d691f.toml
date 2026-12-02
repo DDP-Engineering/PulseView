@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/pulseview/pv/metadata_obj.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/metadata_obj.cpp::MetadataObjTest/observers_see_create_change_and_delete",
+    "05_Software/pulseview/test/metadata_obj.cpp::MetadataObjTest/removed_observer_is_no_longer_called",
+]
 
 spec = ""
 

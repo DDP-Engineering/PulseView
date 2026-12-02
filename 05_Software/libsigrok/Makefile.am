@@ -879,7 +879,7 @@ EXTRA_DIST = \
 	src/minilzo/testmini.c
 
 if HAVE_CHECK
-TESTS = tests/main
+TESTS = tests/main tests/internal
 check_PROGRAMS = ${TESTS}
 endif
 
@@ -900,9 +900,35 @@ tests_main_SOURCES = \
 	tests/device.c \
 	tests/trigger.c \
 	tests/analog.c \
-	tests/conv.c
+	tests/conv.c \
+	tests/core_api.c \
+	tests/demo_session.c \
+	tests/input_formats.c \
+	tests/output_formats.c
 
 tests_main_LDADD = libsigrok.la $(SR_EXTRA_LIBS) $(TESTS_LIBS)
+
+# Linked statically, so SR_PRIV code is reachable and the libusb calls in
+# tests/usb_fake.c replace the real ones for every caller in the program.
+tests_internal_SOURCES = \
+	tests/lib.c \
+	tests/lib.h \
+	tests/internal.c \
+	tests/internal.h \
+	tests/internal_lib.c \
+	tests/usb_fake.c \
+	tests/hantek_dso3062l_proto.c \
+	tests/hantek_dso3062l_configure.c \
+	tests/hantek_dso3062l_capture.c \
+	tests/hantek_dso3062l_api.c \
+	tests/hantek_dso3062l_session.c \
+	tests/atk_dl16_proto.c \
+	tests/atk_dl16_capture.c \
+	tests/atk_dl16_api.c \
+	tests/core_internal.c
+
+tests_internal_LDFLAGS = -static
+tests_internal_LDADD = libsigrok.la $(SR_EXTRA_LIBS) $(TESTS_LIBS)
 
 BUILD_EXTRA =
 INSTALL_EXTRA =

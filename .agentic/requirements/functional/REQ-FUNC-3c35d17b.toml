@@ -16,7 +16,11 @@ affected_paths = [
     "05_Software/pulseview/pv/session.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/session.cpp::SessionTest/set_device_creates_signals_and_groups",
+    "05_Software/pulseview/test/session.cpp::SessionTest/single_analog_channel_gets_no_group",
+    "05_Software/pulseview/test/session.cpp::SessionTest/changing_device_discards_previous_signals",
+]
 
 spec = ""
 

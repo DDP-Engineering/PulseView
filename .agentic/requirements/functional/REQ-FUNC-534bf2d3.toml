@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/mathsignal.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/math_signals_are_named_and_coloured_in_creation_order",
+]
 
 spec = ""
 

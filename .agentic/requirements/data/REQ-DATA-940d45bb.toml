@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrok/src/hardware/demo/api.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/demo_session.c::test_patterns",
+]
 
 
 spec = ""

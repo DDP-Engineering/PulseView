@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/log.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrokdecode/tests/core.c::test_log_level_filter",
+    "05_Software/libsigrokdecode/tests/core.c::test_log_default_stderr",
+]
 
 
 spec = ""

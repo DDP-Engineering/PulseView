@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/devices/device.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/devices.cpp::DeviceManagerTest/unreadable_config_returns_caller_default",
+]
 
 spec = ""
 

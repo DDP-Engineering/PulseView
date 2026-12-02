@@ -19,6 +19,11 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_udp_payload_formats",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_udp_binary_and_python_outputs",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_udp_checksum_failed",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_udp_ascii_drops_non_utf8_bytes",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_udp_odd_length_checksum_raises",
 ]
 
 

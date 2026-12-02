@@ -21,6 +21,7 @@ linked_tests = [
     "05_Software/libsigrokdecode/tests/decoder.c::test_load",
     "05_Software/libsigrokdecode/tests/decoder.c::test_load_bogus",
     "05_Software/libsigrokdecode/tests/decoder.c::test_load_valid_and_bogus",
+    "02_Tools/test/libsigrokdecode/test_core.py::test_malformed_decoders_are_rejected",
 ]
 
 

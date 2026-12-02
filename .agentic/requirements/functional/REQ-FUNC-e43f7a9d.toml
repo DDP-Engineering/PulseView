@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/pulseview/pv/session.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/session.cpp::SessionTest/capture_without_frames_fills_one_completed_segment",
+    "05_Software/pulseview/test/session.cpp::SessionTest/each_frame_becomes_a_segment",
+]
 
 spec = ""
 

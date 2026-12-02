@@ -38,7 +38,7 @@ if [ -n "${BUILDER_TAG:-}" ]; then
     command -v "${ENGINE}" >/dev/null 2>&1 \
         || { echo "skip: ${ENGINE} unavailable" >&2; exit 77; }
     "${ENGINE}" run --rm --network none --platform linux/amd64 \
-        --volume "${STAGE}:/candidate:ro" --volume "${HERE}:/tests:ro" \
+        --volume "${STAGE}:/candidate:ro" --volume "${REPO}/02_Tools/test:/tests:ro" \
         "${BUILDER_TAG}" bash /tests/networking_stack_decode_smoke.sh /candidate
     exit $?
 fi

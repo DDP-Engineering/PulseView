@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/libsigrok/src/hardware/hantek-dso3062l/protocol.h",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/libsigrok/tests/hantek_dso3062l_api.c::test_scan_identity",
+    "05_Software/libsigrok/tests/hantek_dso3062l_api.c::test_scan_conn",
+]
 
 
 spec = ""

@@ -1,9 +1,11 @@
 # Testing
 
-The suite lives in `02_Tools/test/`. It tests **built artifacts**, not source:
-every test drives a staged `sigrok-cli` and asserts on what it prints. That
-shapes everything else on this page, including why a test can legitimately
-decline to run.
+The suite lives in `02_Tools/test/`. Its smoke tests check **built artifacts**:
+they drive a staged `sigrok-cli` and assert on what it prints. The
+characterization suites build libsigrok, libsigrokdecode and PulseView from
+source in the Linux builder and run their unit tests there. Both kinds need
+something the host may lack, which is why a test can legitimately decline to
+run.
 
 ## Running it
 
@@ -115,6 +117,26 @@ Needs: `python3` or `python` on PATH (standard library only - `struct`, `sys`,
 explicitly to check that build; there is no Wine fallback for the Linux binary
 since it is not a `.exe`.
 
+### Characterization suites in the builder
+
+Four scripts build parts of the stack from source in the Linux builder
+(`pulseview-builder-appimage:latest`, through `02_Tools/build/run_in_builder.sh`)
+and run their unit and decode tests there. They pin what the code does today,
+and each test is listed in `linked_tests` of the requirements it proves. They
+need Docker and the builder image, so they run from WSL or Linux; from Git Bash
+they exit 77.
+
+| Script | Runs | Build tree |
+|---|---|---|
+| `libsigrok_unit_test.sh` | libsigrok's Check suite: `tests/main` (public API, demo driver, input and output formats) and `tests/internal`, linked statically so private code is reachable and `tests/usb_fake.c` replaces libusb. Covers the DSO-3062L and ATK-DL16 wire protocols without hardware. | `.work/char-tests/libsigrok/` |
+| `libsigrokdecode_check_test.sh` | libsigrokdecode's Check suite (`make check`), and that configure found Check and built libirmp. | `.work/char-tests/libsigrokdecode/` |
+| `libsigrokdecode_decode_test.sh` | Builds `srd_drive.c`, feeds generated captures through real decoder stacks, and runs the Python modules in `02_Tools/test/libsigrokdecode/`: ATK-Logic networking decoders, the engine (via probe decoders), buses and stacks, no-samplerate behavior, and logic decoders. | `.work/char-tests/libsigrokdecode/` |
+| `pulseview_unit_test.sh` | Builds libserialport, libsigrok with C++ bindings, libsigrokdecode and `pulseview-test` (`ENABLE_TESTS`), then runs Boost.Test headless with the demo driver only. A cold build takes about 20 minutes; a test run over 15 minutes is killed (exit 124). | `.work/char-tests/pulseview/build` |
+
+Do not start two runs of the same script at once: they share their build tree.
+A characterization test that contradicts a requirement's text pins the code, not
+the text; the mismatch is a finding to settle, not a test to change quietly.
+
 ## Writing a new test
 
 `run_tests.sh` globs `*_smoke.sh` and `*_test.sh` in its own directory, so a new
@@ -150,10 +172,10 @@ end-of-capture handling on the ATK-DL16 - but none of it is automated, because
 it needs the instrument on the bench. What each opcode does, and which ones are
 safe to send, is recorded per device in `04_HardwareDocu/<device>/`.
 
-**libsigrok's own unit tests do not run on the Windows build.** `check` is
-excluded from the MXE package set - libcheck and winpthreads clash over
-`clock_gettime` - so they cannot be cross-built. See
-`02_Tools/build/STATUS.md`.
+**The unit suites run on Linux only.** `check` is excluded from the MXE
+package set - libcheck and winpthreads clash over `clock_gettime` - so the
+libsigrok and libsigrokdecode suites cannot be cross-built for Windows; they run
+in the Linux builder instead. See `02_Tools/build/STATUS.md`.
 
 **There is no CI.** Tests are run by hand, on the host that can run them.
 

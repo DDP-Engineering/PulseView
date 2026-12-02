@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/pulseview/pv/data/decodesignal.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/stacking_takes_decoder_name_and_channels",
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/removing_the_decoder_drops_its_channels",
+]
 
 spec = ""
 

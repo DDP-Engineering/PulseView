@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/pulseview/pv/data/signalbase.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/channel_signal_reads_and_writes_libsigrok_channel",
+    "05_Software/pulseview/test/data/signalbase.cpp::SignalBaseTest/generated_signal_keeps_own_name_and_is_always_enabled",
+]
 
 spec = ""
 

@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/pulseview/pv/session.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/session.cpp::SessionTest/capture_runs_to_stopped_and_marks_data_unsaved",
+    "05_Software/pulseview/test/session.cpp::SessionTest/new_capture_clears_previous_data",
+]
 
 spec = ""
 

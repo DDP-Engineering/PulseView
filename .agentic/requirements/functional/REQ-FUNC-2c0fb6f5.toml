@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/type_decoder.c",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_wait_unmapped_optional_channels_read_0xff",
+    "05_Software/libsigrokdecode/tests/inst.c::test_inst_channel_set_all_errors",
+]
 
 
 spec = ""

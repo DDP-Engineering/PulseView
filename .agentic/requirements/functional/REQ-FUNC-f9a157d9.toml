@@ -68,6 +68,9 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/networking_stack_decode_smoke.sh::arp_chain_decodes_real_fields",
     "02_Tools/test/networking_stack_decode_smoke.sh::ipv4_udp_chain_decodes_real_fields",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_ethernet_header_sequence_and_fcs_ok",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_ipv4_header_fields",
+    "02_Tools/test/libsigrokdecode/test_networking.py::test_udp_payload_formats",
 ]
 
 # --- optional below this line ---

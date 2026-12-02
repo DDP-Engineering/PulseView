@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/pulseview/pv/session.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/session.cpp::SessionTest/start_without_device_reports_error",
+    "05_Software/pulseview/test/session.cpp::SessionTest/start_without_enabled_channel_reports_error",
+]
 
 spec = ""
 

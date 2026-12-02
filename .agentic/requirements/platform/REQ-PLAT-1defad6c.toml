@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/configure.ac",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_core.py::test_linux_build_searches_install_decoders_dir",
+]
 
 
 spec = ""

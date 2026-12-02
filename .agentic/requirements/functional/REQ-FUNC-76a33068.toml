@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/sae_j1850_vpw/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_lin_frame_checksum",
+]
 
 
 spec = ""
