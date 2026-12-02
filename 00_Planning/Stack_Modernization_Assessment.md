@@ -26,7 +26,7 @@ Line counts are `*.c`, `*.h`, `*.cpp`, `*.hpp` and `*.py` files.
 | Component | Size | Language | State in this fork |
 |---|---|---|---|
 | `libsigrok` | ~185k lines, ~115k of them drivers (89 hardware directories) | C99, autotools | Two first-party drivers (`hantek-dso3062l`, `atk-dl16`, ~5k lines), bench-verified |
-| `libsigrokdecode` | ~16k engine + ~48k decoders | C + Python | Six first-party decoders (100BASE-FX stack) |
+| `libsigrokdecode` | ~16k engine + ~48k decoders | C + Python | Six decoders imported from ATK-Logic (100BASE-FX stack) |
 | `pulseview` | ~82k lines | C++17, Qt, Boost | Identical to upstream: no commit has touched it since `08ebc9e` folded it into the tree |
 | `sigrok-cli`, `libserialport`, `libusb` | ~50k lines | C | `libusb` carries the WinUSB RAW_IO patch |
 | `protocol_probe` | ~2k lines | Python | First party |
@@ -86,8 +86,9 @@ Low risk; weeks, not months.
    keep the glibc 2.35 floor. Fix the anchoring difference above.
 2. **`glibmm-2.4` -> `glibmm-2.68` + `sigc++-3`.** Removes the glib hold.
 3. **Python.** Add `python-3.13-embed` and `python-3.14-embed` to
-   `libsigrokdecode/configure.ac`; drop the two `PyEval_InitThreads` calls,
-   which have been no-ops since Python 3.9.
+   `libsigrokdecode/configure.ac`. The single `PyEval_InitThreads` call
+   (`srd.c:311`) is already guarded by `PY_VERSION_HEX < 0x03090000`, so it
+   needs no change.
 4. **Boost (optional).** `boost::optional` -> `std::optional`,
    `boost::filesystem` -> `std::filesystem`. Leaves Boost close to
    `serialization` only.
