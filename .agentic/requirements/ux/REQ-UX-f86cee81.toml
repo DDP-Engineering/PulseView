@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-f86cee81"
+
+title = "Rename, recolour, disable or remove a signal from its trace"
+
+status = "active"
+
+requirement = """
+A signal trace's popup shall offer an editable name list pre-filled with common names (CLK, DATA, EN, IN, OUT, RST, TX, RX, SDA, SCL, SCLK, MOSI, MISO, /CS, nCS, /SS, nSS, /RST, nRST, plus the current name) and a colour choice, and its header context menu shall offer 'Disable' for a device channel or 'Remove' for a generated signal, also bound to the Delete key.
+"""
+
+verification = "Open a channel popup and pick 'SDA' from the list; right-click the header and Disable the channel; on a math signal the same entry reads Remove and deletes it."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/signal.cpp",
+    "05_Software/pulseview/pv/views/trace/signal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

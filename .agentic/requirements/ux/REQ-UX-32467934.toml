@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-32467934"
+
+title = "Choose ruler tick spacing and label format from the zoom level"
+
+status = "active"
+
+requirement = """
+The trace view shall choose the major tick period from the 1-2-5 series so that major ticks are at least the label width plus 40 pixels apart, with 4 minor intervals for a period starting with 2 and 5 otherwise, and the ruler shall label ticks in ruler time as '0' at zero, in samples with unit 'sa' while the time unit is samples, as SI seconds below 60 s, and as [days:][hh:]m:ss beyond.
+"""
+
+verification = "Zoom from nanoseconds to minutes on a demo capture and observe tick spacing never crowding labels and labels switch to m:ss beyond 60 s; before the sample rate is known, labels are in 'sa'."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+    "05_Software/pulseview/pv/views/trace/ruler.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-84d41303"
+
+title = "Paint logic traces with coloured levels, edges and optional fills"
+
+status = "active"
+
+requirement = """
+A logic trace shall draw high levels in green (#00C000), low levels in red (#C00000) and edges as grey (#808080) vertical lines, resolving edges at half a pixel (oversampling 2), fill high periods with the View_FillSignalHighAreaColor colour while View_FillSignalHighAreas is on, mark each sample with a 2-pixel square while View_ShowSamplingPoints is on and there are more than 4 pixels per sample, and draw nothing for a disabled signal or an empty segment.
+"""
+
+verification = "Capture a demo square wave, zoom until individual samples are wider than 4 px and observe sample markers; toggle the fill and sampling-point settings and observe the trace change immediately."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/logicsignal.cpp",
+    "05_Software/pulseview/pv/views/trace/logicsignal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

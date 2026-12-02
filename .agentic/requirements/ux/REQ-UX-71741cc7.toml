@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-UX-71741cc7"
+
+title = "Arrange traces by dragging and grouping"
+
+status = "active"
+
+requirement = """
+The user shall be able to drag trace labels vertically within their group (other traces animating into place), select several with Ctrl+click, group the selected traces with Ctrl+G or the header menu 'Group' and ungroup with Ctrl+U or the group's 'Ungroup'; multi-channel device channel groups and the remaining logic channels shall start as groups, and decode traces shall be placed last.
+"""
+
+verification = "Drag D3 above D0; Ctrl+click two analog traces, press Ctrl+G and observe a bracketed group; Ctrl+U to dissolve it."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/header.cpp",
+    "05_Software/pulseview/pv/views/trace/viewwidget.cpp",
+    "05_Software/pulseview/pv/views/trace/tracegroup.cpp",
+    "05_Software/pulseview/pv/views/trace/tracetreeitem.cpp",
+    "05_Software/pulseview/pv/views/trace/tracetreeitemowner.cpp",
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

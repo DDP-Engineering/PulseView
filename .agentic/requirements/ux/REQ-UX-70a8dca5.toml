@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-70a8dca5"
+
+title = "Let the user set a logic trace height"
+
+status = "active"
+
+requirement = """
+A logic trace shall start with the height from View_DefaultLogicHeight, offer a 'Trace height' spin box from 5 to 1000 pixels in steps of 5 in its popup that resizes the trace immediately, and save and restore the height as trace_height.
+"""
+
+verification = "Change the trace height in the popup and observe the trace and the following traces move; save with setup and reload to the same height."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/logicsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

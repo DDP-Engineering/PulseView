@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-bd058283"
+
+title = "Stack protocol decoders on a decode signal"
+
+status = "active"
+
+requirement = """
+When a decoder is stacked onto a decode signal, the decode signal shall append it to its stack, add the decoder's required and optional channels to its channel list, auto-assign the new channels, create output signals for any logic output, take the decoder's name as its own name when it is the first decoder or the current name equals the previous top decoder's name, and restart decoding unless told not to; when a decoder is removed, it shall drop that decoder's channels and restart decoding.
+"""
+
+verification = "Add a UART decoder, observe the trace named 'UART' with RX/TX channels; stack a protocol decoder on top and observe the name follow it; remove it and observe decoding restart with the UART results only."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+    "05_Software/pulseview/pv/data/decodesignal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

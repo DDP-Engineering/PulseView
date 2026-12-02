@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-REL-018f3d42"
+
+title = "Limit trace view redraw rate during acquisition"
+
+status = "active"
+
+requirement = """
+Views shall redraw for newly received data at most 25 times per second (a 40 ms delayed update), only for data of the segment they show, and coalesce extent changes on a 40 ms timer.
+"""
+
+verification = "Run a fast demo acquisition and confirm with a profiler or debug counter that view updates do not exceed 25 per second."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/viewbase.cpp",
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

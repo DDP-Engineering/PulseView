@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-b888dd14"
+
+title = "Pass channel bits and initial pin states to decoder instances"
+
+status = "active"
+
+requirement = """
+When creating a decoder instance, the decoder shall pass its options, map each assigned channel to its bit position in the muxed samples, and pass each assigned channel's initial pin state (default: same as sample 0); changing an initial pin state shall restart decoding.
+"""
+
+verification = "Set an initial pin state of 'high' for a UART RX channel whose first sample is low and observe a start bit decoded at sample 0."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decode/decoder.cpp",
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-7fdef757"
+
+title = "Focus the trace view on a sample range"
+
+status = "active"
+
+requirement = """
+When asked to focus on a sample range, the trace view shall centre the range if 1.25 times its length fits at the current zoom, and otherwise zoom so the range plus a 20% margin on the left and 5% on the right fills the view.
+"""
+
+verification = "Double-click an annotation in the tabular decoder view for a short and a long annotation and observe centring versus zooming."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

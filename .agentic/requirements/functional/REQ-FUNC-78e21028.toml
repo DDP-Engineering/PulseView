@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-78e21028"
+
+title = "Set per-channel trigger conditions from the logic trace"
+
+status = "active"
+
+requirement = """
+Where the device lists trigger match types, a logic trace's popup shall offer 'No trigger' plus the supported conditions (low level, high level, rising edge, falling edge, rising or falling edge), disabled while an acquisition is not stopped; choosing one shall replace this channel's match in the libsigrok session trigger (adding it to the last stage, creating a stage if none exists, and removing the trigger when no stage remains), and the trace shall show the active condition's icon at its right edge on a yellow rounded background.
+"""
+
+verification = "On the demo device set rising edge on D0 and observe the icon and a trigger stage with D0 rising; set 'No trigger' and observe the trigger removed; open the popup while running and observe the buttons disabled."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/logicsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

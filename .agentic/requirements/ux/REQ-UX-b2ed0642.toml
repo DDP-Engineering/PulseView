@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-b2ed0642"
+
+title = "Show the annotation under the pointer as a tooltip"
+
+status = "active"
+
+requirement = """
+When the pointer is over an annotation of a decode row, the decode trace shall show a tooltip '<class description>: <first text>' (or the text alone when the class has no description) above the row, and hide it when no annotation is under the pointer.
+"""
+
+verification = "Hover a UART data annotation and observe e.g. 'RX data: 41'; move to an empty area and observe the tooltip disappear."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

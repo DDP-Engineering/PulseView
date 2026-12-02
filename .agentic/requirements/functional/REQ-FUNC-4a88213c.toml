@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-4a88213c"
+
+title = "Place ruler ticks at multiples of the major period"
+
+status = "active"
+
+requirement = """
+Given a major tick period, offset, scale, width and minor tick count, the ruler shall place major ticks at every multiple of the period from the first one at or before the offset up to the widget width, at x = (t - offset) / scale, labelled with the given formatter, and the requested number of minus one minor ticks evenly between consecutive majors (including the interval before the first major).
+"""
+
+verification = "Run pulseview-test --run_test=RulerTest: period 0.1 s, scale 1 ms/px, width 500 px gives majors at 0..500 px labelled 0.000000 s..+0.500000 s and minors every 25 px; offsets -0.463 s and 8 s give the listed positions and labels."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/ruler.cpp",
+    "05_Software/pulseview/pv/views/trace/ruler.hpp",
+]
+
+linked_tests = [
+    "05_Software/pulseview/test/view/ruler.cpp::RulerTest/tick_position_test_0",
+    "05_Software/pulseview/test/view/ruler.cpp::RulerTest/tick_position_test_1",
+    "05_Software/pulseview/test/view/ruler.cpp::RulerTest/tick_position_test_2",
+]
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

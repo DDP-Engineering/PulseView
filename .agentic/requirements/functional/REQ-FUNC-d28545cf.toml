@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-d28545cf"
+
+title = "Decode each segment through a libsigrokdecode session"
+
+status = "active"
+
+requirement = """
+The decode signal shall feed the muxed samples of each segment to a libsigrokdecode session with the segment's sample rate as metadata, in chunks of 256 KiB, track decoded sample counts including and excluding the chunk in progress, send end-of-file at the end of a complete segment where libsigrokdecode supports it, reset decoder state but keep the stack between segments, emit new_annotations after each chunk and decode_finished when the last available segment is done, and decode again from the start when a new acquisition starts or the input data is cleared.
+"""
+
+verification = "Decode a captured multi-segment UART stream; each segment shows its own annotations, the progress indicator reaches 100%, and a new acquisition clears and redecodes."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

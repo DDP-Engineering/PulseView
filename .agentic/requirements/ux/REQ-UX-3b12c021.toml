@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-UX-3b12c021"
+
+title = "Configure the decoder stack from the decode trace popup"
+
+status = "active"
+
+requirement = """
+The decode trace popup shall show 'No decoders in the stack' for an empty stack and otherwise one group per decoder (title = name, tooltip long name and description, show/hide button, delete button except for the first decoder) listing each channel as '<name> (<description>)' with ' *' for required channels, a channel choice of '-' plus all enabled logic signals in natural order, an initial-state choice 0/1/X when Dec_InitialStateConfigurable is on, and the decoder options; a 'Stack Decoder' button shall list decoders whose first input matches the top decoder's first output, and stacking or deleting shall rebuild the rows and the popup.
+"""
+
+verification = "Open an I2C decode popup: required channels carry '*', the channel list is naturally sorted, 'Stack Decoder' offers decoders taking i2c input; enable the initial-state setting and observe the 0/1/X choices."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+    "05_Software/pulseview/pv/widgets/decodergroupbox.cpp",
+    "05_Software/pulseview/pv/widgets/decodergroupbox.hpp",
+    "05_Software/pulseview/pv/widgets/decodermenu.cpp",
+    "05_Software/pulseview/pv/widgets/decodermenu.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

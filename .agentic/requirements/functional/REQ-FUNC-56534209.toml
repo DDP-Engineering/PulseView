@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-56534209"
+
+title = "Measure with a pair of cursors"
+
+status = "active"
+
+requirement = """
+Show Cursors (C) shall place two cursors at 40% and 60% of the view width and shade the area between them with View_CursorFillColor; each cursor shall be draggable, grabbed with keys 1 and 2 (released with the same key, Esc or a click) and placed with Shift+drag; the label between them shall show the frequency (1/interval, 'Hz'), the interval and the sample count, each switchable from its header menu (View_CursorShowFrequency/Interval/Samples), joined by ' / ', reduced in precision or to '...' when space is short, with the full text as a tooltip.
+"""
+
+verification = "Show cursors on a 1 MHz demo clock, place them one period apart and observe '1 MHz / 1 µs / n'; disable frequency and observe it removed; narrow the gap and observe the shortened text and the tooltip."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/cursorpair.cpp",
+    "05_Software/pulseview/pv/views/trace/cursorpair.hpp",
+    "05_Software/pulseview/pv/views/trace/cursor.cpp",
+    "05_Software/pulseview/pv/views/trace/cursor.hpp",
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+    "05_Software/pulseview/pv/views/trace/viewwidget.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-43aa576c"
+
+title = "Fit the view to the data and follow it during acquisition"
+
+status = "active"
+
+requirement = """
+Zoom to Fit (F) shall scale the view so the time extents of all signals fill its width (one-shot when stopped, a persistent toggle while acquiring); at acquisition start the main view shall enable always-zoom-to-fit when View_ZoomToFitDuringAcq is on and sticky scrolling (keeping the data end at the right edge) when View_StickyScrolling is on, both switched off when the user pans during acquisition; on stop it shall fit once when View_ZoomToFitAfterAcq is on and the user has not zoomed or panned since start.
+"""
+
+verification = "Enable each setting in turn, run a demo acquisition and observe fitting or following during the run, stop of following after a manual pan, and a final fit at stop."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+    "05_Software/pulseview/pv/views/trace/standardbar.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-4b363465"
+
+title = "Save and restore analog trace display settings"
+
+status = "active"
+
+requirement = """
+An analog trace shall save pos_vdivs, neg_vdivs, scale_index, display_type, autoranging and div_height (with the logic trace_height) and restore each that is present.
+"""
+
+verification = "Set 2 positive/1 negative divisions, 5 V/div, autoranging off and display 'converted', save with setup, reload and observe the same settings."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/analogsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

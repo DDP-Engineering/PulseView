@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-8aa0e632"
+
+title = "Throttle decode trace repaints and colour new decode traces"
+
+status = "active"
+
+requirement = """
+A decode trace shall repaint at most once per second while new annotations arrive, repaint immediately on decode reset, finish or channel changes, and give each new decode signal the colour with hue (120 + 160 x index) mod 360, saturation 180 and value 170.
+"""
+
+verification = "Decode a long capture and observe the trace update about once per second; add three decoders and compare their colours with the formula."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-146a1875"
+
+title = "Collect binary decoder output per class"
+
+status = "active"
+
+requirement = """
+When a decoder emits binary data, the decode signal shall append it as a chunk tagged with its start sample to the current segment's binary class of that decoder and class ID, emit new_binary_data, and provide the chunks individually, merged over a sample range, or merged over a byte-offset range.
+"""
+
+verification = "Decode SPI with binary output, open the binary decoder output view and compare its bytes with the decoder's MOSI data; restrict to a cursor range and compare the merged bytes with the chunks in that range."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

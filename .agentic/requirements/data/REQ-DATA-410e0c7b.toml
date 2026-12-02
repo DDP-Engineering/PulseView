@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-410e0c7b"
+
+title = "Save and restore decode signal settings"
+
+status = "active"
+
+requirement = """
+A decode signal shall save, besides the common signal settings, each stacked decoder (id, visibility, options that differ from their defaults, row visibilities, annotation class visibilities) and each channel's assigned signal name and initial pin state, and restoring shall rebuild the stack from installed decoders with those ids (skipping unknown ids), reassign channels to non-decode signals of the same name, and start decoding.
+"""
+
+verification = "Configure UART with a non-default baud rate, hide one row, assign channels, save with setup, reload and observe the same stack, option, hidden row and assignment; edit the decoder id to an unknown one and observe that decoder skipped."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

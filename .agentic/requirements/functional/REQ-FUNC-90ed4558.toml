@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-90ed4558"
+
+title = "Snap dragged time items to nearby signal edges"
+
+status = "active"
+
+requirement = """
+While View_SnapDistance is above zero and snapping is not disabled for the item, dragging or grabbing a cursor or flag shall snap it to the nearest signal edge within that many pixels, ignoring signals whose neighbouring edges are both within the snap distance when another signal matches; a snap distance of 0 shall disable snapping.
+"""
+
+verification = "Drag a cursor near an edge of a slow clock and observe it jump onto the edge; set 'Disable snapping' in the cursor's menu and observe free movement; set the snap distance to 0 in Settings."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+    "05_Software/pulseview/pv/views/trace/timeitem.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

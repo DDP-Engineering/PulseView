@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-9594fc13"
+
+title = "Draw decoder annotations as rows of labelled shapes"
+
+status = "active"
+
+requirement = """
+A decode trace shall draw one row per visible annotation row of its decoders, titled with the row title, drawing range annotations as hexagons labelled with the widest of their texts that fits (elided otherwise), instant annotations as rounded boxes, annotations too narrow to label and less than a pixel apart as merged hatched blocks, the not-yet-decoded part of the segment as a hatched gray area, and the decode signal's error message when it has one; a row without annotations in view shall be shown only when it has annotations in the segment and either View setting Dec_AlwaysShowAllRows is on or the row has hidden classes, or when it is expanded.
+"""
+
+verification = "Decode a UART capture, zoom out until annotations merge into blocks and in until labels appear; during decoding observe the hatched undecoded area; set an impossible channel assignment and observe the error text."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+    "05_Software/pulseview/pv/views/trace/decodetrace.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-bc71ec5c"
+
+title = "Draw analog traces on a vertical division grid"
+
+status = "active"
+
+requirement = """
+An analog trace shall extend over its positive and negative divisions of the configured division height (default View_DefaultDivHeight), draw dashed major lines at each division and, while View_ShowAnalogMinorGrid is on, minor lines at quarter divisions, draw the waveform as a polyline below 64 samples per pixel and as a min/max envelope above, and show '<resolution> V/div' at its bottom right, preceded by the value under the mouse in brackets while the hover marker is shown.
+"""
+
+verification = "Capture a demo analog channel; zoom in and out across 64 samples per pixel and observe polyline vs envelope; hover the trace and observe '[x.xxx V] 1 V/div'; toggle the minor grid with G."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/analogsignal.cpp",
+    "05_Software/pulseview/pv/views/trace/analogsignal.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

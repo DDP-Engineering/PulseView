@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-1f3a3443"
+
+title = "Select, copy and save binary decoder output"
+
+status = "active"
+
+requirement = """
+The hex view shall support cursor movement and selection with arrows, Page Up/Down, Ctrl+Home/End, Shift for extending and the mouse, select all with Ctrl+A and copy the selection as space-separated uppercase hex bytes, 16 per line, with Ctrl+C; Save (Ctrl+S) shall write the selected (or, without selection, all) data as raw binary (.bin) or as a hex dump in the formats plain, with offset, or canonical (offset, hex and ASCII), and report 'File <name> could not be written to.' when writing fails.
+"""
+
+verification = "Select a range with Shift+arrows, copy and compare; save as binary and as canonical hex dump and compare with the view."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/decoder_binary/view.cpp",
+    "05_Software/pulseview/pv/views/decoder_binary/QHexView.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

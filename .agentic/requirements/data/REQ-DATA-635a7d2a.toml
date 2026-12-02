@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-DATA-635a7d2a"
+
+title = "Save and restore the trace view state"
+
+status = "active"
+
+requirement = """
+A trace view shall save scale, v_offset, splitter_state, segment_display_mode, offset, a user-set zero_offset (removing the key otherwise) and one group per signal named by its internal name with that signal's settings, and restore each that is present (the vertical offset when the view is next shown); a secondary trace view shall copy each signal's settings from the main view.
+"""
+
+verification = "Zoom, scroll, set a zero point and resize the header, save with setup, reload and observe the same view; open a second trace view and observe the same per-trace settings."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-UX-1125225a"
+
+title = "Derive annotation row and class colours from the decoder colour"
+
+status = "active"
+
+requirement = """
+Each annotation row shall take the decode signal colour's hue shifted by 20 degrees per row index, and each annotation class the row's hue shifted by 55 degrees per class ID, both with HSL saturation 180 and lightness 170, with lighter and darker variants for highlighting; a class not assigned to the row shall be drawn in dark gray with a warning; a row's title shall be '<decoder name>: <row description>'.
+"""
+
+verification = "Add a decoder with several rows and classes and compare row and annotation colours with the formula for the decode signal colour; change the signal colour and observe all rows recoloured."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decode/row.cpp",
+    "05_Software/pulseview/pv/data/decode/row.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

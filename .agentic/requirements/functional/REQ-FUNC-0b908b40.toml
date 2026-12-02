@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-0b908b40"
+
+title = "Export decoder annotations to a text file"
+
+status = "active"
+
+requirement = """
+The decode trace's view context menu shall offer exporting all annotations, those of the clicked row, those starting at the clicked sample (all or row) and those within the cursor range (all or row, disabled without cursors); the export shall write one line per annotation to a chosen file using the Dec_ExportFormat template, where %s is 'start-end', %d the decoder name, %r the row description, %c the class name, %1 the first text, %a all texts comma-separated and %q makes text fields double-quoted, and show 'File <name> could not be written to.' on failure; an export with no annotations writes nothing.
+"""
+
+verification = "Export a decoded UART stream with the default '%s %d: %r: %1' and compare lines with the annotations; change the template to '%q%c,%a' and observe quoted fields; export within cursors and check only the range is written."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

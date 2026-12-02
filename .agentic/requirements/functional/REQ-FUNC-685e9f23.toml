@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-685e9f23"
+
+title = "Combine assigned channels into decoder input samples"
+
+status = "active"
+
+requirement = """
+The decode signal shall build, on a background thread and per input segment, packed logic samples with one bit per assigned channel in channel-list order (bit_id), taking each bit from the assigned signal's logic data at that signal's bit index, in chunks of 256 KiB, for as many samples as all assigned signals have, and start the next segment when all inputs of the current one are complete.
+"""
+
+verification = "Assign D3 and D0 to a two-channel decoder and compare the muxed samples with the inputs (bit 0 = first decoder channel); acquire several segments and observe one muxed segment per input segment."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

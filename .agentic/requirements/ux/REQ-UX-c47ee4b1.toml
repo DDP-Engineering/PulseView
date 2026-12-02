@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-UX-c47ee4b1"
+
+title = "Expand annotation rows to show or hide rows and classes"
+
+status = "active"
+
+requirement = """
+Clicking a decode row's title area shall animate it open or closed; the open area shall offer 'Show this row' (disabled when the decoder has a single row), 'Show All' and 'Hide All', and one check box per annotation class with its colour swatch; the expand marker shall be highlighted on hover, dim gray for a hidden row and orange for a row with hidden classes; hovering the title area shall reveal hidden rows until one second after the pointer leaves.
+"""
+
+verification = "Click a UART row title, uncheck one class and observe its annotations disappear and the marker turn orange; uncheck 'Show this row', move away and observe the row vanish after a second and reappear on hover."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

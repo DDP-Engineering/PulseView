@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-6ebcbb29"
+
+title = "Scroll and pan the trace view"
+
+status = "active"
+
+requirement = """
+The trace view shall pan horizontally with Shift+wheel, the horizontal wheel, background drag in the viewport and the horizontal scrollbar, scroll vertically with Ctrl+wheel and the vertical scrollbar (and by vertical background drag while View_AllowVerticalDragging is on), jump to the start or end of the data with Home and End, and centre all traces vertically when they fit, otherwise show the first trace at the top.
+"""
+
+verification = "On a multi-trace capture use each input and observe the movement; disable vertical dragging and observe drags only pan horizontally."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+    "05_Software/pulseview/pv/views/trace/viewport.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

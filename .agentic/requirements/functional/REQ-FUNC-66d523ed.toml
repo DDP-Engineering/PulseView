@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-66d523ed"
+
+title = "Report why decoding cannot run"
+
+status = "active"
+
+requirement = """
+If decoding is started with no decoder, no assigned channel, a missing required channel, no input segment, a decoder instance that cannot be created, or a decoder that reports an error while decoding, then the decode signal shall set its error message to 'No decoders', 'There are no channels assigned to this decoder', 'One or more required channels have not been specified', 'No input data', 'Failed to create decoder instance' or 'Decoder reported an error' respectively; when input data arrives after 'No input data', it shall clear the message and start decoding.
+"""
+
+verification = "Add an I2C decoder with only SCL assigned and observe the required-channel message; assign SDA before acquiring and observe 'No input data', then acquire and observe it cleared and annotations appear."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

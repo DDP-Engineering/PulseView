@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-cf669a9c"
+
+title = "Follow and navigate annotations from the table"
+
+status = "active"
+
+requirement = """
+The tabular view shall offer the modes 'Show all', 'Show all and focus on newest' (scroll to the newest annotation as they arrive) and 'Show visible in main view' (only annotations overlapping the main view range), highlight rows under the main-view pointer, and on double-click or Enter focus the main view on the annotation's sample range; it shall save and restore view_mode and hide_hidden.
+"""
+
+verification = "Switch to 'Show visible in main view', pan the main view and observe the table follow; double-click a row and observe the main view zoom to it; save the setup and reload with the same mode."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/tabular_decoder/view.cpp",
+    "05_Software/pulseview/pv/views/tabular_decoder/model.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

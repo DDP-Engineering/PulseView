@@ -1,0 +1,29 @@
+schema = 1
+
+id = "REQ-FUNC-2ea5aa78"
+
+title = "List decoder annotations in a sortable table"
+
+status = "active"
+
+requirement = """
+The tabular decoder view shall list the annotations of the selected decode signal's current segment with columns Sample, Time (seconds with three decimals, as h:m:s from 60 s, or samples when no rate is known), Decoder, Ann Row, Ann Class and Value (longest text), plus a hidden End Sample column, sortable by any column (default Sample ascending), with columns that can be hidden from the header menu and rows coloured by annotation class; 'Hide Hidden Rows/Classes' (default on) shall omit annotations of hidden rows and classes.
+"""
+
+verification = "Open the Decoder Output (tabular) view on a decoded UART stream, sort by Value, hide the Time column, hide a class in the decode trace and observe its rows vanish from the table."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/tabular_decoder/model.cpp",
+    "05_Software/pulseview/pv/views/tabular_decoder/view.cpp",
+    "05_Software/pulseview/pv/views/tabular_decoder/view.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

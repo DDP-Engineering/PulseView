@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-8904fd70"
+
+title = "Choose analog scale and divisions automatically or by hand"
+
+status = "active"
+
+requirement = """
+The analog trace popup shall offer positive and negative division counts (0 to 10, never both 0), division height, a vertical resolution from the 1-2-5 series between 0.01 and 1000 V/div (default 20 V/div) and an Autoranging check box (default on) that disables the manual controls; while autoranging, whenever the signal's value range changes the trace shall move all divisions to the positive side when no value is negative, split them when negative values appear with no negative division, and select the smallest resolution larger than the value range per division.
+"""
+
+verification = "Capture a 0..3.3 V signal with autoranging and observe all divisions positive at the smallest fitting resolution; capture a bipolar signal and observe divisions split; disable autoranging and set 2 V/div by hand."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/analogsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

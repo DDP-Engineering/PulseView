@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-b759fc0d"
+
+title = "Pick decoders from a searchable list and build their stack"
+
+status = "active"
+
+requirement = """
+The decoder selector shall list all decoders (short name, long name) under 'All Decoders' and under each of their tags, filter case-insensitively on any column as the user types (Enter activates the decoder when exactly one is visible), show the selected decoder's long name, id, description, documentation and tags, and on activation emit the decoder together with the lower-level decoders needed to reach a 'logic' input, choosing automatically when one decoder provides a required input and asking the user ('Choose Decoder') when several do.
+"""
+
+verification = "Open the selector, type 'i2c', press Enter and observe an I2C decode trace; activate a decoder whose input several decoders provide and observe the 'Choose Decoder' dialog and the resulting stack."
+
+affected_paths = [
+    "05_Software/pulseview/pv/subwindows/decoder_selector/subwindow.cpp",
+    "05_Software/pulseview/pv/subwindows/decoder_selector/subwindow.hpp",
+    "05_Software/pulseview/pv/subwindows/decoder_selector/model.cpp",
+    "05_Software/pulseview/pv/subwindows/decoder_selector/item.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

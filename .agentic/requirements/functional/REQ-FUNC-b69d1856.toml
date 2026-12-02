@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-b69d1856"
+
+title = "Save the annotation table as CSV"
+
+status = "active"
+
+requirement = """
+Save in the tabular view (Ctrl+S) shall write a header and one line per selected row (all rows without a selection) in visual column order without hidden columns, lines ending in CRLF, with fields either double-quoted with embedded quotes doubled ('CSV, fields quoted', the default) or with each comma preceded by a backslash ('CSV, commas escaped'), and report 'File <name> could not be written to.' when writing fails.
+"""
+
+verification = "Save the table in both formats and open them in a spreadsheet; select three rows and save again to observe only those rows written."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/tabular_decoder/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

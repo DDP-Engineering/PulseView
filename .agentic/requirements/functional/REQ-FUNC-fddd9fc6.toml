@@ -1,0 +1,28 @@
+schema = 1
+
+id = "REQ-FUNC-fddd9fc6"
+
+title = "Select which acquisition segment the view shows"
+
+status = "active"
+
+requirement = """
+The trace view toolbar shall offer the segment display modes 'Display last segment only' (default), 'Display last complete segment only' and 'Display a single segment', and a 1-based segment number that appears once a second segment exists and is editable only in single-segment mode; choosing a segment number shall switch to single-segment mode, and new or completed segments shall be followed in the last-segment modes.
+"""
+
+verification = "Acquire several frames: in last mode the view follows each new frame, in last-complete mode only completed ones; type a segment number and observe single-segment mode with that segment shown."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/standardbar.cpp",
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

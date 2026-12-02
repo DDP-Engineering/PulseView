@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-7f4f2b36"
+
+title = "Show decoder binary output as a hex dump"
+
+status = "active"
+
+requirement = """
+The binary decoder output view shall offer every decoder with binary classes (named '<signal> (<decoder>)' when the stack has several decoders, else the signal name) and its binary classes, show the selected class's data as 16 bytes per line with an address column, hex and ASCII ('.' for non-printable) columns, alternate colours per chunk, a highlight for chunks inside the main view range and bold for the chunk under the main-view pointer, and 'No data available' when there is none, updating at most 25 times per second.
+"""
+
+verification = "Decode SPI with binary output, open the Binary Decoder Output view, select the class and compare the hex dump with the decoded bytes; pan the main view and observe the highlighted range follow."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/decoder_binary/view.cpp",
+    "05_Software/pulseview/pv/views/decoder_binary/view.hpp",
+    "05_Software/pulseview/pv/views/decoder_binary/QHexView.cpp",
+    "05_Software/pulseview/pv/views/decoder_binary/QHexView.hpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

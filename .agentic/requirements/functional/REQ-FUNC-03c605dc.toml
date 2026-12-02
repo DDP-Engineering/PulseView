@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-03c605dc"
+
+title = "Return the visible annotations of a sample range"
+
+status = "active"
+
+requirement = """
+When asked for the annotations of a row and segment between two samples, the decode signal shall return those that end after the start sample and start at or before the end sample and whose annotation class is visible; an annotation shall count as visible only when its row, its class and its decoder are visible.
+"""
+
+verification = "Hide one annotation class of a UART row and observe its annotations missing from the trace and from the subset query; hide the row or the decoder and observe all of them hidden."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decode/rowdata.cpp",
+    "05_Software/pulseview/pv/data/decode/annotation.cpp",
+    "05_Software/pulseview/pv/data/decode/row.cpp",
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

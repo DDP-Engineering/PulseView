@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-1b14d5ef"
+
+title = "Auto-assign decoder channels by signal name"
+
+status = "active"
+
+requirement = """
+When auto-assigning, the decode signal shall assign to each unassigned channel of the given decoder the enabled signal providing logic data whose name, lower-cased with '-', '_' and '.' replaced by spaces, contains or is contained in the channel name treated the same way, preferring the match closest in length, and shall not assign a signal that is already assigned to another channel.
+"""
+
+verification = "Name demo channels 'SCL' and 'SDA', add an I2C decoder and observe both assigned; with channels D1 and D10 and a decoder channel 'D1', only D1 is assigned, once."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

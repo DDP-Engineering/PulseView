@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-bf5c74cd"
+
+title = "Mark times with named flags"
+
+status = "active"
+
+requirement = """
+The user shall be able to add a flag at a position by double-clicking the ruler or choosing 'Create marker here' in the ruler, viewport or trace menu; flags shall be named A to Z in creation order (wrapping), show their text or, when another time item is the reference (hovered or selected, not with Shift), the time difference to it, offer a popup to edit text and time, and be deleted from their menu or with Delete.
+"""
+
+verification = "Add three flags and observe A, B, C; hover A while looking at B and observe B show the delta; edit B's text and time in its popup; delete C with the Delete key."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/flag.cpp",
+    "05_Software/pulseview/pv/views/trace/flag.hpp",
+    "05_Software/pulseview/pv/views/trace/timemarker.cpp",
+    "05_Software/pulseview/pv/views/trace/timemarker.hpp",
+    "05_Software/pulseview/pv/views/trace/ruler.cpp",
+    "05_Software/pulseview/pv/views/trace/view.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

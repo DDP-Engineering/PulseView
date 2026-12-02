@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-600f4e0e"
+
+title = "Expose decoder logic output as generated signals"
+
+status = "active"
+
+requirement = """
+For each stacked decoder that declares logic output channels, the decode signal shall create one generated logic signal per output channel sharing one logic container, named '<channel id> (<decode signal name>)' and coloured like the decode signal, and append the decoder's logic output state changes for group 0 to it (warning about and ignoring other groups and empty ranges).
+"""
+
+verification = "Stack a decoder with logic output (e.g. one providing a derived clock) and observe new logic traces named after the output channel and decode signal that follow the decoded data; renaming the decode signal renames them."
+
+affected_paths = [
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

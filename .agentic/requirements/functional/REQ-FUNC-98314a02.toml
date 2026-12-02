@@ -1,0 +1,27 @@
+schema = 1
+
+id = "REQ-FUNC-98314a02"
+
+title = "Configure analog-to-logic conversion from the analog trace"
+
+status = "active"
+
+requirement = """
+The analog trace popup shall offer conversion 'none', 'to logic via threshold' or 'to logic via schmitt-trigger', a threshold choice listing the conversion presets plus a custom entry editable as '<value>V' or '<low>V/<high>V' (applied after a delay while typing), and 'Show traces for' analog, converted or analog+converted; enabling a conversion shall show both traces, disabling it shall show the analog trace only, and while View_ConversionThresholdDispMode is Background the trace shall shade the areas above, between and below the thresholds green, gray and red.
+"""
+
+verification = "Select threshold conversion with the 1.8 V preset and observe the logic trace below the analog one and the shaded background; type '1.2V' and observe the threshold move after a short pause."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/analogsignal.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02

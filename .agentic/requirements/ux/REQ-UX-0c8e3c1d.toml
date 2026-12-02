@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-UX-0c8e3c1d"
+
+title = "Paint trace labels, backgrounds and hover marker"
+
+status = "active"
+
+requirement = """
+Each trace shall show an arrow-shaped label in its colour with its name (black text when the colour's lightness is above 110, white otherwise), a background in its 8% alpha colour while View_ColoredBG is on or alternating light gray bands otherwise, a vertical hover line at the pointer while View_ShowHoverMarker is on, and a popup with Name and a 32-entry colour palette when its label is clicked.
+"""
+
+verification = "Toggle the coloured background (B) and the hover marker from the ruler menu; click a label and pick a palette colour; rename a trace to an empty string and observe the name kept."
+
+affected_paths = [
+    "05_Software/pulseview/pv/views/trace/trace.cpp",
+    "05_Software/pulseview/pv/views/trace/trace.hpp",
+    "05_Software/pulseview/pv/views/trace/viewitem.cpp",
+    "05_Software/pulseview/pv/views/trace/tracepalette.cpp",
+    "05_Software/pulseview/pv/views/trace/ruler.cpp",
+]
+
+linked_tests = []
+
+spec = ""
+
+priority = "normal"
+rationale = ""
+
+created = 2026-12-02
+updated = 2026-12-02
