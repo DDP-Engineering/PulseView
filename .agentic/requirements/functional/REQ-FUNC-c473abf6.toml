@@ -19,6 +19,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/libsigrokdecode/tests/session.c::test_session_metadata_set",
     "05_Software/libsigrokdecode/tests/session.c::test_session_metadata_set_bogus",
+    "02_Tools/test/libsigrokdecode/test_engine.py::test_metadata_exception_is_logged_and_cleared",
 ]
 
 
@@ -28,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = "Decoders derive every timing value from the samplerate delivered through metadata()."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

@@ -32,3 +32,5 @@
 - The DL16 refuses thresholds above 12.7 V instead of sending the device a wrong value.
 - The DL16 generates PWM with the exact frequency and duty cycle entered.
 - Unplugging a DL16 during a capture stops the capture with an error.
+- Decoder output at the end of a capture is complete and in order.
+- A decoder error on sample rate, flush or restart is reported and no longer breaks the next step.

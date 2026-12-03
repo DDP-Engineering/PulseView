@@ -4,7 +4,7 @@
  * can assert on what the real engine and the real decoders produce.
  *
  *   srd_drive [--path DIR] [--samplerate HZ] [--unitsize N] [--chunk N]
- *             [--loglevel N] [--no-eof] [--initial-pins P,P,...]
+ *             [--loglevel N] [--no-eof] [--initial-pins P,P,...] [--rounds N]
  *             --input FILE -P STACK [-P STACK ...]
  *   srd_drive [--path DIR] --searchpaths
  *   srd_drive [--path DIR] --load ID [--load ID ...]
@@ -13,6 +13,9 @@
  * sigrok-cli. A key naming a channel of the bottom decoder maps that channel
  * to a sample bit; any other key is an option, typed after the option's
  * default. Required channels left unnamed map to bits 0, 1, ... in order.
+ * --rounds N decodes the input N times in one session, calling
+ * srd_session_terminate_reset() between rounds, as PulseView does on a
+ * re-decode.
  *
  * Output lines:
  *   A ss es inst class-id texts...   annotation, texts joined by " | "
@@ -271,7 +274,7 @@ int main(int argc, char **argv)
 {
 	const char *path = NULL, *input = NULL, *initial_pins = NULL;
 	GPtrArray *stacks, *loads;
-	guint64 samplerate = 0, unitsize = 1, chunk = 0, pos, n, total;
+	guint64 samplerate = 0, unitsize = 1, chunk = 0, rounds = 1, round, pos, n, total;
 	int loglevel = SRD_LOG_WARN, eof = 1, searchpaths = 0, i, j;
 	struct srd_session *sess;
 	struct srd_decoder_inst *bottom, *prev, *di;
@@ -294,6 +297,7 @@ int main(int argc, char **argv)
 		else if (!strcmp(a, "--chunk")) chunk = g_ascii_strtoull(v, NULL, 0);
 		else if (!strcmp(a, "--loglevel")) loglevel = atoi(v);
 		else if (!strcmp(a, "--initial-pins")) initial_pins = v;
+		else if (!strcmp(a, "--rounds")) rounds = g_ascii_strtoull(v, NULL, 0);
 		else if (!strcmp(a, "-P")) g_ptr_array_add(stacks, (gpointer)v);
 		else if (!strcmp(a, "--load")) g_ptr_array_add(loads, (gpointer)v);
 		else die("unknown argument");
@@ -346,24 +350,28 @@ int main(int argc, char **argv)
 			set_initial_pins(bottom, initial_pins);
 		g_strfreev(layers);
 	}
-	if (samplerate)
-		report("metadata", srd_session_metadata_set(sess, SRD_CONF_SAMPLERATE,
-			g_variant_new_uint64(samplerate)));
-	if (report("start", srd_session_start(sess)) != SRD_OK)
-		return 1;
-
 	total = len / unitsize;
 	if (!chunk)
 		chunk = total ? total : 1;
-	for (pos = 0; pos < total; pos += n) {
-		n = MIN(chunk, total - pos);
-		if (report("send", srd_session_send(sess, pos, pos + n,
-				(const uint8_t *)buf + pos * unitsize,
-				n * unitsize, unitsize)) != SRD_OK)
+	for (round = 0; round < rounds; round++) {
+		if (round && report("terminate_reset",
+				srd_session_terminate_reset(sess)) != SRD_OK)
 			break;
+		if (samplerate)
+			report("metadata", srd_session_metadata_set(sess, SRD_CONF_SAMPLERATE,
+				g_variant_new_uint64(samplerate)));
+		if (report("start", srd_session_start(sess)) != SRD_OK)
+			return 1;
+		for (pos = 0; pos < total; pos += n) {
+			n = MIN(chunk, total - pos);
+			if (report("send", srd_session_send(sess, pos, pos + n,
+					(const uint8_t *)buf + pos * unitsize,
+					n * unitsize, unitsize)) != SRD_OK)
+				break;
+		}
+		if (eof)
+			report("send_eof", srd_session_send_eof(sess));
 	}
-	if (eof)
-		report("send_eof", srd_session_send_eof(sess));
 	report("destroy", srd_session_destroy(sess));
 	report("exit", srd_exit());
 	g_free(buf);

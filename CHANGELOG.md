@@ -38,6 +38,7 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Decoders: ethernet starts each frame at J/K and pads pcapng blocks to 32 bits; arp skips non-ARP payloads.
 - Decoders: onewire_link keeps a slot that starts on a window boundary; uart reports the expected parity bit.
 - Decoders: i2c `address_format=unshifted` changes only the display, not the address stacked decoders get.
+- libsigrokdecode: EOF waits for decode() to return before flush(); metadata/flush/reset exceptions are logged.
 - Decode tests: the Microwire generator changes SO on the rising SK edge, as a 93Cxx EEPROM does.
 - Decoders: lm75 takes the first written byte as the register pointer and reads negative temperatures.
 - Decoders: modbus shows Modicon reference numbers (coils 00001, inputs 10001/30001, holding 40001).

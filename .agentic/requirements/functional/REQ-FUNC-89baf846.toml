@@ -19,6 +19,7 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_core.py::test_wait_raises_eof_at_end_of_input",
+    "02_Tools/test/libsigrokdecode/test_engine.py::test_send_eof_flushes_after_decode_handled_eof",
 ]
 
 
@@ -28,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = "Decoders that frame data up to the end of a capture rely on EOFError to emit their final annotations."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03
