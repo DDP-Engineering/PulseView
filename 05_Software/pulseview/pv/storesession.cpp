@@ -53,6 +53,9 @@ using sigrok::ConfigKey;
 using sigrok::Error;
 using sigrok::OutputFormat;
 using sigrok::OutputFlag;
+using sigrok::Quantity;
+using sigrok::QuantityFlag;
+using sigrok::Unit;
 
 namespace pv {
 
@@ -175,9 +178,16 @@ bool StoreSession::start()
 
 		map<string, Glib::VariantBase> options = options_;
 
-		if (!output_format_->test_flag(OutputFlag::INTERNAL_IO_HANDLING))
+		if (!output_format_->test_flag(OutputFlag::INTERNAL_IO_HANDLING)) {
 			output_stream_.open(file_name_, ios_base::binary |
 					ios_base::trunc | ios_base::out);
+
+			if (!output_stream_.is_open()) {
+				error_ = tr("Can't open %1 for writing.").arg(
+					QString::fromStdString(file_name_));
+				return false;
+			}
+		}
 
 		output_ = output_format_->create_output(file_name_, device, options);
 		auto meta = context->create_meta_packet(
@@ -253,7 +263,21 @@ void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_li
 	const unsigned int samples_per_block =
 		min(asamples_per_block, lsamples_per_block);
 
+	// Save each analog channel as what it measures; data whose device did
+	// not say so is taken to be a voltage
+	vector<const Quantity*> aquantities;
+	vector<const Unit*> aunits;
+	vector< vector<const QuantityFlag*> > aflags;
+	for (const shared_ptr<data::SignalBase>& achannel : achannel_list) {
+		const shared_ptr<data::Analog> adata = achannel->analog_data();
+		aquantities.push_back(adata->quantity() ? adata->quantity() : Quantity::VOLTAGE);
+		aunits.push_back(adata->unit() ? adata->unit() : Unit::VOLT);
+		aflags.push_back(adata->quantity_flags());
+	}
+
 	const auto context = session_.device_manager().context();
+	bool failed = false;
+
 	while (!interrupt_ && sample_count_) {
 		progress_updated();
 
@@ -271,8 +295,7 @@ void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_li
 				auto analog = context->create_analog_packet(
 					vector<shared_ptr<sigrok::Channel> >{achannel},
 					(float *)adata, packet_len,
-					sigrok::Quantity::VOLTAGE, sigrok::Unit::VOLT,
-					vector<const sigrok::QuantityFlag *>());
+					aquantities.at(i), aunits.at(i), aflags.at(i));
 				const string adata_str = output_->receive(analog);
 
 				if (output_stream_.is_open())
@@ -295,7 +318,9 @@ void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_li
 				delete[] ldata;
 			}
 		} catch (Error& error) {
+			lock_guard<mutex> lock(mutex_);
 			error_ = tr("Error while saving: ") + error.what();
+			failed = true;
 			break;
 		}
 
@@ -310,17 +335,29 @@ void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_li
 		if (output_stream_.is_open())
 			output_stream_ << ldata_str;
 	} catch (Error& error) {
+		lock_guard<mutex> lock(mutex_);
 		error_ = tr("Error while saving: ") + error.what();
+		failed = true;
+	}
+
+	// Writes to the file may only fail once its buffer is flushed
+	if (output_stream_.is_open()) {
+		output_stream_.close();
+		if (output_stream_.fail() && !failed) {
+			lock_guard<mutex> lock(mutex_);
+			error_ = tr("Error while saving: the file could not be written.");
+			failed = true;
+		}
 	}
 
 	// Zeroing the progress variables indicates completion
 	units_stored_ = unit_count_ = 0;
 
-	store_successful();
+	if (!failed)
+		store_successful();
 	progress_updated();
 
 	output_.reset();
-	output_stream_.close();
 }
 
 }  // namespace pv

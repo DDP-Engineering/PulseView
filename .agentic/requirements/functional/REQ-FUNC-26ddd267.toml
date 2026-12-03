@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/pulseview/pv/application.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/cmdline.cpp::CommandLineTest/version_run_exits_cleanly",
+]
 
 spec = ""
 
@@ -25,4 +27,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

@@ -57,3 +57,9 @@
 - The USB request decoder reports short setup data instead of stopping with an error.
 - The EDID decoder no longer freezes on a 31-byte CEA data block.
 - The parallel decoder handles buses wider than 8 bits.
+- Starting PulseView with the log-to-stdout option no longer crashes it.
+- Saved analog channels keep what they measure, such as current, instead of always showing volts.
+- Saving to a file that cannot be written now shows an error instead of reporting success.
+- Decoder logic outputs with more than eight channels show every channel correctly.
+- Exporting the decoder annotation table as CSV no longer adds a comma to the end of each line.
+- Saving selected binary decoder data no longer adds one extra byte.

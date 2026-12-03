@@ -71,6 +71,15 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Drivers: brymen-bm85x refuses a payload shorter than its flags; es519xx refuses a VBAR range above 1.
 - Drivers: atk-dl16 forwards the enabled channels when a disabled channel delivers no data.
 - Drivers: hantek-dso3062l programs the post-trigger length its read path assumes (33 %: 6861, not 6860).
+- PulseView: `--log-to-stdout` no longer crashes at start and is listed by `--help`.
+- PulseView: saved analog channels keep their measured quantity, unit and flags instead of always volts.
+- PulseView: a save whose file cannot be opened or written reports an error instead of success.
+- PulseView: a math signal's unset custom sample rate and count are saved as 0, not uninitialised values.
+- PulseView: decoder logic outputs with more than 8 channels keep every channel's state.
+- PulseView: metadata object ids are never reused; deleting one no longer shifts or invalidates the others.
+- PulseView: the annotation table's CSV export no longer ends every line with a comma.
+- PulseView: saving selected binary decoder data no longer writes one byte past the selection.
+- PulseView: decoder row and binary-class lookups for an absent row or class no longer read out of bounds.
 
 ### Added - September 2026
 

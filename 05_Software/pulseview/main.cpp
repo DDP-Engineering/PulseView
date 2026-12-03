@@ -165,6 +165,7 @@ void usage()
 		"  -s, --settings                  Load PulseView session setup from file\n"
 		"  -I, --input-format              Input format\n"
 		"  -c, --clean                     Don't restore previous sessions on startup\n"
+		"      --log-to-stdout             Accepted for compatibility; has no effect\n"
 		"\n", PV_BIN_NAME);
 }
 
@@ -177,6 +178,9 @@ int main(int argc, char *argv[])
 	bool restore_sessions = true;
 	bool do_scan = true;
 	bool show_version = false;
+
+	// Long-only options take codes outside the range of option characters
+	enum { OptLogToStdout = 256 };
 
 #ifdef ENABLE_FLOW
 	// Initialise gstreamermm. Must be called before any other GLib stuff.
@@ -206,7 +210,7 @@ int main(int argc, char *argv[])
 			{"settings", required_argument, nullptr, 's'},
 			{"input-format", required_argument, nullptr, 'I'},
 			{"clean", no_argument, nullptr, 'c'},
-			{"log-to-stdout", no_argument, nullptr, 's'},
+			{"log-to-stdout", no_argument, nullptr, OptLogToStdout},
 			{nullptr, 0, nullptr, 0}
 		};
 
@@ -268,6 +272,10 @@ int main(int argc, char *argv[])
 
 		case 'c':
 			restore_sessions = false;
+			break;
+
+		case OptLogToStdout:
+			// PulseView's own log messages always go to stdout
 			break;
 		}
 	}

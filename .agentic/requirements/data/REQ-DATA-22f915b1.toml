@@ -18,6 +18,7 @@ affected_paths = [
 
 linked_tests = [
     "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/settings_round_trip",
+    "05_Software/pulseview/test/data/mathsignal.cpp::MathSignalTest/unset_custom_rate_and_count_are_saved_as_zero",
 ]
 
 spec = ""
@@ -26,4 +27,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

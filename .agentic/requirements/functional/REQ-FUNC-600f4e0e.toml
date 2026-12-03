@@ -16,7 +16,9 @@ affected_paths = [
     "05_Software/pulseview/pv/data/decodesignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/logic_output_wider_than_a_byte_keeps_every_byte",
+]
 
 spec = ""
 
@@ -24,4 +26,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

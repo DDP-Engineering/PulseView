@@ -359,6 +359,61 @@ void View::update_data()
 	model_->set_signal_and_segment(signal_, current_segment_);
 }
 
+void write_csv(QTextStream& out_stream, const QHeaderView* header,
+	const QAbstractItemModel* model, const QModelIndexList& rows,
+	unsigned int save_type)
+{
+	// Write out header columns in visual order, not logical order. Hidden
+	// columns are left out, so a separator precedes every column but the first.
+	bool first_column = true;
+	for (int i = 0; i < header->count(); i++) {
+		int column = header->logicalIndex(i);
+
+		if (header->isSectionHidden(column))
+			continue;
+
+		if (!first_column)
+			out_stream << ",";
+		first_column = false;
+
+		const QString title = model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString();
+
+		if (save_type == SaveTypeCSVEscaped)
+			out_stream << title;
+		else
+			out_stream << '"' << title << '"';
+	}
+	out_stream << '\r' << '\n';
+
+
+	for (int i = 0; i < rows.size(); i++) {
+		const int row = rows.at(i).row();
+
+		// Write out columns in visual order, not logical order
+		first_column = true;
+		for (int c = 0; c < header->count(); c++) {
+			const int column = header->logicalIndex(c);
+
+			if (header->isSectionHidden(column))
+				continue;
+
+			if (!first_column)
+				out_stream << ",";
+			first_column = false;
+
+			const QModelIndex idx = model->index(row, column);
+			QString s = model->data(idx, Qt::DisplayRole).toString();
+
+			if (save_type == SaveTypeCSVEscaped)
+				out_stream << s.replace(",", "\\,");
+			else
+				out_stream << '"' << s.replace("\"", "\"\"") << '"';
+		}
+
+		out_stream << '\r' << '\n';
+	}
+}
+
 void View::save_data_as_csv(unsigned int save_type) const
 {
 	// Note: We try to follow RFC 4180 (https://tools.ietf.org/html/rfc4180)
@@ -387,52 +442,9 @@ void View::save_data_as_csv(unsigned int save_type) const
 		if (save_all)
 			table_view_->selectAll();
 
-		// Write out header columns in visual order, not logical order
-		for (int i = 0; i < table_view_->horizontalHeader()->count(); i++) {
-			int column = table_view_->horizontalHeader()->logicalIndex(i);
-
-			if (table_view_->horizontalHeader()->isSectionHidden(column))
-				continue;
-
-			const QString title = filter_proxy_model_->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString();
-
-			if (save_type == SaveTypeCSVEscaped)
-				out_stream << title;
-			else
-				out_stream << '"' << title << '"';
-
-			if (i < (table_view_->horizontalHeader()->count() - 1))
-				out_stream << ",";
-		}
-		out_stream << '\r' << '\n';
-
-
-		QModelIndexList selected_rows = table_view_->selectionModel()->selectedRows();
-
-		for (int i = 0; i < selected_rows.size(); i++) {
-			const int row = selected_rows.at(i).row();
-
-			// Write out columns in visual order, not logical order
-			for (int c = 0; c < table_view_->horizontalHeader()->count(); c++) {
-				const int column = table_view_->horizontalHeader()->logicalIndex(c);
-
-				if (table_view_->horizontalHeader()->isSectionHidden(column))
-					continue;
-
-				const QModelIndex idx = filter_proxy_model_->index(row, column);
-				QString s = filter_proxy_model_->data(idx, Qt::DisplayRole).toString();
-
-				if (save_type == SaveTypeCSVEscaped)
-					out_stream << s.replace(",", "\\,");
-				else
-					out_stream << '"' << s.replace("\"", "\"\"") << '"';
-
-				if (c < (table_view_->horizontalHeader()->count() - 1))
-					out_stream << ",";
-			}
-
-			out_stream << '\r' << '\n';
-		}
+		write_csv(out_stream, table_view_->horizontalHeader(),
+			filter_proxy_model_, table_view_->selectionModel()->selectedRows(),
+			save_type);
 
 		if (out_stream.status() == QTextStream::Ok) {
 			if (save_all)

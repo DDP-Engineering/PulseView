@@ -17,7 +17,11 @@ affected_paths = [
     "05_Software/pulseview/pv/storesession.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/analog_channel_keeps_its_quantity_and_unit",
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/unopenable_file_is_an_error",
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/failed_write_is_not_reported_as_success",
+]
 
 spec = ""
 
@@ -25,4 +29,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

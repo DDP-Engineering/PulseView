@@ -23,9 +23,11 @@
 #include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QHeaderView>
 #include <QKeyEvent>
 #include <QSortFilterProxyModel>
 #include <QTableView>
+#include <QTextStream>
 #include <QToolButton>
 
 #include "pv/metadata_obj.hpp"
@@ -56,6 +58,15 @@ enum ViewModeType {
 
 extern const char* SaveTypeNames[SaveTypeCount];
 extern const char* ViewModeNames[ViewModeCount];
+
+/**
+ * Writes a CSV header line and one line per given row of the model, using
+ * the columns that the header view shows, in its visual order.
+ * @param save_type One of the SaveType values.
+ */
+void write_csv(QTextStream& out_stream, const QHeaderView* header,
+	const QAbstractItemModel* model, const QModelIndexList& rows,
+	unsigned int save_type);
 
 
 class AnnotationCollectionModel : public QAbstractTableModel

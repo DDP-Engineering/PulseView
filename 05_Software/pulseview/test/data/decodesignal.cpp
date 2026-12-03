@@ -29,6 +29,7 @@ using pv::data::Logic;
 using pv::data::LogicSegment;
 using pv::data::SignalBase;
 using pv::data::decode::Annotation;
+using pv::data::decode::Decoder;
 using pv::data::decode::Row;
 using std::deque;
 using std::make_shared;
@@ -147,6 +148,23 @@ vector<QString> texts_of(const deque<const Annotation*>& annotations, const char
 		if (a->ann_class_name() == class_name)
 			texts.push_back(a->annotations()->front());
 	return texts;
+}
+
+// The test decoder in test/decoders, loaded by the global fixture.
+const char* wide_logic_decoder()
+{
+	static const char* const id = "pv_test_wide_logic";
+	BOOST_REQUIRE(srd_decoder_get_by_id(id));
+	return id;
+}
+
+shared_ptr<SignalBase> generated_named(DemoSession& demo, const QString& internal_name)
+{
+	for (const auto& sb : demo.session.signalbases())
+		if (sb->internal_name() == internal_name)
+			return sb;
+	BOOST_FAIL("no signal " << internal_name.toStdString());
+	return nullptr;
 }
 
 shared_ptr<SignalBase> assigned(const shared_ptr<DecodeSignal>& signal, const QString& channel)
@@ -408,6 +426,59 @@ BOOST_AUTO_TEST_CASE(restarting_a_paused_decode_never_hangs)
 	BOOST_CHECK(!signal->is_paused());
 	BOOST_REQUIRE(f.wait_for_decode());
 	BOOST_CHECK_EQUAL(signal->get_decoded_sample_count(0, false), (int64_t)line.size());
+}
+
+BOOST_AUTO_TEST_CASE(logic_output_wider_than_a_byte_keeps_every_byte)
+{
+	// PV-026: a logic output state of 9 or more channels was stored as its
+	// first byte only.
+	DecodeFixture f;
+	f.add_logic("IN", uart_line({0x55}));
+	f.add_decoder(wide_logic_decoder());
+	BOOST_REQUIRE(f.wait_for_decode());
+
+	const auto w0 = generated_named(f.demo, "w0");
+	const auto segments = w0->logic_data()->logic_segments();
+	BOOST_REQUIRE(!segments.empty());
+	BOOST_REQUIRE_EQUAL(segments.front()->unit_size(), 2U);
+	BOOST_REQUIRE_GE(segments.front()->get_sample_count(), 100U);
+
+	uint8_t state[2] = {0, 0};
+	segments.front()->get_samples(50, 51, state);
+	BOOST_CHECK_EQUAL(state[0], 0x34);
+	BOOST_CHECK_EQUAL(state[1], 0x12);
+}
+
+BOOST_AUTO_TEST_CASE(row_lookup_past_the_last_row_returns_null)
+{
+	// PV-029: the id equal to the row count passed the bounds check.
+	Decoder decoder(srd_decoder_get_by_id("uart"), 0);
+	const vector<Row*> rows = decoder.get_rows();
+	BOOST_REQUIRE(!rows.empty());
+	BOOST_CHECK(decoder.get_row_by_id(rows.size() - 1) == rows.back());
+	BOOST_CHECK(decoder.get_row_by_id(rows.size()) == nullptr);
+}
+
+BOOST_AUTO_TEST_CASE(binary_data_of_an_absent_class_is_empty)
+{
+	// PV-030: the merged binary data lookups dereferenced a missing class.
+	DecodeFixture f;
+	f.add_logic("RX", uart_line({'H', 'i'}));
+	auto signal = f.add_decoder("uart");
+	BOOST_REQUIRE(f.wait_for_decode());
+	const Decoder* dec = signal->decoder_stack().front().get();
+	const uint32_t absent_class = 99;
+	BOOST_REQUIRE(!signal->get_binary_data_class(0, dec, absent_class));
+
+	vector<uint8_t> by_sample = {1, 2, 3};
+	signal->get_merged_binary_data_chunks_by_sample(0, dec, absent_class,
+		0, UINT64_MAX, &by_sample);
+	BOOST_CHECK(by_sample.empty());
+
+	vector<uint8_t> by_offset = {1, 2, 3};
+	signal->get_merged_binary_data_chunks_by_offset(0, dec, absent_class,
+		0, UINT64_MAX, &by_offset);
+	BOOST_CHECK(by_offset.empty());
 }
 
 BOOST_AUTO_TEST_SUITE_END()

@@ -16,7 +16,10 @@ affected_paths = [
     "05_Software/pulseview/pv/views/tabular_decoder/view.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/view/tabular_csv.cpp::TabularCsvTest/hidden_last_column_leaves_no_trailing_separator",
+    "05_Software/pulseview/test/view/tabular_csv.cpp::TabularCsvTest/columns_follow_visual_order_around_a_hidden_one",
+]
 
 spec = ""
 
@@ -24,4 +27,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

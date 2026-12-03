@@ -47,7 +47,8 @@ struct ApplicationFixture
 		pv::Session::sr_context = sigrok::Context::create();
 
 #ifdef ENABLE_DECODE
-		BOOST_REQUIRE(srd_init(nullptr) == SRD_OK);
+		// Also load the test decoders in test/decoders
+		BOOST_REQUIRE(srd_init(TEST_DECODERS_DIR) == SRD_OK);
 		srd_decoder_load_all();
 #endif
 	}

@@ -162,15 +162,14 @@ QSizePolicy QHexView::sizePolicy() const
 
 pair<size_t, size_t> QHexView::get_selection() const
 {
-	size_t start = selectBegin_ / 2;
-	size_t end = selectEnd_ / 2;
+	// Nothing is currently selected
+	if (selectBegin_ == selectEnd_)
+		return std::make_pair((size_t)0, data_size_);
 
-	if (start == end) {
-		// Nothing is currently selected
-		start = 0;
-		end = data_size_;
-	} if (end < data_size_)
-		end++;
+	// The selection covers the nibbles [selectBegin_, selectEnd_), so the
+	// end is exclusive; a partly selected last byte is included, as Copy does
+	const size_t start = selectBegin_ / 2;
+	const size_t end = std::min((selectEnd_ + 1) / 2, data_size_);
 
 	return std::make_pair(start, end);
 }
