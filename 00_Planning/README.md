@@ -13,6 +13,9 @@ Project scope, architecture decisions, milestones, and implementation plans.
 - [Stack Modernization Assessment](Stack_Modernization_Assessment.md) -
   how old the vendored stack really is, and the options: upgrade in place
   (Qt 6, `glibmm-2.68`), replace only the GUI, or a full rewrite.
+- [Migration Baseline Plan](Migration_Baseline_Plan.md) - proposed
+  functional tests and golden files that record today's behavior, so the
+  migrated stack can be checked against it.
 
 The original project goals, the Codex implementation package and the
 greenfield PulseView-type application plan were all removed once the work
