@@ -10,7 +10,7 @@ requirement = """
 When a trigger packet arrives, the session shall record a trigger for the current segment (the next segment when a frame has begun but no sample has arrived yet) at a time equal to the highest number of samples that any signal data holds for that segment divided by the sample rate (1 when no rate is known), and emit trigger_event with that segment and time.
 """
 
-verification = "With one logic data holding segments of 1000, 1000 and 250 samples and a second holding 400 samples in segment 0, the trigger sample is 1000 for segment 0, 250 for segment 2 and 0 for segment 3, which has no samples yet. Manual: acquire three demo frames with a trigger and a pre-trigger ratio; each frame's trigger marker sits at the pre-trigger sample count divided by the sample rate."
+verification = "With one logic data holding segments of 1000, 1000 and 250 samples and a second holding 400 samples in segment 0, the trigger sample is 1000 for segment 0, 250 for segment 2 and 0 for segment 3, which has no samples yet. Manual: on the demo device, set a rising-edge trigger on D0 and a pre-trigger capture ratio, and capture once; the trigger marker sits on a rising edge of D0, no earlier rising edge of D0 is shown, and the samples before the marker number no more than the ratio times the sample limit. The demo driver stops at its trigger and PulseView has no repetitive capture, so only segment 0 can be triggered by hand; a trigger in a later segment is verified by the test alone."
 
 affected_paths = [
     "05_Software/pulseview/pv/session.cpp",

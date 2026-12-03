@@ -92,6 +92,8 @@ The error responses of REQ-FUNC-13fa04b7 (no data, no channel, range beyond the 
 - 2026-12-03 validate: DEVIATION validate: the strict proof skips the container suites under Git Bash, so PulseView was proved by a separate WSL run of its suite on the same final tree - libsigrok and libsigrokdecode are untouched by this task and were not rerun
 - 2026-12-03 validate: manual: not performed - REQ-FUNC-4a3dc3c7 (demo frames with trigger in the GUI) and REQ-UX-c43ac622 (flag popup, arrows); the automated tests cover the rules, the GUI walk-through remains for the user
 - 2026-12-03 validate: completed; next done (9 Done checklist item(s) left unticked)
+- 2026-12-03 done: Manual GUI checks passed on an AppImage built from 89858b4 plus the reworded REQ-FUNC-4a3dc3c7 step, run under WSLg with the demo device (user ran the GUI). REQ-UX-c43ac622: a flag popup took '-0.25', '1 ms', '1e-3', '5 us', kept the value on 'abc', and stepped 1 us per arrow. REQ-FUNC-4a3dc3c7: 1 MHz, 10 k samples, 20 % pre-trigger, D0 rising; the marker sat at the capture start, and sigrok-cli from the same AppImage put the trigger at sample 4, D0's first rising edge (4 pre-trigger samples, <= 2000). Only segment 0 can be triggered by hand; the Manual step was reworded to say so.
+- 2026-12-03 done: DEVIATION validate: the trigger-marker check is weak - the demo D0 pattern rises at sample 4, so the pre-trigger ratio is never reached and the check cannot tell the fix from the old code; later segments rely on SessionTest/trigger_position_counts_only_its_own_segment - accepted, no instrument here triggers per frame.
 
 ## Rulings
 
