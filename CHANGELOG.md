@@ -59,6 +59,8 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - libsigrok: VCD export without a samplerate counts time in samples instead of dividing by zero.
 - libsigrok: `sr_parse_sizestring("1.5k")` gives 1500, not 1; with no channel enabled there is no next one.
 - Drivers: brymen-bm85x refuses a payload shorter than its flags; es519xx refuses a VBAR range above 1.
+- Drivers: atk-dl16 forwards the enabled channels when a disabled channel delivers no data.
+- Drivers: hantek-dso3062l programs the post-trigger length its read path assumes (33 %: 6861, not 6860).
 
 ### Added - September 2026
 

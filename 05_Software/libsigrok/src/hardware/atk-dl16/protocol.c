@@ -529,8 +529,47 @@ static void chan_append_rle(struct dev_context *devc, int ch,
 }
 
 /*
- * Transpose whatever every channel has in common into libsigrok's packed
- * form and hand it to the session.
+ * The session's enabled logic channels, one bit per channel index.
+ *
+ * A disabled channel gets trigger nibble 0 and may deliver no data at all,
+ * so it must not hold back the enabled ones.
+ */
+static uint32_t enabled_mask(const struct sr_dev_inst *sdi)
+{
+	struct sr_channel *ch;
+	uint32_t mask = 0;
+	GSList *l;
+
+	for (l = sdi->channels; l; l = l->next) {
+		ch = l->data;
+		if (ch->type == SR_CHANNEL_LOGIC && ch->enabled
+		    && ch->index >= 0 && ch->index < ATK_DL16_NUM_CHANNELS)
+			mask |= 1u << ch->index;
+	}
+
+	return mask;
+}
+
+/*
+ * The first enabled channel still short of the byte count order 3
+ * promised, or -1 when every enabled channel has delivered it.
+ */
+static int short_channel(const struct sr_dev_inst *sdi)
+{
+	struct dev_context *devc = sdi->priv;
+	uint32_t mask = enabled_mask(sdi);
+	int ch;
+
+	for (ch = 0; ch < ATK_DL16_NUM_CHANNELS; ch++)
+		if (((mask >> ch) & 1) && devc->chan_total[ch] < devc->expected[ch])
+			return ch;
+
+	return -1;
+}
+
+/*
+ * Transpose whatever every enabled channel has in common into libsigrok's
+ * packed form and hand it to the session. Disabled channels read as 0.
  *
  * Bit k of a channel byte is sample 8*b + k - LSB first, which is the order
  * the device's serialiser produces.
@@ -538,13 +577,17 @@ static void chan_append_rle(struct dev_context *devc, int ch,
 static void flush_samples(const struct sr_dev_inst *sdi)
 {
 	struct dev_context *devc = sdi->priv;
-	size_t common, b, i, nsamples;
+	size_t common, b, i, nsamples, drop;
+	uint32_t mask;
 	uint16_t word;
 	int ch, k;
 
-	common = devc->chan_len[0];
-	for (ch = 1; ch < ATK_DL16_NUM_CHANNELS; ch++)
-		if (devc->chan_len[ch] < common)
+	mask = enabled_mask(sdi);
+	if (!mask)
+		return;
+	common = G_MAXSIZE;
+	for (ch = 0; ch < ATK_DL16_NUM_CHANNELS; ch++)
+		if (((mask >> ch) & 1) && devc->chan_len[ch] < common)
 			common = devc->chan_len[ch];
 	if (!common)
 		return;
@@ -567,7 +610,8 @@ static void flush_samples(const struct sr_dev_inst *sdi)
 			k = i % 8;
 			word = 0;
 			for (ch = 0; ch < ATK_DL16_NUM_CHANNELS; ch++)
-				if ((devc->chan_buf[ch][b] >> k) & 1)
+				if (((mask >> ch) & 1)
+				    && ((devc->chan_buf[ch][b] >> k) & 1))
 					word |= (uint16_t)1u << ch;
 			devc->packbuf[i * 2 + 0] = word & 0xff;
 			devc->packbuf[i * 2 + 1] = word >> 8;
@@ -576,11 +620,17 @@ static void flush_samples(const struct sr_dev_inst *sdi)
 		devc->samples_sent += nsamples;
 	}
 
-	/* Retire the consumed bytes, keeping each channel's remainder. */
+	/*
+	 * Retire the consumed bytes, keeping each channel's remainder. What a
+	 * disabled channel delivered, if anything, is dropped in step.
+	 */
 	for (ch = 0; ch < ATK_DL16_NUM_CHANNELS; ch++) {
-		memmove(devc->chan_buf[ch], devc->chan_buf[ch] + common,
-			devc->chan_len[ch] - common);
-		devc->chan_len[ch] -= common;
+		drop = MIN(common, devc->chan_len[ch]);
+		if (!drop)
+			continue;
+		memmove(devc->chan_buf[ch], devc->chan_buf[ch] + drop,
+			devc->chan_len[ch] - drop);
+		devc->chan_len[ch] -= drop;
 	}
 }
 
@@ -793,8 +843,8 @@ SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data)
 	struct sr_usb_dev_inst *usb;
 	uint8_t *pc;
 	size_t blocks, i;
-	int ret, transferred, n;
-	gboolean got_data, fatal, complete;
+	int ret, transferred, n, ch;
+	gboolean got_data, fatal;
 
 	(void)fd;
 	(void)revents;
@@ -900,16 +950,17 @@ SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data)
 				 * rather than passing off a truncated record
 				 * as a complete one.
 				 */
-				if (devc->have_expected
-				    && devc->chan_total[0] < devc->expected[0]) {
+				ch = devc->have_expected
+					? short_channel(sdi) : -1;
+				if (ch >= 0) {
 					sr_err("Short capture: device sent %"
 						PRIu64 " of %" PRIu64 " bytes "
 						"per channel (%" PRIu64
 						" samples of %" PRIu64
 						"). The data is not recoverable;"
 						" retry the acquisition.",
-						devc->chan_total[0],
-						devc->expected[0],
+						devc->chan_total[ch],
+						devc->expected[ch],
 						devc->samples_sent,
 						devc->limit_samples);
 					break;
@@ -956,25 +1007,16 @@ SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data)
 			break;
 
 		/*
-		 * Authoritative completion: every channel has delivered the
-		 * byte count order 3 promised. This is exact, so it finishes
+		 * Authoritative completion: every enabled channel has delivered
+		 * the byte count order 3 promised. This is exact, so it finishes
 		 * the moment the data is in rather than waiting out a quiet
 		 * period, and it cannot be fooled by the early end-of-capture
 		 * frame the device likes to send.
 		 */
-		if (devc->have_expected) {
-			complete = TRUE;
-			for (i = 0; i < ATK_DL16_NUM_CHANNELS; i++) {
-				if (devc->chan_total[i] < devc->expected[i]) {
-					complete = FALSE;
-					break;
-				}
-			}
-			if (complete) {
-				sr_info("Acquired %" PRIu64 " samples.",
-					devc->samples_sent);
-				break;
-			}
+		if (devc->have_expected && short_channel(sdi) < 0) {
+			sr_info("Acquired %" PRIu64 " samples.",
+				devc->samples_sent);
+			break;
 		}
 		if (!devc->continuous
 		    && devc->samples_sent >= devc->limit_samples) {

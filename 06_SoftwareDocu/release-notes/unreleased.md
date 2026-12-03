@@ -40,3 +40,5 @@
 - SCPI instruments keep responding after a failed channel selection.
 - SCPI oscilloscopes no longer crash on an empty or malformed waveform from the instrument.
 - Brymen BM85x and ES519xx meters refuse malformed readings instead of misreading them.
+- DL16 captures with some channels disabled return their data.
+- The DSO-3062L reads back exactly the captured record at any trigger position.

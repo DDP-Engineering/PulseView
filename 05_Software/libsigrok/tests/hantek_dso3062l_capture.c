@@ -126,6 +126,44 @@ START_TEST(test_read_record)
 }
 END_TEST
 
+/*
+ * REQ-DATA-13a6df9b: the post-trigger length programmed with 0x0f is the
+ * one the read path assumes, so the record read back ends where the
+ * instrument stopped writing. 33 % of 10240 does not divide evenly.
+ */
+START_TEST(test_read_matches_htrigger_length)
+{
+	const uint32_t trig = 0x100123;
+	const uint8_t *d;
+	uint32_t pre, post, start, rem, words, v;
+
+	devc.capture_ratio = 33;
+	ck_assert_int_eq(hantek_dso3062l_set_htrigger_length(sdi, 10240, 33),
+		SR_OK);
+	d = usbfake_bulk_out_get(0)->data->data;
+	pre = DSO3062L_RING_LIMIT - (d[2] | (d[3] << 8) | (d[4] << 16));
+	post = DSO3062L_RING_LIMIT - (d[6] | (d[7] << 8) | (d[8] << 16));
+	ck_assert_uint_eq(pre + post, 10240);
+
+	start = trig + post - 10240;
+	rem = start & 0x1ff;
+	words = 2 * (10240 + rem) + 0x800;
+	push_address(trig);
+	push_stream(rem + 0x200, 10240, counter);
+	ck_assert_int_eq(hantek_dso3062l_read_samples(sdi), SR_OK);
+
+	d = usbfake_bulk_out_get(2)->data->data;
+	ck_assert_uint_eq(d[0], DSO3062L_CMD_SET_READ_START);
+	v = d[2] | (d[3] << 8) | (d[4] << 16);
+	ck_assert_uint_eq(v, start - rem - 1);
+	d = usbfake_bulk_out_get(3)->data->data;
+	ck_assert_uint_eq(d[0], DSO3062L_CMD_SET_READ_LEN);
+	v = d[2] | (d[3] << 8) | (d[4] << 16);
+	ck_assert_uint_eq(v, words);
+	ck_assert_uint_eq(feedcap.logic->len, 10240 * 2);
+}
+END_TEST
+
 /* REQ-DATA-3f4722c2: (count - 128) * volts/count with valid calibration. */
 START_TEST(test_read_record_analog_volts)
 {
@@ -416,6 +454,7 @@ Suite *suite_hantek_dso3062l_capture(void)
 	tcase_add_checked_fixture(tc, setup, teardown);
 	tcase_set_timeout(tc, 30);
 	tcase_add_test(tc, test_read_record);
+	tcase_add_test(tc, test_read_matches_htrigger_length);
 	tcase_add_test(tc, test_read_record_analog_volts);
 	tcase_add_test(tc, test_read_record_zero_and_ch2);
 	tcase_add_test(tc, test_read_deep_record);
