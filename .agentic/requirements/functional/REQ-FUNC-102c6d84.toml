@@ -7,10 +7,10 @@ title = "Decode infrared remote-control protocols"
 status = "active"
 
 requirement = """
-When an IR decoder runs on the ir (or data) line, it shall measure pulse and space widths against its protocol timing and annotate the decoded frames: ir_nec (leader, repeat code, address and command with inverse checks, extended 16-bit address, optional carrier detection at cd_freq), ir_rc5 (14-bit frames, standard or extended command), ir_rc6 (mode 0 and mode 6A/6B frames, automatic polarity), ir_sirc (12, 15 and 20-bit frames, LSB first) and rc_encode (SC5262/HX2262 trit and EV1527 style codes classified by pulse length ratios); ir_rc5 and ir_rc6 shall raise SamplerateError without a samplerate.
+When an IR decoder runs on the ir (or data) line, it shall measure pulse and space widths against its protocol timing and annotate the decoded frames: ir_nec (leader, repeat code, address and command with inverse checks, extended 16-bit address, optional carrier detection at cd_freq), ir_rc5 (14-bit frames, standard or extended command), ir_rc6 (mode 0 and mode 6A/6B frames, automatic polarity), ir_sirc (12, 15 and 20-bit frames, LSB first) and rc_encode (SC5262/HX2262 trit and EV1527 style codes classified by pulse length ratios); ir_nec, ir_rc5, ir_rc6 and ir_sirc shall raise SamplerateError without a samplerate.
 """
 
-verification = "Untested. A settling test per decoder decodes a generated frame with known address and command and asserts the annotations."
+verification = "Untested. A settling test per decoder decodes a generated frame with known address and command and asserts the annotations. ir_nec and ir_sirc runs without samplerate expect SamplerateError."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/ir_nec/pd.py",
@@ -29,6 +29,7 @@ affected_paths = [
 ]
 
 linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_remaining_timing_decoders_refuse_without_samplerate",
     "02_Tools/test/libsigrokdecode/test_samplerate.py::test_ir_rc5_rc6_refuse_without_samplerate",
     "02_Tools/test/libsigrokdecode/test_logic.py::test_ir_nec_address_and_command",
     "02_Tools/test/libsigrokdecode/test_logic.py::test_ir_rc5_frame",
@@ -41,4 +42,4 @@ priority = "low"   # low | normal | high
 rationale = "Pure-Python IR decoders; ir_irmp covers further protocols through libirmp."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

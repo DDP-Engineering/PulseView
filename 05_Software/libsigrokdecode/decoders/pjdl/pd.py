@@ -165,6 +165,7 @@ class Decoder(srd.Decoder):
         self.reset()
 
     def reset(self):
+        self.samplerate = None
         self.reset_state()
 
     def reset_state(self):

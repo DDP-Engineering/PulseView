@@ -61,6 +61,7 @@ means "incomplete". Malformed input is rarely validated.
 - `arm_itm`/`arm_etmv3` run `objdump` with `subprocess` from `start()` only
   when `elffile` is set; without it they decode packets without source
   mapping.
+- `swim` raises `SamplerateError` from `start()` without a samplerate.
 - `arm_tpiu` re-publishes trace bytes in `uart`'s packet shape so ITM/ETM
   decoders can stack on either.
 

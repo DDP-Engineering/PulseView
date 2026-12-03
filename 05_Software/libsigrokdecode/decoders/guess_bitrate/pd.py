@@ -46,6 +46,7 @@ class Decoder(srd.Decoder):
         self.reset()
 
     def reset(self):
+        self.samplerate = None
         self.ss_edge = None
 
     def start(self):

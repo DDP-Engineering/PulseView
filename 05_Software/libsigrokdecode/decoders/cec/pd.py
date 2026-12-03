@@ -20,6 +20,9 @@
 import sigrokdecode as srd
 from .protocoldata import *
 
+class SamplerateError(Exception):
+    pass
+
 # Pulse types
 class Pulse:
     INVALID, START, ZERO, ONE = range(4)

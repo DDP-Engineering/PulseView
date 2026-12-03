@@ -65,6 +65,8 @@ them.
   copies it because of `edid/config`.
 - `i2s` writes a fixed WAV header (stereo, 16 kHz, 32-bit) regardless of the
   captured format.
+- `cec` raises `SamplerateError` without a samplerate; `spdif` decodes
+  without one and shows 'No sample rate given' in place of the bit rate.
 
 ## Key behaviors
 

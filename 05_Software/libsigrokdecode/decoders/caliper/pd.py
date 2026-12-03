@@ -24,6 +24,9 @@
 import sigrokdecode as srd
 from common.srdhelper import bitpack
 
+class SamplerateError(Exception):
+    pass
+
 # Millimeters per inch.
 mm_per_inch = 25.4
 
@@ -63,6 +66,7 @@ class Decoder(srd.Decoder):
             self.samplerate = value
 
     def __init__(self):
+        self.samplerate = None
         self.reset()
 
     def reset(self):
@@ -83,6 +87,8 @@ class Decoder(srd.Decoder):
         show_all = self.options['changes'] == 'no'
         wait_cond = [{0: 'r'}]
         if timeout_ms:
+            if not self.samplerate:
+                raise SamplerateError('Cannot decode without samplerate.')
             snum_per_ms = self.samplerate / 1000
             timeout_snum = timeout_ms * snum_per_ms
             wait_cond.append({'skip': round(timeout_snum)})

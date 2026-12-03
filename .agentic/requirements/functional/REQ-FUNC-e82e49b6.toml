@@ -7,10 +7,10 @@ title = "Decode Miller, Morse and DCF77 time codes"
 status = "active"
 
 requirement = """
-When miller runs on data with a samplerate, it shall decode Modified Miller bits at the baudrate option, sampling on the selected edge, and emit each frame packed little-endian as binary class raw; when morse runs on data, it shall derive the time unit adaptively from the timeunit option and annotate symbols, letters and words; when dcf77 runs on data, it shall classify 40-160 ms pulses as 0 and 161-260 ms pulses as 1, detect the minute marker from a 1.6-2.4 s gap, and annotate the time fields and parity verdicts.
+When miller runs on data with a samplerate, it shall decode Modified Miller bits at the baudrate option, sampling on the selected edge, and emit each frame packed little-endian as binary class raw; when morse runs on data, it shall derive the time unit adaptively from the timeunit option and annotate symbols, letters and words; when dcf77 runs on data, it shall classify 40-160 ms pulses as 0 and 161-260 ms pulses as 1, detect the minute marker from a 1.6-2.4 s gap, and annotate the time fields and parity verdicts; miller shall raise SamplerateError without a samplerate.
 """
 
-verification = "Untested. A settling test feeds a generated Miller frame, a Morse 'SOS' and a full DCF77 minute and asserts the decoded bits, letters and time."
+verification = "Untested. A settling test feeds a generated Miller frame, a Morse 'SOS' and a full DCF77 minute and asserts the decoded bits, letters and time. A miller run without samplerate expects SamplerateError and no annotations."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/miller/pd.py",
@@ -21,7 +21,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/dcf77/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_remaining_timing_decoders_refuse_without_samplerate",
+]
 
 
 spec = ""
@@ -30,4 +32,4 @@ priority = "low"   # low | normal | high
 rationale = "Line codes and time signals decoded from one data line."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

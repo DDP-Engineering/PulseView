@@ -50,11 +50,11 @@ decoder's packet by position.
 | `rgb_led_ws281x` | logic `din`; `wireorder`, `textorder` | - | yes (SamplerateError) |
 | `seven_segment`, `st7735`, `counter`, `z80` | logic | - | no |
 | `graycode` | logic (up to 8 contiguous) | - | optional (rpm, period) |
-| `guess_bitrate` | logic `data` | - | yes |
+| `guess_bitrate` | logic `data` | - | yes (SamplerateError) |
 | `jitter` | logic `clk`,`sig` | binary `ascii-float`; META counts | yes (SamplerateError) |
 | `pwm` | logic `data` | binary `raw`; META average duty | yes (SamplerateError) |
 | `timing`, `dcf77` | logic `data` | - | yes (SamplerateError) |
-| `miller` | logic `data`; `baudrate`, `edge` | binary `raw` | yes |
+| `miller` | logic `data`; `baudrate`, `edge` | binary `raw` | yes (SamplerateError) |
 | `morse` | logic `data`; `timeunit` | binary registered, unused | optional |
 | `numbers_and_state` | logic `clk` + `bit0`..`bit15` | OUTPUT_PYTHON `('RAW', (bitcount, pattern))`, `('NUMBER', value)`, `('ENUM', (value, [formatted]))` | no |
 | `mcs48` | logic MCS-48 bus | binary `romdata` | no |

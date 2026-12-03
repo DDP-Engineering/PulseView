@@ -7,10 +7,10 @@ title = "Decode MCU programming and vendor debug interfaces"
 status = "active"
 
 requirement = """
-Each remaining debug decoder shall annotate its protocol: avr_isp the 4-byte SPI ISP commands (programming enable, signature with part names from parts.py, chip erase, fuse and lock bits, EEPROM and flash read, page load and write), avr_pdi the PDI UART frames, BREAK and instructions (LDS, LD, STS, ST, LDCS, STCS, REPEAT, KEY) with frame bytes as binary class bytes, swim the STM8 SWIM entry sequence, synchronization frame and SRST/ROTF/WOTF commands with byte count, address and acknowledged data (binary classes tx and rx), aud the Renesas AUD command and address nibbles, and signature the HP-style 16-bit signature of the data line between start and stop edges.
+Each remaining debug decoder shall annotate its protocol: avr_isp the 4-byte SPI ISP commands (programming enable, signature with part names from parts.py, chip erase, fuse and lock bits, EEPROM and flash read, page load and write), avr_pdi the PDI UART frames, BREAK and instructions (LDS, LD, STS, ST, LDCS, STCS, REPEAT, KEY) with frame bytes as binary class bytes, swim the STM8 SWIM entry sequence, synchronization frame and SRST/ROTF/WOTF commands with byte count, address and acknowledged data (binary classes tx and rx), aud the Renesas AUD command and address nibbles, and signature the HP-style 16-bit signature of the data line between start and stop edges; swim shall raise SamplerateError without a samplerate.
 """
 
-verification = "Untested. A settling test per decoder decodes a generated capture of one valid command and asserts the annotations."
+verification = "Untested. A settling test per decoder decodes a generated capture of one valid command and asserts the annotations. A swim run without samplerate expects SamplerateError and no annotations."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/avr_isp/pd.py",
@@ -26,7 +26,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/signature/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_remaining_timing_decoders_refuse_without_samplerate",
+]
 
 
 spec = ""
@@ -35,4 +37,4 @@ priority = "low"   # low | normal | high
 rationale = "Leaf decoders; their annotations are the user-visible result."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

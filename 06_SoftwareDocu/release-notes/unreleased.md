@@ -24,3 +24,5 @@
 - Decoders stacked on I2C work when I2C addresses are shown unshifted.
 - The LM75 decoder shows the temperatures read back, including those below zero.
 - The Modbus decoder numbers coils and registers the way device manuals do.
+- Eight decoders say that they need a sample rate instead of stopping with an internal error.
+- The S/PDIF decoder works on captures without a sample rate.

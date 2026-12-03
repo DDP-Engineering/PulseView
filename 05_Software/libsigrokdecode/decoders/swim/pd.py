@@ -85,6 +85,7 @@ class Decoder(srd.Decoder):
         self.eseq_pairnum = 0
         self.eseq_pairstart = None
 
+        self.samplerate = None
         self.reset()
 
     def reset(self):

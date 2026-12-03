@@ -7,10 +7,10 @@ title = "Decode display-link EDID, HDCP and CEC traffic"
 status = "active"
 
 requirement = """
-When edid is stacked on i2c, it shall decode the EDID base block read from device 0x50 (header, vendor with names from pnpids.txt, version, basic display parameters, chromaticity, established and standard timings, detailed timing and display descriptors) and CEA extension data blocks; when hdcp is stacked on i2c, it shall name HDCP 1.4 and 2.2 register accesses of device 0x3A and summarize RxStatus, Bstatus, HDCP2Version and message IDs; when cec runs on the cec line with a samplerate, it shall classify start, 0 and 1 bits by pulse timing, decode header, opcode and operands with EOM and ACK (inverted for broadcast).
+When edid is stacked on i2c, it shall decode the EDID base block read from device 0x50 (header, vendor with names from pnpids.txt, version, basic display parameters, chromaticity, established and standard timings, detailed timing and display descriptors) and CEA extension data blocks; when hdcp is stacked on i2c, it shall name HDCP 1.4 and 2.2 register accesses of device 0x3A and summarize RxStatus, Bstatus, HDCP2Version and message IDs; when cec runs on the cec line with a samplerate, it shall classify start, 0 and 1 bits by pulse timing, decode header, opcode and operands with EOM and ACK (inverted for broadcast), and raise SamplerateError without a samplerate.
 """
 
-verification = "Untested. A settling test decodes a recorded EDID read of a known monitor, an HDCP Bksv read and a CEC Image View On message and asserts the decoded fields."
+verification = "Untested. A settling test decodes a recorded EDID read of a known monitor, an HDCP Bksv read and a CEC Image View On message and asserts the decoded fields. A cec run without samplerate expects SamplerateError and no annotations."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/edid/pd.py",
@@ -24,7 +24,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/cec/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_remaining_timing_decoders_refuse_without_samplerate",
+]
 
 
 spec = ""
@@ -33,4 +35,4 @@ priority = "low"   # low | normal | high
 rationale = "HDMI/DVI bring-up issues show up in DDC and CEC traffic."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

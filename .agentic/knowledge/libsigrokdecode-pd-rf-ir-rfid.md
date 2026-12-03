@@ -40,8 +40,8 @@ Shared patterns:
   rest until chip select rises; `cc1101`, `nrf24l01` and `st25r39xx_spi`
   ignore traffic until chip select has been released once.
 - Logic-input decoders wait on edges, measure widths and compare them with
-  protocol constants scaled by the samplerate, with fixed tolerances; most
-  raise a module-local `SamplerateError`.
+  protocol constants scaled by the samplerate, with fixed tolerances; most,
+  `ir_nec` and `ir_sirc` included, raise a module-local `SamplerateError`.
 
 | Decoder | Input | Options / outputs |
 |---|---|---|

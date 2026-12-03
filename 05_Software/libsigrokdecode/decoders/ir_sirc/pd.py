@@ -77,7 +77,7 @@ class Decoder(srd.Decoder):
         self.reset()
 
     def reset(self):
-        pass
+        self.samplerate = None
 
     def start(self):
         self.out_ann = self.register(srd.OUTPUT_ANN)

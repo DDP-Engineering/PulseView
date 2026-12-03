@@ -7,10 +7,10 @@ title = "Decode single-wire sensors, calipers and the TLC5620 DAC from logic"
 status = "active"
 
 requirement = """
-When am230x runs with a samplerate on sda, it shall validate the start and bit timings and annotate humidity, temperature (scaled per the device option) and the checksum verdict; when caliper runs on clk and data, it shall decode each 24-bit frame into a measurement in mm or inch (optionally converted, optionally only on changes); when tlc5620 runs on clk and data with load and ldac, it shall decode 11-bit DAC commands into channel, gain and code and annotate the resulting voltages from the vref options.
+When am230x runs with a samplerate on sda, it shall validate the start and bit timings and annotate humidity, temperature (scaled per the device option) and the checksum verdict; when caliper runs on clk and data, it shall decode each 24-bit frame into a measurement in mm or inch (optionally converted, optionally only on changes), raising SamplerateError without a samplerate unless timeout_ms is 0; when tlc5620 runs on clk and data with load and ldac, it shall decode 11-bit DAC commands into channel, gain and code and annotate the resulting voltages from the vref options.
 """
 
-verification = "Untested. A settling test per decoder decodes a generated frame with known values and asserts the annotations."
+verification = "Untested. A settling test per decoder decodes a generated frame with known values and asserts the annotations. A caliper frame decodes as 12.34mm with timeout_ms=0 and no samplerate, and the default timeout without samplerate expects SamplerateError."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/am230x/pd.py",
@@ -21,7 +21,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/tlc5620/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_caliper_needs_samplerate_only_for_its_timeout",
+]
 
 
 spec = ""
@@ -30,4 +32,4 @@ priority = "low"   # low | normal | high
 rationale = "Logic-level sensors whose protocol is not a standard bus."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

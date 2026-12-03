@@ -69,6 +69,8 @@ Shared patterns:
 
 ## Invariants
 
+- `caliper` needs a samplerate only for its packet timeout: without one it
+  raises `SamplerateError` unless `timeout_ms` is 0.
 - Register decoding depends on the pointer written first in the same
   transfer or an earlier one; a capture that starts mid-transfer decodes
   bytes against the wrong register.

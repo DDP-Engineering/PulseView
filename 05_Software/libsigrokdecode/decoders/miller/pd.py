@@ -27,6 +27,9 @@
 
 import sigrokdecode as srd
 
+class SamplerateError(Exception):
+    pass
+
 def roundto(x, k=1.0):
     return round(x / k) * k
 
@@ -186,5 +189,7 @@ class Decoder(srd.Decoder):
         self.put(int(stringstart), int(stringend), self.out_binary, [0, bytestring])
 
     def decode(self):
+        if not self.samplerate:
+            raise SamplerateError('Cannot decode without samplerate.')
         while True:
             self.decode_run()

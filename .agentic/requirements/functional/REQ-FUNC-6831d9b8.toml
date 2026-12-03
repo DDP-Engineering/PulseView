@@ -7,10 +7,10 @@ title = "Measure signal timing, duty cycle and jitter"
 status = "active"
 
 requirement = """
-When run with a samplerate, timing shall annotate the time between the selected edges (with optional running average and delta), pwm the duty cycle, period and frequency of each cycle with the running average duty as OUTPUT_META and one byte per cycle as binary, jitter the delay from each clock edge to the next signal edge with missed-clock and missed-signal counts as OUTPUT_META and the delays as ASCII binary, and guess_bitrate the bit rate implied by the shortest edge gap seen so far; timing, pwm, jitter, dcf77 and rgb_led_ws281x shall raise SamplerateError when no samplerate is set.
+When run with a samplerate, timing shall annotate the time between the selected edges (with optional running average and delta), pwm the duty cycle, period and frequency of each cycle with the running average duty as OUTPUT_META and one byte per cycle as binary, jitter the delay from each clock edge to the next signal edge with missed-clock and missed-signal counts as OUTPUT_META and the delays as ASCII binary, and guess_bitrate the bit rate implied by the shortest edge gap seen so far; timing, pwm, jitter, dcf77, rgb_led_ws281x and guess_bitrate shall raise SamplerateError when no samplerate is set.
 """
 
-verification = "Untested. A settling test feeds a generated square wave of known frequency and duty and a clock/signal pair with known delay, and asserts the reported values; a run without samplerate expects SamplerateError for each listed decoder."
+verification = "Untested. A settling test feeds a generated square wave of known frequency and duty and a clock/signal pair with known delay, and asserts the reported values; a run without samplerate expects SamplerateError for each listed decoder. guess_bitrate is checked the same way."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/timing/pd.py",
@@ -26,6 +26,7 @@ affected_paths = [
 ]
 
 linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_remaining_timing_decoders_refuse_without_samplerate",
     "02_Tools/test/libsigrokdecode/test_samplerate.py::test_timing_decoders_refuse_without_samplerate",
     "02_Tools/test/libsigrokdecode/test_logic.py::test_timing_pwm_and_jitter_measurements",
 ]
@@ -37,4 +38,4 @@ priority = "normal"   # low | normal | high
 rationale = "These are the measurement tools users apply to any unknown signal."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

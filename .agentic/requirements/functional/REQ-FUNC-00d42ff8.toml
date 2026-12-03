@@ -7,10 +7,10 @@ title = "Decode digital audio links and export samples"
 status = "active"
 
 requirement = """
-When i2s runs on sck, ws and sd, it shall assemble MSB-first words between WS edges, annotate left and right samples, publish ['DATA', ['L'|'R', value]] and emit a WAV stream as binary class wav; when ac97 runs on sync and clk with out or in connected, it shall decode 256-bit frames, tag slot, command/status address and data slots, and emit frames and slot audio as binary; when spdif runs on data, it shall learn the three pulse widths, decode B, M and W preambles and subframe fields; when tdm_audio runs on clock, frame and data, it shall split each frame into per-channel words.
+When i2s runs on sck, ws and sd, it shall assemble MSB-first words between WS edges, annotate left and right samples, publish ['DATA', ['L'|'R', value]] and emit a WAV stream as binary class wav; when ac97 runs on sync and clk with out or in connected, it shall decode 256-bit frames, tag slot, command/status address and data slots, and emit frames and slot audio as binary; when spdif runs on data, it shall learn the three pulse widths, decode B, M and W preambles and subframe fields, with or without a samplerate (without one it shows 'No sample rate given' instead of the bit rate); when tdm_audio runs on clock, frame and data, it shall split each frame into per-channel words.
 """
 
-verification = "Untested. A settling test per decoder decodes a generated capture with known sample values and asserts the annotated values and, for i2s, the WAV payload."
+verification = "Untested. A settling test per decoder decodes a generated capture with known sample values and asserts the annotated values and, for i2s, the WAV payload. An spdif run without samplerate recovers the clock and gives the same annotations as with one."
 
 affected_paths = [
     "05_Software/libsigrokdecode/decoders/i2s/pd.py",
@@ -23,7 +23,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/tdm_audio/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_samplerate.py::test_spdif_decodes_without_samplerate",
+]
 
 
 spec = ""
@@ -32,4 +34,4 @@ priority = "low"   # low | normal | high
 rationale = "Audio codec bring-up is checked by reading sample values off the bus."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

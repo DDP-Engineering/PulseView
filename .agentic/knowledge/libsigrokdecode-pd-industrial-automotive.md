@@ -70,7 +70,7 @@ sample; timing decoders raise a local `SamplerateError`.
 - `modbus` shows each address with its Modicon reference number from
   `reference()`: coils 0xxxx, discrete inputs 1xxxx, input registers 3xxxx,
   holding registers 4xxxx, address + 1, six digits above address 9998.
-- `pjdl` requires at least 1 MHz sampling.
+- `pjdl` requires at least 1 MHz sampling and raises `SamplerateError` below it.
 - `xfp` decodes by a running byte counter from the first read, not from the
   I2C address pointer.
 
