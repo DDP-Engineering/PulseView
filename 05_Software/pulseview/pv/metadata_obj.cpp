@@ -86,12 +86,17 @@ QVariant MetadataObject::value(MetadataValueType value_type) const
 }
 
 
+MetadataObjManager::MetadataObjManager() :
+	next_id_(0)
+{
+}
+
 MetadataObject* MetadataObjManager::create_object(MetadataObjectType obj_type)
 {
 	// Note: This function is not reentrant as race conditions between
 	// emplace_back() and back() may occur
 
-	objects_.emplace_back(this, objects_.size(), obj_type);
+	objects_.emplace_back(this, next_id_++, obj_type);
 	MetadataObject* obj = &(objects_.back());
 
 	for (MetadataObjObserverInterface *cb : callbacks_)
@@ -102,12 +107,14 @@ MetadataObject* MetadataObjManager::create_object(MetadataObjectType obj_type)
 
 void MetadataObjManager::delete_object(uint32_t obj_id)
 {
-	for (MetadataObjObserverInterface *cb : callbacks_)
-		cb->on_metadata_object_deleted(&(objects_.at(obj_id)));
+	MetadataObject* obj = object(obj_id);
+	if (!obj)
+		return;
 
-	objects_.erase(std::remove_if(objects_.begin(), objects_.end(),
-		[&](MetadataObject obj) { return obj.id() == obj_id; }),
-		objects_.end());
+	for (MetadataObjObserverInterface *cb : callbacks_)
+		cb->on_metadata_object_deleted(obj);
+
+	objects_.remove_if([&](const MetadataObject& o) { return o.id() == obj_id; });
 }
 
 MetadataObject* MetadataObjManager::find_object_by_type(MetadataObjectType obj_type)
@@ -121,7 +128,11 @@ MetadataObject* MetadataObjManager::find_object_by_type(MetadataObjectType obj_t
 
 MetadataObject* MetadataObjManager::object(uint32_t obj_id)
 {
-	return &(objects_.at(obj_id));
+	for (MetadataObject& obj : objects_)
+		if (obj.id() == obj_id)
+			return &obj;
+
+	return nullptr;
 }
 
 void MetadataObjManager::add_observer(MetadataObjObserverInterface *cb)

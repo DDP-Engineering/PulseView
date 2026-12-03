@@ -1,6 +1,8 @@
 // Characterizes REQ-FUNC-534bf2d3, REQ-FUNC-f57a87aa, REQ-FUNC-4a7555b1, REQ-FUNC-af1ef3b4, REQ-FUNC-bc4585dc, REQ-DATA-22f915b1 and REQ-SEC-86f43761: pv::data::MathSignal on demo analog channels.
 
 #include <cstdint>
+#include <cstring>
+#include <new>
 #include <memory>
 #include <vector>
 
@@ -304,6 +306,25 @@ BOOST_AUTO_TEST_CASE(settings_round_trip)
 	BOOST_CHECK_EQUAL(again.value("custom_sample_count").toULongLong(), 4096U);
 	BOOST_CHECK(again.value("use_custom_sample_rate").toBool());
 	BOOST_CHECK(!again.value("use_custom_sample_count").toBool());
+}
+
+BOOST_AUTO_TEST_CASE(unset_custom_rate_and_count_are_saved_as_zero)
+{
+	// PV-022: the custom sample rate and count were left uninitialised but
+	// written to the settings. Build the signal in memory that is not zero
+	// so that a missing initialisation shows.
+	DemoSession d(0, 1);
+	alignas(MathSignal) unsigned char storage[sizeof(MathSignal)];
+	memset(storage, 0xA5, sizeof(storage));
+	MathSignal* math = new (storage) MathSignal(d.session);
+
+	QTemporaryDir dir;
+	QSettings saved(dir.filePath("math.ini"), QSettings::IniFormat);
+	math->save_settings(saved);
+	math->~MathSignal();
+
+	BOOST_CHECK_EQUAL(saved.value("custom_sample_rate").toULongLong(), 0U);
+	BOOST_CHECK_EQUAL(saved.value("custom_sample_count").toULongLong(), 0U);
 }
 
 BOOST_AUTO_TEST_CASE(expression_restarts_never_hang)

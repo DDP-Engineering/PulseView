@@ -9,6 +9,7 @@
 #include <QTemporaryDir>
 
 #include "pv/metadata_obj.hpp"
+#include "test/test.hpp"
 
 using pv::MetadataObject;
 using pv::MetadataObjManager;
@@ -106,18 +107,37 @@ BOOST_AUTO_TEST_CASE(removed_observer_is_no_longer_called)
 	BOOST_CHECK(removed.events.empty());
 }
 
-BOOST_AUTO_TEST_CASE(ids_are_list_positions_and_repeat_after_delete)
+BOOST_AUTO_TEST_CASE(ids_stay_unique_and_found_after_delete)
 {
+	// PV-006: ids were list positions, so after a delete object(id) and
+	// delete_object(id) hit the wrong object and ids were handed out twice.
 	MetadataObjManager manager;
-	manager.create_object(pv::MetadataObjTimeMarker);
-	manager.create_object(pv::MetadataObjTimeMarker);
-	manager.delete_object(0);
+	MetadataObject* first = manager.create_object(pv::MetadataObjTimeMarker);
+	MetadataObject* second = manager.create_object(pv::MetadataObjTimeMarker);
+	MetadataObject* third = manager.create_object(pv::MetadataObjTimeMarker);
+	BOOST_REQUIRE_EQUAL(first->id(), 0U);
+	BOOST_REQUIRE_EQUAL(third->id(), 2U);
+	third->set_value(pv::MetadataValueText, QString("third"));
 
-	// The survivor keeps id 1 but now sits at position 0, and the next
-	// object gets id 1 again.
-	BOOST_CHECK_EQUAL(manager.object(0)->id(), 1U);
+	manager.delete_object(second->id());
+
+	// The other objects keep their ids and addresses.
+	BOOST_CHECK(manager.object(0) == first);
+	BOOST_CHECK(manager.object(2) == third);
+	BOOST_CHECK_EQUAL(third->id(), 2U);
+	BOOST_CHECK_EQUAL(third->value(pv::MetadataValueText).toString(), QString("third"));
+	BOOST_CHECK(manager.object(1) == nullptr);
+
+	// A new object never reuses an id.
 	MetadataObject* next = manager.create_object(pv::MetadataObjSelection);
-	BOOST_CHECK_EQUAL(next->id(), 1U);
+	BOOST_CHECK_EQUAL(next->id(), 3U);
+
+	// Deleting by id removes that object only; an unknown id is ignored.
+	manager.delete_object(0);
+	manager.delete_object(1);
+	BOOST_CHECK(manager.object(0) == nullptr);
+	BOOST_CHECK(manager.object(2) == third);
+	BOOST_CHECK(manager.object(3) == next);
 }
 
 BOOST_AUTO_TEST_CASE(save_and_restore_write_nothing)

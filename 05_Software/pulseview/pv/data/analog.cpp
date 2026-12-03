@@ -32,7 +32,9 @@ namespace data {
 
 Analog::Analog() :
 	SignalData(),
-	samplerate_(1)  // Default is 1 Hz to prevent division-by-zero errors
+	samplerate_(1),  // Default is 1 Hz to prevent division-by-zero errors
+	mq_(nullptr),
+	unit_(nullptr)
 {
 }
 
@@ -89,6 +91,29 @@ uint64_t Analog::max_sample_count() const
 		l = max(l, s->get_sample_count());
 	}
 	return l;
+}
+
+void Analog::set_quantity(const sigrok::Quantity *mq, const sigrok::Unit *unit,
+	const vector<const sigrok::QuantityFlag*> &mq_flags)
+{
+	mq_ = mq;
+	unit_ = unit;
+	mq_flags_ = mq_flags;
+}
+
+const sigrok::Quantity* Analog::quantity() const
+{
+	return mq_;
+}
+
+const sigrok::Unit* Analog::unit() const
+{
+	return unit_;
+}
+
+vector<const sigrok::QuantityFlag*> Analog::quantity_flags() const
+{
+	return mq_flags_;
 }
 
 void Analog::notify_samples_added(shared_ptr<Segment> segment, uint64_t start_sample,

@@ -261,7 +261,7 @@ vector<Row*> Decoder::get_rows()
 
 Row* Decoder::get_row_by_id(size_t id)
 {
-	if (id > rows_.size())
+	if (id >= rows_.size())
 		return nullptr;
 
 	return &(rows_[id]);

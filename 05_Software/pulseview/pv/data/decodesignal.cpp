@@ -665,6 +665,11 @@ void DecodeSignal::get_merged_binary_data_chunks_by_sample(uint32_t segment_id,
 		if ((bc.decoder == dec) && (bc.info->bin_class_id == bin_class_id))
 			bin_class = &bc;
 
+	if (!bin_class) {
+		dest->clear();
+		return;
+	}
+
 	// Determine overall size before copying to resize dest vector only once
 	uint64_t size = 0;
 	uint64_t matches = 0;
@@ -704,6 +709,11 @@ void DecodeSignal::get_merged_binary_data_chunks_by_offset(uint32_t segment_id,
 	for (const DecodeBinaryClass& bc : segment->binary_classes)
 		if ((bc.decoder == dec) && (bc.info->bin_class_id == bin_class_id))
 			bin_class = &bc;
+
+	if (!bin_class) {
+		dest->clear();
+		return;
+	}
 
 	// Determine overall size before copying to resize dest vector only once
 	uint64_t size = 0;
@@ -1824,21 +1834,9 @@ void DecodeSignal::logic_output_callback(srd_proto_data *pdata, void *decode_sig
 		const unsigned int unit_size = last_segment->unit_size();
 		data.resize(unit_size * (1 + pdl->repeat_count));
 
-		if (unit_size == 1)
-			for (unsigned int i = 0; i <= pdl->repeat_count; i++)
-				data.data()[i * unit_size] = *((uint8_t*)pdl->data);
-		else if (unit_size == 2)
-			for (unsigned int i = 0; i <= pdl->repeat_count; i++)
-				data.data()[i * unit_size] = *((uint16_t*)pdl->data);
-		else if (unit_size <= 4)
-			for (unsigned int i = 0; i <= pdl->repeat_count; i++)
-				data.data()[i * unit_size] = *((uint32_t*)pdl->data);
-		else if (unit_size <= 8)
-			for (unsigned int i = 0; i <= pdl->repeat_count; i++)
-				data.data()[i * unit_size] = *((uint64_t*)pdl->data);
-		else
-			for (unsigned int i = 0; i <= pdl->repeat_count; i++)
-				memcpy((void*)&data.data()[i * unit_size], (void*)pdl->data, unit_size);
+		// The state holds one bit per channel, unit_size bytes in all
+		for (unsigned int i = 0; i <= pdl->repeat_count; i++)
+			memcpy((void*)&data.data()[i * unit_size], (void*)pdl->data, unit_size);
 
 		last_segment->append_payload(data.data(), data.size());
 	} else

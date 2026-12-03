@@ -32,3 +32,9 @@
 - The DL16 refuses thresholds above 12.7 V instead of sending the device a wrong value.
 - The DL16 generates PWM with the exact frequency and duty cycle entered.
 - Unplugging a DL16 during a capture stops the capture with an error.
+- Starting PulseView with the log-to-stdout option no longer crashes it.
+- Saved analog channels keep what they measure, such as current, instead of always showing volts.
+- Saving to a file that cannot be written now shows an error instead of reporting success.
+- Decoder logic outputs with more than eight channels show every channel correctly.
+- Exporting the decoder annotation table as CSV no longer adds a comma to the end of each line.
+- Saving selected binary decoder data no longer adds one extra byte.

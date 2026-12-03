@@ -94,6 +94,8 @@ struct fnc_sample : public exprtk::igeneric_function<T>
 MathSignal::MathSignal(pv::Session &session) :
 	SignalBase(nullptr, SignalBase::MathChannel),
 	session_(session),
+	custom_sample_rate_(0),
+	custom_sample_count_(0),
 	use_custom_sample_rate_(false),
 	use_custom_sample_count_(false),
 	expression_(""),

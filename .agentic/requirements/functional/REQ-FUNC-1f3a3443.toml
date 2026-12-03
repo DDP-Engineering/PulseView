@@ -17,7 +17,12 @@ affected_paths = [
     "05_Software/pulseview/pv/views/decoder_binary/QHexView.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/view/qhexview.cpp::QHexViewTest/no_selection_means_all_data",
+    "05_Software/pulseview/test/view/qhexview.cpp::QHexViewTest/selection_end_is_exclusive",
+    "05_Software/pulseview/test/view/qhexview.cpp::QHexViewTest/partly_selected_byte_is_included",
+    "05_Software/pulseview/test/view/qhexview.cpp::QHexViewTest/select_all_covers_all_data",
+]
 
 spec = ""
 
@@ -25,4 +30,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

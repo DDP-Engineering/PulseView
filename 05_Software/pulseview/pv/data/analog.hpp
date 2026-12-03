@@ -32,6 +32,12 @@ using std::deque;
 using std::shared_ptr;
 using std::vector;
 
+namespace sigrok {
+class Quantity;
+class QuantityFlag;
+class Unit;
+}
+
 namespace pv {
 namespace data {
 
@@ -60,6 +66,20 @@ public:
 
 	uint64_t max_sample_count() const;
 
+	/**
+	 * Records what the samples measure, as reported by the device.
+	 */
+	void set_quantity(const sigrok::Quantity *mq, const sigrok::Unit *unit,
+		const vector<const sigrok::QuantityFlag*> &mq_flags);
+
+	/**
+	 * The measured quantity, unit and flags of the samples. Quantity and
+	 * unit are nullptr if the device never reported them.
+	 */
+	const sigrok::Quantity* quantity() const;
+	const sigrok::Unit* unit() const;
+	vector<const sigrok::QuantityFlag*> quantity_flags() const;
+
 	void notify_samples_added(shared_ptr<Segment> segment, uint64_t start_sample,
 		uint64_t end_sample);
 
@@ -79,6 +99,10 @@ private Q_SLOTS:
 private:
 	double samplerate_;
 	deque< shared_ptr<AnalogSegment> > segments_;
+
+	const sigrok::Quantity *mq_;
+	const sigrok::Unit *unit_;
+	vector<const sigrok::QuantityFlag*> mq_flags_;
 };
 
 } // namespace data

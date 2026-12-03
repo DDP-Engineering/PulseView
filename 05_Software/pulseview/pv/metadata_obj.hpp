@@ -21,6 +21,7 @@
 #define PULSEVIEW_PV_METADATA_OBJ_HPP
 
 #include <deque>
+#include <list>
 #include <vector>
 
 #include <QObject>
@@ -94,9 +95,14 @@ class MetadataObjManager : public QObject
 	Q_OBJECT
 
 public:
+	MetadataObjManager();
+
+	/// Ids are unique and never reused; an object keeps its address until
+	/// it is deleted.
 	MetadataObject* create_object(MetadataObjectType obj_type);
 	void delete_object(uint32_t obj_id);
 	MetadataObject* find_object_by_type(MetadataObjectType obj_type);
+	/// Returns the object with this id, or nullptr if there is none.
 	MetadataObject* object(uint32_t obj_id);
 
 	void add_observer(MetadataObjObserverInterface *cb);
@@ -109,7 +115,8 @@ public:
 
 private:
 	vector<MetadataObjObserverInterface*> callbacks_;
-	deque<MetadataObject> objects_;
+	std::list<MetadataObject> objects_;
+	uint32_t next_id_;
 };
 
 

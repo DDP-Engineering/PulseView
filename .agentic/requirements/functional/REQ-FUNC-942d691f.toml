@@ -20,6 +20,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/pulseview/test/metadata_obj.cpp::MetadataObjTest/observers_see_create_change_and_delete",
     "05_Software/pulseview/test/metadata_obj.cpp::MetadataObjTest/removed_observer_is_no_longer_called",
+    "05_Software/pulseview/test/metadata_obj.cpp::MetadataObjTest/ids_stay_unique_and_found_after_delete",
 ]
 
 spec = ""
@@ -28,4 +29,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

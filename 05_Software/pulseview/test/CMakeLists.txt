@@ -106,6 +106,7 @@ set(pulseview_TEST_SOURCES
 	data/signalbase.cpp
 	view/ruler.cpp
 	view/ruler_format.cpp
+	cmdline.cpp
 	demo_session.cpp
 	devices.cpp
 	fixture.cpp
@@ -113,6 +114,7 @@ set(pulseview_TEST_SOURCES
 	logging.cpp
 	metadata_obj.cpp
 	session.cpp
+	storesession.cpp
 	test.cpp
 	util.cpp
 	util_value.cpp
@@ -204,6 +206,8 @@ if(ENABLE_DECODE)
 		${PROJECT_SOURCE_DIR}/pv/widgets/decodergroupbox.cpp
 		${PROJECT_SOURCE_DIR}/pv/widgets/decodermenu.cpp
 		data/decodesignal.cpp
+		view/qhexview.cpp
+		view/tabular_csv.cpp
 	)
 
 	list(APPEND pulseview_TEST_HEADERS
@@ -229,4 +233,11 @@ add_executable(pulseview-test
 )
 
 target_link_libraries(pulseview-test ${PULSEVIEW_LINK_LIBS})
+
+# cmdline.cpp runs the application binary; fixture.cpp also loads the
+# decoders in test/decoders.
+add_dependencies(pulseview-test ${PROJECT_NAME})
+target_compile_definitions(pulseview-test PRIVATE
+	PULSEVIEW_BINARY="$<TARGET_FILE:${PROJECT_NAME}>"
+	TEST_DECODERS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/decoders")
 

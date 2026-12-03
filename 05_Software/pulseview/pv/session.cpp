@@ -1614,6 +1614,15 @@ void Session::feed_in_analog(shared_ptr<sigrok::Analog> analog)
 			shared_ptr<data::Analog> data(base->analog_data());
 			assert(data);
 
+			// Keep what the samples measure so that they can be saved as such.
+			// Packets without a known quantity or unit throw here.
+			try {
+				data->set_quantity(analog->mq(), analog->unit(),
+					analog->mq_flags());
+			} catch (Error& e) {
+				data->set_quantity(nullptr, nullptr, {});
+			}
+
 			// Create a segment, keep it in the maps of channels
 			segment = make_shared<data::AnalogSegment>(
 				*data, data->get_segment_count(), cur_samplerate_);

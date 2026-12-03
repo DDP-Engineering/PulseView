@@ -49,6 +49,15 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Drivers: DSO-3062L and DL16 select a threshold preset only on an exact pair; 1.0 V no longer becomes 0.9 V.
 - Drivers: atk-dl16 refuses thresholds beyond 12.7 V and computes PWM ticks from the exact frequency and duty.
 - Drivers: atk-dl16 ends a capture on a USB read error, keeps timed-out data, drains fully, checks every write.
+- PulseView: `--log-to-stdout` no longer crashes at start and is listed by `--help`.
+- PulseView: saved analog channels keep their measured quantity, unit and flags instead of always volts.
+- PulseView: a save whose file cannot be opened or written reports an error instead of success.
+- PulseView: a math signal's unset custom sample rate and count are saved as 0, not uninitialised values.
+- PulseView: decoder logic outputs with more than 8 channels keep every channel's state.
+- PulseView: metadata object ids are never reused; deleting one no longer shifts or invalidates the others.
+- PulseView: the annotation table's CSV export no longer ends every line with a comma.
+- PulseView: saving selected binary decoder data no longer writes one byte past the selection.
+- PulseView: decoder row and binary-class lookups for an absent row or class no longer read out of bounds.
 
 ### Added - September 2026
 
