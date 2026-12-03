@@ -5,6 +5,9 @@ Installation, usage, architecture, and development documentation for project sof
 `release-notes/` holds the user-facing notes: `unreleased.md` for the work in
 progress, one `<version>.md` per release. Rules: `01_Documentation/Releases.md`.
 
+`known-defects/` lists the defects found in libsigrok, libsigrokdecode and
+PulseView, which of them are fixed, and by which commit.
+
 The governance and research-security notes that used to live here were removed
 in August 2026 - they set out rules for a project that was still deciding what
 it was allowed to do. What actually governs the work now is concrete and lives
