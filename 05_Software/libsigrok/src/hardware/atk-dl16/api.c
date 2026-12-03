@@ -8,6 +8,7 @@
 
 #include <config.h>
 #include <libusb.h>
+#include <math.h>
 #include "protocol.h"
 
 static const uint32_t scanopts[] = {
@@ -60,6 +61,25 @@ static const int32_t trigger_matches[] = {
  * pair carry the same value.
  */
 static double threshold_ranges[ATK_DL16_NUM_THRESHOLDS][2];
+
+/*
+ * A voltage_threshold pair selects a preset only when both values are within
+ * 1 mV of it. std_double_tuple_idx() allows 0.1 V, which in double
+ * arithmetic let 1.0 V land on the 0.9 V preset.
+ */
+static int threshold_preset_idx(GVariant *data)
+{
+	double low, high;
+	unsigned int i;
+
+	g_variant_get(data, "(dd)", &low, &high);
+	for (i = 0; i < ARRAY_SIZE(threshold_ranges); i++)
+		if (fabs(threshold_ranges[i][0] - low) < 0.001
+		    && fabs(threshold_ranges[i][1] - high) < 0.001)
+			return (int)i;
+
+	return -1;
+}
 
 /*
  * Depth limits.
@@ -381,9 +401,13 @@ static int config_set(uint32_t key, GVariant *data,
 			break;
 		case SR_CONF_OUTPUT_FREQUENCY:
 			d = g_variant_get_double(data);
-			if (d <= 0.0 || d > (double)ATK_DL16_PWM_MAX_HZ) {
-				sr_err("PWM frequency must be above 0 and at most "
-					"%" PRIu64 " Hz.",
+			/* NaN fails every comparison, so test for the
+			 * valid range rather than the invalid one. */
+			if (!(d > 0.0 && d <= (double)ATK_DL16_PWM_MAX_HZ
+			    && atk_dl16_pwm_ticks(d) <= (double)UINT32_MAX)) {
+				sr_err("PWM frequency must be from %.4f to %"
+					PRIu64 " Hz.", ATK_DL16_PWM_BASE_HZ
+					/ ((double)UINT32_MAX - 0.5),
 					(uint64_t)ATK_DL16_PWM_MAX_HZ);
 				return SR_ERR_ARG;
 			}
@@ -391,7 +415,7 @@ static int config_set(uint32_t key, GVariant *data,
 			break;
 		case SR_CONF_DUTY_CYCLE:
 			d = g_variant_get_double(data);
-			if (d <= 0.0 || d >= 100.0) {
+			if (!(d > 0.0 && d < 100.0)) {
 				sr_err("PWM duty cycle must be between 0 and 100 "
 					"percent, exclusive.");
 				return SR_ERR_ARG;
@@ -437,11 +461,17 @@ static int config_set(uint32_t key, GVariant *data,
 		devc->capture_ratio = v;
 		break;
 	case SR_CONF_LOGIC_THRESHOLD_CUSTOM:
-		devc->threshold = g_variant_get_double(data);
+		d = g_variant_get_double(data);
+		/* The wire byte holds seven bits of tenths of a volt, so
+		 * the magnitude rounded to tenths may not pass 12.7 V. */
+		if (!(fabs(d) < 12.75)) {
+			sr_err("Threshold %.2f V outside -12.7..12.7 V.", d);
+			return SR_ERR_ARG;
+		}
+		devc->threshold = d;
 		break;
 	case SR_CONF_VOLTAGE_THRESHOLD:
-		idx = std_double_tuple_idx(data,
-			ARRAY_AND_SIZE(threshold_ranges));
+		idx = threshold_preset_idx(data);
 		if (idx < 0)
 			return SR_ERR_ARG;
 		devc->threshold = threshold_ranges[idx][0];

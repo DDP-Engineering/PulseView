@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-DATA-e8cacfab"
+
+title = "Reject DL16 thresholds the wire byte cannot carry"
+
+status = "active"
+
+requirement = """
+If a custom threshold whose magnitude, rounded to tenths of a volt, exceeds 12.7 V is set on an ATK DL16, then the atk-dl16 driver shall reject it with SR_ERR_ARG and keep the previous threshold.
+"""
+
+verification = "Set logic_threshold_custom to 12.7 and -12.7 V and see them accepted (the encoder sends them as 0x7f and 0xff); set 12.75, 13.0 and -13.0 V and expect SR_ERR_ARG with the previous threshold kept. Manual: on a DL16, request 13 V and see it refused in the log, then capture and see the previous threshold byte in the debug log."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_api.c::test_setters",
+    "05_Software/libsigrok/tests/atk_dl16_proto.c::test_threshold_encoding",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The wire byte holds seven bits of tenths; 13.0 V used to wrap to 0.2 V."
+
+created = 2026-12-03
+updated = 2026-12-03

@@ -29,6 +29,7 @@ void usbfake_add_device(uint8_t bus, uint8_t addr, uint16_t vid,
 	uint16_t pid, uint8_t port);
 void usbfake_push_bulk_in(const uint8_t *data, size_t len);
 void usbfake_push_bulk_in_error(int err);
+void usbfake_push_bulk_in_timed_out(const uint8_t *data, size_t len);
 void usbfake_push_control_in(const uint8_t *data, int len);
 unsigned usbfake_out_count(void);
 const struct usbfake_xfer *usbfake_out_get(unsigned i);

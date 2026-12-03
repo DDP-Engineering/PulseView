@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-FUNC-8b9f730a"
+
+title = "Accept only the DSO-3062L sample rate list"
+
+status = "active"
+
+requirement = """
+When a sample rate is set on a DSO-3062L, the hantek-dso3062l driver shall accept only 100 kHz, 200 kHz, 500 kHz, 1 MHz, 2 MHz, 5 MHz, 10 MHz, 20 MHz or 50 MHz and reject any other value with SR_ERR_ARG, keeping the previous rate.
+"""
+
+verification = "Set each listed rate and read it back; set 300 kHz (a rate whose 100 MHz divider is not whole) and 25 MHz (a whole divider that is not listed) and expect SR_ERR_ARG with the previous rate still reported. Manual: capture the 1 kHz compensation output at 1 MHz after a refused 300 kHz request and see a 1000-sample period."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/hantek_dso3062l_api.c::test_set_samplerate",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "A rate outside the list would be programmed as a truncated divider and captured at a different rate than the frontend shows."
+
+created = 2026-12-03
+updated = 2026-12-03

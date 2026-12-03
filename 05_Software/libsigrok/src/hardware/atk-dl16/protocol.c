@@ -89,6 +89,32 @@ SR_PRIV void atk_dl16_deinterleave(const uint8_t *src, uint8_t *dst,
 }
 
 /*
+ * One bulk OUT write. A write the device took only in part is a failure:
+ * the command it received is not the command that was built.
+ */
+static int bulk_write(const struct sr_dev_inst *sdi, uint8_t *buf, int len,
+	const char *what)
+{
+	struct sr_usb_dev_inst *usb = sdi->conn;
+	int ret, transferred;
+
+	transferred = 0;
+	ret = libusb_bulk_transfer(usb->devhdl, ATK_DL16_EP_OUT, buf, len,
+		&transferred, ATK_DL16_USB_TIMEOUT_MS);
+	if (ret < 0) {
+		sr_err("Failed to send %s: %s.", what, libusb_error_name(ret));
+		return SR_ERR;
+	}
+	if (transferred != len) {
+		sr_err("Failed to send %s: sent %d of %d bytes.", what,
+			transferred, len);
+		return SR_ERR;
+	}
+
+	return SR_OK;
+}
+
+/*
  * Build a frame and put it on the bulk OUT endpoint.
  *
  * Acquisition commands must be interleaved and padded to a full block;
@@ -99,13 +125,12 @@ SR_PRIV void atk_dl16_deinterleave(const uint8_t *src, uint8_t *dst,
 SR_PRIV int atk_dl16_send_frame(const struct sr_dev_inst *sdi, uint8_t cmd,
 	const uint8_t *data, size_t datalen, gboolean interleave)
 {
-	struct sr_usb_dev_inst *usb = sdi->conn;
 	uint8_t frame[64], logical[ATK_DL16_BLOCK_SIZE];
 	uint8_t dev[ATK_DL16_BLOCK_SIZE];
-	const uint8_t *out;
+	uint8_t *out;
 	size_t framelen, outlen;
 	uint32_t crc;
-	int ret, transferred;
+	char what[16];
 
 	if (datalen + 8 > sizeof(frame))
 		return SR_ERR_ARG;
@@ -137,14 +162,9 @@ SR_PRIV int atk_dl16_send_frame(const struct sr_dev_inst *sdi, uint8_t cmd,
 		outlen = framelen;
 	}
 
-	ret = libusb_bulk_transfer(usb->devhdl, ATK_DL16_EP_OUT,
-		(unsigned char *)out, (int)outlen, &transferred,
-		ATK_DL16_USB_TIMEOUT_MS);
-	if (ret < 0) {
-		sr_err("Failed to send command 0x%02x: %s.", cmd,
-			libusb_error_name(ret));
+	g_snprintf(what, sizeof(what), "command 0x%02x", cmd);
+	if (bulk_write(sdi, out, (int)outlen, what) != SR_OK)
 		return SR_ERR;
-	}
 
 	sr_spew("Sent 0x%02x (%zu data bytes, %s).", cmd, datalen,
 		interleave ? "interleaved" : "raw");
@@ -166,23 +186,14 @@ SR_PRIV int atk_dl16_send_frame(const struct sr_dev_inst *sdi, uint8_t cmd,
  */
 SR_PRIV int atk_dl16_set_reset(const struct sr_dev_inst *sdi, gboolean active)
 {
-	struct sr_usb_dev_inst *usb = sdi->conn;
 	uint8_t buf[ATK_DL16_MCU_WRITE_LEN];
-	int ret, transferred;
 
 	memset(buf, 0, sizeof(buf));
 	buf[0] = ATK_DL16_FRAME_HEADER;
 	buf[1] = ATK_DL16_CMD_SET_RESET;
 	buf[2] = active ? 1 : 0;
 
-	ret = libusb_bulk_transfer(usb->devhdl, ATK_DL16_EP_OUT, buf,
-		(int)sizeof(buf), &transferred, ATK_DL16_USB_TIMEOUT_MS);
-	if (ret < 0) {
-		sr_err("Failed to set FPGA reset: %s.", libusb_error_name(ret));
-		return SR_ERR;
-	}
-
-	return SR_OK;
+	return bulk_write(sdi, buf, (int)sizeof(buf), "FPGA reset");
 }
 
 static void put_le(uint8_t *p, uint64_t v, int bytes)
@@ -349,24 +360,30 @@ SR_PRIV int atk_dl16_stop(const struct sr_dev_inst *sdi)
  * duty-resolution floor, not a hardware limit.
  */
 SR_PRIV int atk_dl16_pwm(const struct sr_dev_inst *sdi, int index,
-	gboolean enable, uint64_t hz, int duty)
+	gboolean enable, double hz, double duty)
 {
 	uint8_t d[9];
 	uint32_t period, high;
+	double ticks;
 
 	if (!enable) {
 		d[0] = index ? ATK_DL16_PWM1_STOP : ATK_DL16_PWM0_STOP;
 		return atk_dl16_send_frame(sdi, ATK_DL16_CMD_PWM, d, 1, FALSE);
 	}
 
-	if (!hz)
+	/* Both counts come from the unrounded frequency and duty, each
+	 * rounded once to whole ticks; the period must fit its 32 bits. */
+	ticks = atk_dl16_pwm_ticks(hz);
+	if (!(hz > 0) || !(ticks <= (double)UINT32_MAX)) {
+		sr_err("PWM frequency %g Hz has no 32-bit period.", hz);
 		return SR_ERR_ARG;
-	period = (uint32_t)((ATK_DL16_PWM_BASE_HZ + hz / 2) / hz);
+	}
+	period = (uint32_t)ticks;
 	if (!period)
 		period = 1;
-	/* Round, as the vendor does (round(period * duty / 100)); truncating
-	 * here shifts the duty by up to one tick on non-even divisions. */
-	high = (uint32_t)(((uint64_t)period * duty + 50) / 100);
+	if (!(duty >= 0.0 && duty <= 100.0))
+		return SR_ERR_ARG;
+	high = (uint32_t)(period * duty / 100.0 + 0.5);
 
 	d[0] = index ? ATK_DL16_PWM1_START : ATK_DL16_PWM0_START;
 	put_le(&d[1], period, 4);
@@ -388,7 +405,6 @@ SR_PRIV int atk_dl16_pwm_apply(const struct sr_dev_inst *sdi, size_t index)
 {
 	struct dev_context *devc = sdi->priv;
 	const struct atk_dl16_pwm *pwm;
-	int duty;
 
 	if (!devc || index >= ATK_DL16_NUM_PWM)
 		return SR_ERR_ARG;
@@ -402,8 +418,7 @@ SR_PRIV int atk_dl16_pwm_apply(const struct sr_dev_inst *sdi, size_t index)
 	if (atk_dl16_set_reset(sdi, TRUE) != SR_OK)
 		return SR_ERR;
 
-	duty = (int)(pwm->duty + 0.5);
-	return atk_dl16_pwm(sdi, (int)index, TRUE, (uint64_t)pwm->freq, duty);
+	return atk_dl16_pwm(sdi, (int)index, TRUE, pwm->freq, pwm->duty);
 }
 
 static void send_samples(const struct sr_dev_inst *sdi, const uint8_t *data,
@@ -763,7 +778,7 @@ SR_PRIV void atk_dl16_drain(const struct sr_dev_inst *sdi)
 		transferred = 0;
 		ret = libusb_bulk_transfer(usb->devhdl, ATK_DL16_EP_IN,
 			devc->rxbuf, ATK_DL16_READ_CHUNK, &transferred, 50);
-		if (ret < 0)
+		if (ret < 0 && ret != LIBUSB_ERROR_TIMEOUT)
 			break;
 		empty = transferred ? 0 : empty + 1;
 	}
@@ -813,23 +828,30 @@ SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data)
 		got_data = FALSE;
 		fatal = FALSE;
 		for (n = 0; n < ATK_DL16_READS_PER_POLL; n++) {
+			transferred = 0;
 			ret = libusb_bulk_transfer(usb->devhdl, ATK_DL16_EP_IN,
 				devc->rxbuf, ATK_DL16_READ_CHUNK, &transferred,
 				ATK_DL16_BULK_TIMEOUT_MS);
-			if (ret == LIBUSB_ERROR_TIMEOUT || transferred == 0)
-				break;
-			if (ret < 0) {
+			/* An unplug reports no bytes too; it is not an idle
+			 * device. */
+			if (ret < 0 && ret != LIBUSB_ERROR_TIMEOUT) {
 				sr_err("Bulk read failed: %s.",
 					libusb_error_name(ret));
 				fatal = TRUE;
 				break;
 			}
+			/* A timeout may still have delivered whole blocks. */
+			if (transferred == 0)
+				break;
 			got_data = TRUE;
 			devc->empty_polls = 0;
 
 			blocks = (size_t)transferred / ATK_DL16_BLOCK_SIZE;
-			if (!blocks)
+			if (!blocks) {
+				if (ret == LIBUSB_ERROR_TIMEOUT)
+					break;
 				continue;
+			}
 			pc = devc->pcbuf;
 			atk_dl16_deinterleave(devc->rxbuf, pc, blocks);
 			for (i = 0; i < blocks; i++)
@@ -839,8 +861,15 @@ SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data)
 			if (devc->failed)
 				break;
 			/* Short transfer: the device has nothing more ready. */
-			if ((size_t)transferred < ATK_DL16_READ_CHUNK)
+			if ((size_t)transferred < ATK_DL16_READ_CHUNK
+			    || ret == LIBUSB_ERROR_TIMEOUT)
 				break;
+		}
+
+		/* Keep what the earlier reads of this poll delivered. */
+		if (fatal) {
+			flush_samples(sdi);
+			break;
 		}
 
 		if (!got_data) {
@@ -923,7 +952,7 @@ SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data)
 
 		flush_samples(sdi);
 
-		if (fatal || devc->failed)
+		if (devc->failed)
 			break;
 
 		/*

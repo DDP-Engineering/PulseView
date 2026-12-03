@@ -7,10 +7,10 @@ title = "Program the DL16 PWM generators from frequency and duty cycle"
 status = "active"
 
 requirement = """
-While an ATK DL16 device is open, when the enabled state, output frequency of at most 20 MHz or duty cycle between 0 and 100 percent of channel group PWM0 or PWM1 changes, the atk-dl16 driver shall program that generator with a period of 200 MHz divided by the frequency and a high time of the period multiplied by the duty cycle, both rounded to whole ticks.
+While an ATK DL16 device is open, when the enabled state, output frequency of at most 20 MHz or duty cycle between 0 and 100 percent of channel group PWM0 or PWM1 changes, the atk-dl16 driver shall program that generator with a period of 200 MHz divided by the frequency and a high time of that period multiplied by the duty cycle, each computed from the unrounded frequency and duty cycle and then rounded to whole ticks, and reject with SR_ERR_ARG a frequency whose period does not fit in 32 bits of ticks.
 """
 
-verification = "Manual: with a scope on the PWM0 pin, set enabled=1, output_frequency=1000000 and duty_cycle=25 on group PWM0 and measure 1 MHz at 25 percent; repeat on PWM1 at 2 MHz and 50 percent; output_frequency=30000000 is rejected."
+verification = "Manual: with a scope on the PWM0 pin, set enabled=1, output_frequency=1000000 and duty_cycle=25 on group PWM0 and measure 1 MHz at 25 percent; repeat on PWM1 at 2 MHz and 50 percent; output_frequency=30000000 is rejected. On the fake bus, 1 MHz at 33.3 percent sends 200 period and 67 high ticks, and 1000.7 Hz at 50 percent sends 199860 and 99930; 0.05 Hz sends a period of 4000000000 ticks, while 0.04 Hz, a NaN frequency and a NaN duty are refused by the setter and by the encoder."
 
 affected_paths = [
     "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
@@ -32,4 +32,4 @@ priority = "normal"   # low | normal | high
 rationale = ""        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

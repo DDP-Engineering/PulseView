@@ -241,10 +241,25 @@ START_TEST(test_setters)
 		g_variant_new("(dd)", 2.5, 2.5)), SR_OK);
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_VOLTAGE_THRESHOLD,
 		g_variant_new("(dd)", 4.0, 4.0)), SR_ERR_ARG);
-	/* Within 0.1 V of a preset snaps to it (1.0 V becomes 0.9 V). */
+	/* REQ-FUNC-12f1fe0d: 1.0 V no longer snaps to the 0.9 V preset. */
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_VOLTAGE_THRESHOLD,
-		g_variant_new("(dd)", 1.0, 1.0)), SR_OK);
+		g_variant_new("(dd)", 1.0, 1.0)), SR_ERR_ARG);
+	ck_assert(((struct dev_context *)sdi->priv)->threshold == 2.5);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_VOLTAGE_THRESHOLD,
+		g_variant_new("(dd)", 0.9, 0.9)), SR_OK);
 	ck_assert(((struct dev_context *)sdi->priv)->threshold == 0.9);
+	/* REQ-DATA-e8cacfab: the wire byte carries at most 12.7 V. */
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM,
+		g_variant_new_double(12.7)), SR_OK);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM,
+		g_variant_new_double(-12.7)), SR_OK);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM,
+		g_variant_new_double(12.75)), SR_ERR_ARG);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM,
+		g_variant_new_double(13.0)), SR_ERR_ARG);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM,
+		g_variant_new_double(-13.0)), SR_ERR_ARG);
+	ck_assert(((struct dev_context *)sdi->priv)->threshold == -12.7);
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_RLE,
 		g_variant_new_boolean(TRUE)), SR_OK);
 	/* None of this touches the device. */
@@ -284,6 +299,20 @@ START_TEST(test_pwm_config)
 	ck_assert_int_eq(set(sdi, pwm0, SR_CONF_OUTPUT_FREQUENCY,
 		g_variant_new_double(20e6)), SR_OK);
 	ck_assert_uint_eq(le32(usbfake_bulk_out_get(7), 4), 10);
+
+	/* A period beyond 32 bits and NaN are refused before they are
+	 * stored, so a closed device cannot keep them either. */
+	ck_assert_int_eq(set(sdi, pwm0, SR_CONF_OUTPUT_FREQUENCY,
+		g_variant_new_double(0.04)), SR_ERR_ARG);
+	ck_assert_int_eq(set(sdi, pwm0, SR_CONF_OUTPUT_FREQUENCY,
+		g_variant_new_double(NAN)), SR_ERR_ARG);
+	ck_assert_int_eq(set(sdi, pwm0, SR_CONF_DUTY_CYCLE,
+		g_variant_new_double(NAN)), SR_ERR_ARG);
+	ck_assert(((struct dev_context *)sdi->priv)->pwm[0].freq == 20e6);
+	ck_assert_uint_eq(usbfake_bulk_out_count(), 8);
+	ck_assert_int_eq(set(sdi, pwm0, SR_CONF_OUTPUT_FREQUENCY,
+		g_variant_new_double(0.05)), SR_OK);
+	ck_assert_uint_eq(le32(usbfake_bulk_out_get(9), 4), 4000000000u);
 }
 END_TEST
 

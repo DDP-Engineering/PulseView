@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-c4189fac"
+
+title = "End a DL16 acquisition on a failed bulk read"
+
+status = "active"
+
+requirement = """
+If a bulk read during an ATK DL16 acquisition fails with an error other than a timeout, then the atk-dl16 driver shall log the error and end the acquisition.
+"""
+
+verification = "Make the fake bus return LIBUSB_ERROR_NO_DEVICE as the only read, and after a full 64 KiB read in the same poll, and expect the error logged, the acquisition ended and the samples of the earlier read delivered. Manual: unplug a DL16 during a continuous capture and see the capture end with a bulk read error."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_read_error_keeps_earlier_reads",
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_read_error_ends_acquisition",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "An unplugged device used to look like a device with nothing to send."
+
+created = 2026-12-03
+updated = 2026-12-03

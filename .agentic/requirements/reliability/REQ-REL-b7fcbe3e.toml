@@ -1,0 +1,30 @@
+schema = 1
+
+id = "REQ-REL-b7fcbe3e"
+
+title = "Fail a DL16 command on a short USB write"
+
+status = "active"
+
+requirement = """
+If a command bulk write to an ATK DL16 transfers fewer bytes than the command holds, then the atk-dl16 driver shall log the sent and expected byte counts and return SR_ERR.
+"""
+
+verification = "Make the fake bus accept only part of a parameter frame write and of a 0x87 wake write and expect SR_ERR from atk_dl16_send_param and atk_dl16_set_reset; a full write still returns SR_OK."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_proto.c::test_short_write",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "A command the device received only in part must not be reported as sent."
+
+created = 2026-12-03
+updated = 2026-12-03

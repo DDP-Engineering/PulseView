@@ -1,0 +1,32 @@
+schema = 1
+
+id = "REQ-FUNC-12f1fe0d"
+
+title = "Select a logic threshold preset only from an exact pair"
+
+status = "active"
+
+requirement = """
+When voltage_threshold is set on a DSO-3062L or an ATK DL16, the hantek-dso3062l and atk-dl16 drivers shall select the listed preset whose low and high values are both within 1 mV of the requested pair, and reject a pair that matches no preset with SR_ERR_ARG, keeping the previous threshold.
+"""
+
+verification = "On each driver, set two listed presets (1.65 V and 0.9 V on the DSO-3062L, 2.5 V and 0.9 V on the DL16) and read the stored threshold back as that preset; set (1.0, 1.0), which lies 0.1 V from the 0.9 V preset, and expect SR_ERR_ARG with the previous threshold unchanged."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/hantek-dso3062l/api.c",
+    "05_Software/libsigrok/src/hardware/atk-dl16/api.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/hantek_dso3062l_api.c::test_set_trigger_and_threshold",
+    "05_Software/libsigrok/tests/atk_dl16_api.c::test_setters",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "A near-miss pair used to snap silently to a neighbouring preset, so the comparator ran at a level nobody asked for."
+
+created = 2026-12-03
+updated = 2026-12-03

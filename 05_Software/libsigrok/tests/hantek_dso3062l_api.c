@@ -273,7 +273,18 @@ END_TEST
 /* REQ-FUNC-7dc7e00c: what the samplerate setter accepts today. */
 START_TEST(test_set_samplerate)
 {
+	static const uint64_t listed[] = {
+		SR_KHZ(100), SR_KHZ(200), SR_KHZ(500), SR_MHZ(1), SR_MHZ(2),
+		SR_MHZ(5), SR_MHZ(10), SR_MHZ(20), SR_MHZ(50),
+	};
 	struct sr_dev_inst *sdi = open_one();
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(listed); i++) {
+		ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
+			g_variant_new_uint64(listed[i])), SR_OK);
+		ck_assert_uint_eq(get_u64(sdi, SR_CONF_SAMPLERATE), listed[i]);
+	}
 
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
 		g_variant_new_uint64(SR_MHZ(50))), SR_OK);
@@ -282,13 +293,18 @@ START_TEST(test_set_samplerate)
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
 		g_variant_new_uint64(0)), SR_ERR_ARG);
 	ck_assert_uint_eq(get_u64(sdi, SR_CONF_SAMPLERATE), SR_MHZ(50));
-	/* Not in the list, yet accepted: 100 MHz and any rate the divider
-	 * truncates (300 kHz programs 332 ticks, i.e. 300.3 kHz). */
+	/* REQ-FUNC-8b9f730a: only the listed rates. 300 kHz would truncate
+	 * to 300.3 kHz; 25 MHz and 100 MHz divide exactly but are unlisted. */
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
-		g_variant_new_uint64(SR_MHZ(100))), SR_OK);
+		g_variant_new_uint64(SR_KHZ(300))), SR_ERR_ARG);
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
-		g_variant_new_uint64(SR_KHZ(300))), SR_OK);
-	ck_assert_uint_eq(get_u64(sdi, SR_CONF_SAMPLERATE), SR_KHZ(300));
+		g_variant_new_uint64(SR_MHZ(25))), SR_ERR_ARG);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
+		g_variant_new_uint64(SR_MHZ(100))), SR_ERR_ARG);
+	ck_assert_uint_eq(get_u64(sdi, SR_CONF_SAMPLERATE), SR_MHZ(50));
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_SAMPLERATE,
+		g_variant_new_uint64(SR_KHZ(100))), SR_OK);
+	ck_assert_uint_eq(get_u64(sdi, SR_CONF_SAMPLERATE), SR_KHZ(100));
 }
 END_TEST
 
@@ -375,10 +391,15 @@ START_TEST(test_set_trigger_and_threshold)
 	g_variant_unref(v);
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_VOLTAGE_THRESHOLD,
 		g_variant_new("(dd)", 5.0, 5.0)), SR_ERR_ARG);
-	/* A pair within 0.1 V of a preset snaps to it: 1.0 - 0.9 rounds
-	 * below 0.1 in double arithmetic, so 1.0 V becomes 0.9 V. */
+	/* REQ-FUNC-12f1fe0d: 1.0 V is 0.1 V from the 0.9 V preset and no
+	 * longer snaps to it; the previous threshold stays. */
 	ck_assert_int_eq(set(sdi, NULL, SR_CONF_VOLTAGE_THRESHOLD,
-		g_variant_new("(dd)", 1.0, 1.0)), SR_OK);
+		g_variant_new("(dd)", 1.0, 1.0)), SR_ERR_ARG);
+	v = get(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM);
+	ck_assert(g_variant_get_double(v) == 1.65);
+	g_variant_unref(v);
+	ck_assert_int_eq(set(sdi, NULL, SR_CONF_VOLTAGE_THRESHOLD,
+		g_variant_new("(dd)", 0.9, 0.9)), SR_OK);
 	v = get(sdi, NULL, SR_CONF_LOGIC_THRESHOLD_CUSTOM);
 	ck_assert(g_variant_get_double(v) == 0.9);
 	g_variant_unref(v);

@@ -13,6 +13,7 @@
 
 #include <config.h>
 #include <libusb.h>
+#include <math.h>
 #include "protocol.h"
 
 static const uint32_t scanopts[] = {
@@ -124,6 +125,25 @@ static const uint64_t samplerates[] = {
 	SR_MHZ(20),
 	SR_MHZ(50),
 };
+
+/*
+ * A voltage_threshold pair selects a preset only when both values are within
+ * 1 mV of it. std_double_tuple_idx() allows 0.1 V, which in double
+ * arithmetic let 1.0 V land on the 0.9 V preset.
+ */
+static int threshold_preset_idx(GVariant *data)
+{
+	double low, high;
+	unsigned int i;
+
+	g_variant_get(data, "(dd)", &low, &high);
+	for (i = 0; i < ARRAY_SIZE(threshold_ranges); i++)
+		if (fabs(threshold_ranges[i][0] - low) < 0.001
+		    && fabs(threshold_ranges[i][1] - high) < 0.001)
+			return (int)i;
+
+	return -1;
+}
 
 #define DSO3062L_DEFAULT_SAMPLERATE	SR_KHZ(200)
 #define DSO3062L_DEFAULT_LIMIT_SAMPLES	10240
@@ -504,13 +524,12 @@ static int config_set(uint32_t key, GVariant *data,
 	case SR_CONF_SAMPLERATE:
 		rate = g_variant_get_uint64(data);
 		/*
-		 * Reject rather than silently round. The divider is integral,
-		 * so an unrepresentable rate would otherwise be accepted and
-		 * then quietly captured at a different one - and every
-		 * timing the frontend displays would be wrong.
+		 * Only the listed rates. The divider is integral, so another
+		 * rate would be captured at a truncated one and every timing
+		 * the frontend displays would be wrong; an exact but unlisted
+		 * divider has not been checked against a real signal.
 		 */
-		if (hantek_dso3062l_ticks_for_rate(rate) == 0
-		    && rate != DSO3062L_LOGIC_BASE_CLOCK_HZ) {
+		if (std_u64_idx(data, ARRAY_AND_SIZE(samplerates)) < 0) {
 			sr_err("Unsupported sample rate %" PRIu64 " Hz.", rate);
 			return SR_ERR_ARG;
 		}
@@ -558,7 +577,7 @@ static int config_set(uint32_t key, GVariant *data,
 		devc->continuous = g_variant_get_boolean(data);
 		break;
 	case SR_CONF_VOLTAGE_THRESHOLD:
-		idx = std_double_tuple_idx(data, ARRAY_AND_SIZE(threshold_ranges));
+		idx = threshold_preset_idx(data);
 		if (idx < 0)
 			return SR_ERR_ARG;
 		devc->logic_threshold = threshold_ranges[idx][0];

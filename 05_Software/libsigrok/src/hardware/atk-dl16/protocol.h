@@ -180,6 +180,15 @@
  */
 #define ATK_DL16_PWM_MAX_HZ		SR_MHZ(20)
 
+/*
+ * PWM period in 200 MHz ticks, rounded, before the cast to its 32-bit field.
+ * Below about 0.0466 Hz it no longer fits.
+ */
+static inline double atk_dl16_pwm_ticks(double hz)
+{
+	return ATK_DL16_PWM_BASE_HZ / hz + 0.5;
+}
+
 struct atk_dl16_pwm {
 	gboolean enabled;
 	double freq;
@@ -276,7 +285,7 @@ SR_PRIV int atk_dl16_stop(const struct sr_dev_inst *sdi);
 SR_PRIV void atk_dl16_drain(const struct sr_dev_inst *sdi);
 SR_PRIV int atk_dl16_pwm_apply(const struct sr_dev_inst *sdi, size_t index);
 SR_PRIV int atk_dl16_pwm(const struct sr_dev_inst *sdi, int index,
-	gboolean enable, uint64_t hz, int duty);
+	gboolean enable, double hz, double duty);
 
 SR_PRIV void atk_dl16_parse_trigger(const struct sr_dev_inst *sdi);
 SR_PRIV int atk_dl16_receive_data(int fd, int revents, void *cb_data);

@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-DATA-478375c3"
+
+title = "Decode the blocks of a timed-out DL16 bulk read"
+
+status = "active"
+
+requirement = """
+When a bulk read during an ATK DL16 acquisition times out after receiving one or more whole 2048-byte blocks, the atk-dl16 driver shall decode those blocks like those of a completed read.
+"""
+
+verification = "Make the fake bus return a timeout with sixteen whole blocks of channel data transferred and expect all sixteen channels' samples in the session output; a timeout with nothing transferred still counts as an empty poll, so a capture ends only after four of them."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_short_capture",
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_timed_out_read_is_decoded",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The data already received is part of the capture; dropping it truncates the record."
+
+created = 2026-12-03
+updated = 2026-12-03

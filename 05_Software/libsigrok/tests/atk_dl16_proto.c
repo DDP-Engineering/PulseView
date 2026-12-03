@@ -5,6 +5,7 @@
  */
 
 #include <config.h>
+#include <math.h>
 #include <string.h>
 #include "../src/hardware/atk-dl16/protocol.h"
 #include "internal.h"
@@ -152,13 +153,13 @@ START_TEST(test_param_frame)
 END_TEST
 
 /* REQ-DATA-dc104bf8: tenths of a volt, sign in bit 7, seven bits of
- * magnitude - so 12.8 V and up wrap around. */
+ * magnitude; config_set refuses anything beyond 12.7 V. */
 START_TEST(test_threshold_encoding)
 {
 	static const double volts[] = { 1.6, 1.2, 0.6, 1.25, -1.25, -0.04,
-		12.7, 13.0 };
+		12.7, -12.7 };
 	static const uint8_t code[] = { 0x10, 0x0c, 0x06, 0x0d, 0x8d, 0x00,
-		0x7f, 0x02 };
+		0x7f, 0xff };
 	uint8_t logical[ATK_DL16_BLOCK_SIZE];
 	unsigned i;
 
@@ -232,6 +233,14 @@ START_TEST(test_stop_frame)
 }
 END_TEST
 
+static uint32_t pwm_word(unsigned n, int at)
+{
+	const uint8_t *d = usbfake_bulk_out_get(n)->data->data;
+
+	return d[at] | (d[at + 1] << 8) | (d[at + 2] << 16)
+		| ((uint32_t)d[at + 3] << 24);
+}
+
 /* REQ-FUNC-d3dc4e70: period = 200 MHz / f, high = period * duty / 100,
  * both rounded; disable is a one-byte stop code. */
 START_TEST(test_pwm_frames)
@@ -252,24 +261,38 @@ START_TEST(test_pwm_frames)
 	ck_assert_int_eq(atk_dl16_pwm(sdi, 1, FALSE, 0, 0), SR_OK);
 	ck_assert_int_eq(atk_dl16_pwm(sdi, 1, TRUE, SR_MHZ(3), 50), SR_OK);
 	ck_assert_int_eq(atk_dl16_pwm(sdi, 0, TRUE, 0, 50), SR_ERR_ARG);
+	/* The period field holds 32 bits: 0.05 Hz (4e9 ticks) fits, which the
+	 * old whole-Hz arithmetic refused; 0.04 Hz (5e9 ticks) does not. */
+	ck_assert_int_eq(atk_dl16_pwm(sdi, 0, TRUE, 0.05, 50), SR_OK);
+	ck_assert_uint_eq(pwm_word(3, 4), 4000000000u);
+	ck_assert_uint_eq(pwm_word(3, 8), 2000000000u);
+	ck_assert_int_eq(atk_dl16_pwm(sdi, 0, TRUE, 0.04, 50), SR_ERR_ARG);
+	ck_assert_int_eq(atk_dl16_pwm(sdi, 0, TRUE, NAN, 50), SR_ERR_ARG);
+	ck_assert_int_eq(atk_dl16_pwm(sdi, 0, TRUE, SR_MHZ(1), NAN), SR_ERR_ARG);
 	srtest_assert_bulk(0, ATK_DL16_EP_OUT, on0, sizeof(on0));
 	srtest_assert_bulk(1, ATK_DL16_EP_OUT, off1, sizeof(off1));
 	srtest_assert_bulk(2, ATK_DL16_EP_OUT, on1, sizeof(on1));
-	ck_assert_uint_eq(usbfake_bulk_out_count(), 3);
+	ck_assert_uint_eq(usbfake_bulk_out_count(), 4);
 }
 END_TEST
 
-static uint32_t pwm_word(unsigned n, int at)
+/* REQ-REL-b7fcbe3e: a command the device took only in part is an error,
+ * for interleaved frames and for the raw MCU write alike. */
+START_TEST(test_short_write)
 {
-	const uint8_t *d = usbfake_bulk_out_get(n)->data->data;
-
-	return d[at] | (d[at + 1] << 8) | (d[at + 2] << 16)
-		| ((uint32_t)d[at + 3] << 24);
+	ck_assert_int_eq(atk_dl16_send_param(sdi), SR_OK);
+	ck_assert_int_eq(atk_dl16_set_reset(sdi, TRUE), SR_OK);
+	usbfake_short_write = TRUE;
+	logcap_start(SR_LOG_ERR);
+	ck_assert_int_eq(atk_dl16_send_param(sdi), SR_ERR);
+	ck_assert_int_eq(atk_dl16_set_reset(sdi, TRUE), SR_ERR);
+	ck_assert(logcap_contains("sent 2047 of 2048 bytes"));
+	ck_assert(logcap_contains("sent 511 of 512 bytes"));
 }
+END_TEST
 
-/* Stored until open; when applied, wake the FPGA first. The duty is
- * rounded to a whole percent and the frequency truncated to whole Hz
- * before the tick arithmetic. */
+/* Stored until open; when applied, wake the FPGA first. REQ-FUNC-d3dc4e70:
+ * ticks come from the unrounded frequency and duty. */
 START_TEST(test_pwm_apply)
 {
 	sdi->status = SR_ST_INACTIVE;
@@ -285,13 +308,13 @@ START_TEST(test_pwm_apply)
 	ck_assert_uint_eq(usbfake_bulk_out_count(), 2);
 	ck_assert_uint_eq(usbfake_bulk_out_get(0)->data->data[1], 0x87);
 	ck_assert_uint_eq(pwm_word(1, 4), 200);
-	ck_assert_uint_eq(pwm_word(1, 8), 66);
+	ck_assert_uint_eq(pwm_word(1, 8), 67);
 
 	devc.pwm[0].freq = 1000.7;
 	devc.pwm[0].duty = 50.0;
 	atk_dl16_pwm_apply(sdi, 0);
-	ck_assert_uint_eq(pwm_word(3, 4), 200000);
-	ck_assert_uint_eq(pwm_word(3, 8), 100000);
+	ck_assert_uint_eq(pwm_word(3, 4), 199860);
+	ck_assert_uint_eq(pwm_word(3, 8), 99930);
 
 	devc.pwm[0].enabled = FALSE;
 	atk_dl16_pwm_apply(sdi, 0);
@@ -319,6 +342,7 @@ Suite *suite_atk_dl16_proto(void)
 	tcase_add_test(tc, test_stop_frame);
 	tcase_add_test(tc, test_pwm_frames);
 	tcase_add_test(tc, test_pwm_apply);
+	tcase_add_test(tc, test_short_write);
 	suite_add_tcase(s, tc);
 
 	return s;

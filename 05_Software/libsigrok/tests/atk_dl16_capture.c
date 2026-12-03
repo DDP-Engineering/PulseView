@@ -287,16 +287,69 @@ START_TEST(test_no_data_timeout)
 }
 END_TEST
 
-/* A bulk read error reports no bytes, so the loop treats it like a
- * timeout: an empty poll, not a fatal error. */
-START_TEST(test_read_error_is_empty_poll)
+/* REQ-REL-c4189fac: a read error other than a timeout (here an unplug)
+ * ends the acquisition at once; it is not an empty poll. */
+START_TEST(test_read_error_ends_acquisition)
 {
 	usbfake_push_bulk_in_error(LIBUSB_ERROR_NO_DEVICE);
 	logcap_start(SR_LOG_ERR);
 	poll_n(1);
-	ck_assert_int_eq(devc.state, ATK_DL16_ACQ_READ);
-	ck_assert_int_eq(devc.empty_polls, 1);
-	ck_assert(!logcap_contains("Bulk read failed"));
+	ck_assert_int_eq(devc.state, ATK_DL16_ACQ_DONE);
+	ck_assert_int_eq(devc.empty_polls, 0);
+	ck_assert(logcap_contains("Bulk read failed: LIBUSB_ERROR_NO_DEVICE."));
+}
+END_TEST
+
+/* REQ-REL-c4189fac: samples from reads earlier in the same poll reach the
+ * session before a read error ends it. One full 64 KiB read keeps the
+ * loop reading; the next read fails. */
+START_TEST(test_read_error_keeps_earlier_reads)
+{
+	uint8_t *buf = g_malloc0(ATK_DL16_READ_CHUNK);
+	uint8_t p[2 + 2] = { 0 };
+	unsigned k;
+
+	devc.limit_samples = 32;
+	push_ack(ATK_DL16_ACK_OK);
+	push_trigpos(0, 4, 0);
+	for (k = 0; k < 32; k++) {
+		p[0] = (uint8_t)(k % 16);
+		srtest_dl16_block(buf + k * ATK_DL16_BLOCK_SIZE,
+			ATK_DL16_ORDER_DATA, p, sizeof(p));
+	}
+	usbfake_push_bulk_in(buf, ATK_DL16_READ_CHUNK);
+	g_free(buf);
+	usbfake_push_bulk_in_error(LIBUSB_ERROR_NO_DEVICE);
+	poll_n(3);
+	ck_assert_int_eq(devc.state, ATK_DL16_ACQ_DONE);
+	ck_assert_uint_eq(feedcap.logic->len / 2, 32);
+}
+END_TEST
+
+/* REQ-DATA-478375c3: whole blocks that arrived before a read timed out
+ * are decoded like those of a completed read. */
+START_TEST(test_timed_out_read_is_decoded)
+{
+	uint8_t *buf = g_malloc0(16 * ATK_DL16_BLOCK_SIZE);
+	uint8_t p[2 + 2] = { 0 };
+	unsigned s;
+	int ch;
+
+	push_ack(ATK_DL16_ACK_OK);
+	push_trigpos(0, 2, 0);
+	for (ch = 0; ch < 16; ch++) {
+		p[0] = (uint8_t)ch;
+		p[2] = ch < 8 ? 1u << ch : 0;
+		p[3] = ch < 8 ? 0 : 1u << (ch - 8);
+		srtest_dl16_block(buf + ch * ATK_DL16_BLOCK_SIZE,
+			ATK_DL16_ORDER_DATA, p, sizeof(p));
+	}
+	usbfake_push_bulk_in_timed_out(buf, 16 * ATK_DL16_BLOCK_SIZE);
+	g_free(buf);
+	poll_n(3);
+	ck_assert_uint_eq(feedcap.logic->len / 2, 16);
+	for (s = 0; s < 16; s++)
+		ck_assert_uint_eq(sample(s), 1u << s);
 }
 END_TEST
 
@@ -323,14 +376,28 @@ START_TEST(test_arm_sequence)
 }
 END_TEST
 
-/* The drain stops at its first read timeout; data queued behind a
- * timeout survives it. */
-START_TEST(test_drain_stops_at_timeout)
+/* REQ-REL-d03d892b: a timeout is an empty read, so data queued behind
+ * one is drained; three empty reads in a row end the drain. */
+START_TEST(test_drain_waits_for_three_empty_reads)
 {
 	uint8_t blk[ATK_DL16_BLOCK_SIZE] = { 0 };
 
 	usbfake_push_bulk_in(blk, sizeof(blk));
 	usbfake_push_bulk_in_error(LIBUSB_ERROR_TIMEOUT);
+	usbfake_push_bulk_in(blk, sizeof(blk));
+	atk_dl16_drain(sdi);
+	ck_assert_uint_eq(usbfake_bulk_in_pending(), 0);
+	ck_assert_uint_eq(usbfake_bulk_in_calls, 6);
+}
+END_TEST
+
+/* REQ-REL-d03d892b: any other read error stops the drain. */
+START_TEST(test_drain_stops_on_read_error)
+{
+	uint8_t blk[ATK_DL16_BLOCK_SIZE] = { 0 };
+
+	usbfake_push_bulk_in(blk, sizeof(blk));
+	usbfake_push_bulk_in_error(LIBUSB_ERROR_IO);
 	usbfake_push_bulk_in(blk, sizeof(blk));
 	atk_dl16_drain(sdi);
 	ck_assert_uint_eq(usbfake_bulk_in_calls, 2);
@@ -357,9 +424,12 @@ Suite *suite_atk_dl16_capture(void)
 	tcase_add_test(tc, test_stream_mode_frames);
 	tcase_add_test(tc, test_end_without_data);
 	tcase_add_test(tc, test_no_data_timeout);
-	tcase_add_test(tc, test_read_error_is_empty_poll);
+	tcase_add_test(tc, test_read_error_ends_acquisition);
+	tcase_add_test(tc, test_read_error_keeps_earlier_reads);
+	tcase_add_test(tc, test_timed_out_read_is_decoded);
 	tcase_add_test(tc, test_arm_sequence);
-	tcase_add_test(tc, test_drain_stops_at_timeout);
+	tcase_add_test(tc, test_drain_waits_for_three_empty_reads);
+	tcase_add_test(tc, test_drain_stops_on_read_error);
 	suite_add_tcase(s, tc);
 
 	return s;

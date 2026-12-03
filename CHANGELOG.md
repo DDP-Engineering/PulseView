@@ -45,6 +45,10 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Decoders: spdif decodes without a samplerate again instead of stopping with an AttributeError.
 - PulseView: a paused decoder no longer freezes the program when its decode restarts.
 - libirmp: `irmp_instance_lock(inst, 0)` returns 0 when it takes the lock, as its header documents.
+- Drivers: hantek-dso3062l accepts only its nine listed sample rates; 300 kHz and 100 MHz are refused.
+- Drivers: DSO-3062L and DL16 select a threshold preset only on an exact pair; 1.0 V no longer becomes 0.9 V.
+- Drivers: atk-dl16 refuses thresholds beyond 12.7 V and computes PWM ticks from the exact frequency and duty.
+- Drivers: atk-dl16 ends a capture on a USB read error, keeps timed-out data, drains fully, checks every write.
 
 ### Added - September 2026
 

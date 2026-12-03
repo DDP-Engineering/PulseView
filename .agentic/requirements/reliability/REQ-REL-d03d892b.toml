@@ -1,0 +1,31 @@
+schema = 1
+
+id = "REQ-REL-d03d892b"
+
+title = "Drain the DL16 IN endpoint until it stays empty"
+
+status = "active"
+
+requirement = """
+When the atk-dl16 driver drains the DL16 IN endpoint, it shall keep reading until three consecutive reads return no data, counting a read timeout as no data, or until a read fails with another error or 4096 reads have been made.
+"""
+
+verification = "With the fake bus returning data, then a timeout, then data, then three timeouts, expect six reads; with a LIBUSB_ERROR_IO read expect the drain to stop at that read. Manual: run a buffered 100000-sample capture right after interrupting a continuous one and see it complete with the full count."
+
+affected_paths = [
+    "05_Software/libsigrok/src/hardware/atk-dl16/protocol.c",
+]
+
+linked_tests = [
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_drain_waits_for_three_empty_reads",
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_drain_stops_on_read_error",
+]
+
+
+spec = ""
+
+priority = "normal"   # low | normal | high
+rationale = "The device pauses between bursts, so one empty read does not mean the backlog is gone; leftovers end the next capture early."
+
+created = 2026-12-03
+updated = 2026-12-03

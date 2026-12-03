@@ -27,3 +27,8 @@
 - Eight decoders say that they need a sample rate instead of stopping with an internal error.
 - The S/PDIF decoder works on captures without a sample rate.
 - Changing a paused decoder's options or capturing again no longer freezes PulseView.
+- The DSO-3062L refuses a sample rate it cannot capture exactly instead of using a nearby one.
+- A logic threshold that matches no preset is refused instead of moving to the nearest preset.
+- The DL16 refuses thresholds above 12.7 V instead of sending the device a wrong value.
+- The DL16 generates PWM with the exact frequency and duty cycle entered.
+- Unplugging a DL16 during a capture stops the capture with an error.

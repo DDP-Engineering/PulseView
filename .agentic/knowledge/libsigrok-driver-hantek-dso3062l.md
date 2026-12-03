@@ -22,10 +22,12 @@ Paths below are relative to `05_Software/libsigrok/` unless they start with
   facts: `04_HardwareDocu/Hantek_DSO3062L/Protocol_Reference.md`
   (authoritative); `Command_Catalogue.md` is the discovery record and is
   partly superseded.
-- Focused tests: driver presence only (`02_Tools/build/verify_linux_stage.sh`,
-  `02_Tools/test/appimage_runtime_smoke.sh`,
-  `02_Tools/test/arm64_appimage_runtime_smoke.sh`); behavior is bench-verified
-  (commit subjects such as `ca1a7d1`, `96c16d7`, `8a680d5`).
+- Focused tests: `05_Software/libsigrok/tests/hantek_dso3062l_*.c` against
+  the fake USB bus (`tests/usb_fake.c`, run by
+  `02_Tools/test/libsigrok_unit_test.sh`) check the bytes and the option
+  handling; driver presence in `02_Tools/build/verify_linux_stage.sh` and the
+  AppImage smokes; device behavior is bench-verified (commit subjects such as
+  `ca1a7d1`, `96c16d7`, `8a680d5`).
 - Look-alikes elsewhere: upstream `hantek-dso` and `hantek-6xxx` (different
   command sets) -> `libsigrok-drivers-scope-direct`; USB helpers ->
   `libsigrok-transport-comm`; the other first-party driver ->
@@ -57,9 +59,9 @@ used, and no calibration, flash or EEPROM write is ever sent.
 
 | Key | Access | Values | Default |
 |---|---|---|---|
-| SAMPLERATE | GET/SET/LIST | 100k, 200k, 500k, 1M, 2M, 5M, 10M, 20M, 50M | 200 kHz |
+| SAMPLERATE | GET/SET/LIST | 100k, 200k, 500k, 1M, 2M, 5M, 10M, 20M, 50M; any other rate is SR_ERR_ARG | 200 kHz |
 | LIMIT_SAMPLES (record depth) | GET/SET/LIST | 10240 .. 16000000 | 10240 |
-| VOLTAGE_THRESHOLD | GET/SET/LIST | 0.4, 0.6, 0.9, 1.2, 1.4, 1.65, 2.0, 2.5, 3.0 V | 1.4 V |
+| VOLTAGE_THRESHOLD | GET/SET/LIST | 0.4, 0.6, 0.9, 1.2, 1.4, 1.65, 2.0, 2.5, 3.0 V; a pair more than 1 mV from every preset is SR_ERR_ARG | 1.4 V |
 | LOGIC_THRESHOLD_CUSTOM | GET/SET | volts, clamped to +/-6 V when sent | — |
 | TRIGGER_SOURCE | GET/SET/LIST | CH1, CH2, EXT | CH1 |
 | TRIGGER_SLOPE | GET/SET/LIST | r, f | r |
@@ -102,10 +104,10 @@ used, and no calibration, flash or EEPROM write is ever sent.
   readable ring; a miss re-arms up to three times; infeasible depth/rate pairs
   are refused at start; the arm is steered into a window computed from the
   monotonic clock (`protocol.c:1310-1324`, `1561-1609`, `1669-1715`,
-  `1769-1787`; `api.c:675-688`).
+  `1769-1787`; `api.c:694-707`).
 - Roll sequence: roll on, configure, start, 0x04, then cursor reads behind the
-  live pointer; stop sends roll off (`protocol.c:1415-1550`; `api.c:705-737`,
-  `765-767`).
+  live pointer; stop sends roll off (`protocol.c:1415-1550`; `api.c:724-756`,
+  `784-786`).
 - Calibration is read-only: DC offset DAC = word0 + 128 x (word1 - word0) / 255
   and 0 V = count 128; without calibration a per-range table is used
   (`protocol.c:111-180`, `832-855`; commit `8a680d5`).
@@ -132,6 +134,7 @@ used, and no calibration, flash or EEPROM write is ever sent.
 - `REQ-FUNC-89ee1d64` — scan by 04b5:3062 with CH1/CH2 and D0-D15.
 - `REQ-REL-4406c8a6` — open fails when the instrument does not answer.
 - `REQ-FUNC-7dc7e00c` — nine sample rates as a 100 MHz divider.
+- `REQ-FUNC-8b9f730a` — any other sample rate refused.
 - `REQ-DATA-c80b016d` — record depth 10240 to 16000000.
 - `REQ-REL-496a6fbf` — infeasible depth/rate pairs refused before arming.
 - `REQ-DATA-13a6df9b` — deep records captured contiguously.
@@ -141,6 +144,7 @@ used, and no calibration, flash or EEPROM write is ever sent.
 - `REQ-REL-7ebab736` — forced trigger when none occurs.
 - `REQ-FUNC-a27b129e` — continuous roll streaming.
 - `REQ-FUNC-8d29b60d` — logic capture against the threshold.
+- `REQ-FUNC-12f1fe0d` — threshold presets selected only by an exact pair (shared with atk-dl16).
 - `REQ-FUNC-bd1d63df` — software logic pattern trigger marker.
 - `REQ-REL-dbdc159f` — roll mode left on stop.
 - Trigger HF reject filter (no req; not bench-measured).

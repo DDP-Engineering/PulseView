@@ -19,6 +19,7 @@ struct in_item {
 	int err;
 	GByteArray *data;
 	size_t off;
+	gboolean timed_out;
 };
 
 int usbfake_open_result;
@@ -119,6 +120,13 @@ void usbfake_push_bulk_in_error(int err)
 	push(&bulk_in, err, NULL, 0);
 }
 
+/* Delivers the data, then reports LIBUSB_ERROR_TIMEOUT for that read. */
+void usbfake_push_bulk_in_timed_out(const uint8_t *data, size_t len)
+{
+	push(&bulk_in, 0, data, len);
+	((struct in_item *)g_queue_peek_tail(&bulk_in))->timed_out = TRUE;
+}
+
 /* A negative length queues that libusb error instead of a reply. */
 void usbfake_push_control_in(const uint8_t *data, int len)
 {
@@ -205,6 +213,7 @@ static int serve(GQueue *q, uint8_t *data, size_t len, size_t *served)
 	struct in_item *it;
 	size_t n;
 	int err;
+	gboolean timed_out;
 
 	*served = 0;
 	it = g_queue_peek_head(q);
@@ -218,11 +227,12 @@ static int serve(GQueue *q, uint8_t *data, size_t len, size_t *served)
 	n = MIN(len, it->data->len - it->off);
 	memcpy(data, it->data->data + it->off, n);
 	it->off += n;
+	timed_out = it->timed_out;
 	if (it->off >= it->data->len)
 		item_free(g_queue_pop_head(q));
 	*served = n;
 
-	return 0;
+	return timed_out ? LIBUSB_ERROR_TIMEOUT : 0;
 }
 
 int LIBUSB_CALL libusb_control_transfer(libusb_device_handle *dev_handle,
