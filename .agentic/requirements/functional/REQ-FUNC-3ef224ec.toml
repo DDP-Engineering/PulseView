@@ -19,6 +19,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/libsigrok/tests/demo_session.c::test_run_to_limit",
     "05_Software/libsigrok/tests/demo_session.c::test_transforms",
+    "05_Software/libsigrok/tests/core_internal.c::test_transform_free_unlinks",
 ]
 
 
@@ -28,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = ""        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

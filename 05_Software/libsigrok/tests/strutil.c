@@ -611,6 +611,40 @@ START_TEST(test_calc_power_of_two)
 }
 END_TEST
 
+/* Size strings: a fraction scales with the suffix after it. */
+START_TEST(test_sizestring)
+{
+	static const struct {
+		const char *text;
+		uint64_t size;
+	} good[] = {
+		{ "3k", 3000 },
+		{ "3 K", 3000 },
+		{ "15M", 15000000 },
+		{ "1.5k", 1500 },
+		{ "2.5M", 2500000 },
+		{ "1.5 kHz", 1500 },
+		{ "0.25G", 250000000 },
+		{ "10Hz", 10 },
+		{ "1.5", 1 },
+	};
+	static const char *bad[] = { "x", "1.5x", "3q" };
+	uint64_t size;
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(good); i++) {
+		size = 0;
+		ck_assert_msg(sr_parse_sizestring(good[i].text, &size) == SR_OK,
+			"%s", good[i].text);
+		ck_assert_msg(size == good[i].size, "%s: %" PRIu64,
+			good[i].text, size);
+	}
+	for (i = 0; i < ARRAY_SIZE(bad); i++)
+		ck_assert_msg(sr_parse_sizestring(bad[i], &size) != SR_OK,
+			"%s", bad[i]);
+}
+END_TEST
+
 Suite *suite_strutil(void)
 {
 	Suite *s;
@@ -640,6 +674,10 @@ Suite *suite_strutil(void)
 
 	tc = tcase_create("calc");
 	tcase_add_test(tc, test_calc_power_of_two);
+	suite_add_tcase(s, tc);
+
+	tc = tcase_create("sr_parse_sizestring");
+	tcase_add_test(tc, test_sizestring);
 	suite_add_tcase(s, tc);
 
 	return s;

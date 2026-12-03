@@ -984,6 +984,7 @@ SR_PRIV int sr_scpi_get_block(struct sr_scpi_dev_inst *scpi,
 	char buf[10];
 	long llen;
 	long datalen;
+	long i;
 	gint64 timeout;
 
 	*scpi_response = NULL;
@@ -1037,7 +1038,7 @@ SR_PRIV int sr_scpi_get_block(struct sr_scpi_dev_inst *scpi,
 	}
 	buf[0] = response->str[1];
 	buf[1] = '\0';
-	ret = sr_atol(buf, &llen);
+	ret = g_ascii_isdigit(buf[0]) ? sr_atol(buf, &llen) : SR_ERR_DATA;
 	/*
 	 * The form "#0..." is legal, and does not mean "empty response",
 	 * but means that the number of data bytes is not known (or was
@@ -1075,10 +1076,19 @@ SR_PRIV int sr_scpi_get_block(struct sr_scpi_dev_inst *scpi,
 		}
 	}
 
+	/*
+	 * The length is decimal digits only. sr_atol() alone would also take
+	 * a sign or blanks, and a negative length would reach the resize
+	 * below. A zero length is a valid, empty block.
+	 */
 	memcpy(buf, &response->str[2], llen);
 	buf[llen] = '\0';
-	ret = sr_atol(buf, &datalen);
-	if ((ret != SR_OK) || (datalen == 0)) {
+	for (i = 0; i < llen; i++) {
+		if (!g_ascii_isdigit(buf[i]))
+			break;
+	}
+	ret = (i == llen) ? sr_atol(buf, &datalen) : SR_ERR_DATA;
+	if (ret != SR_OK) {
 		g_mutex_unlock(&scpi->scpi_mutex);
 		g_string_free(response, TRUE);
 		return ret;
@@ -1321,8 +1331,13 @@ SR_PRIV int sr_scpi_cmd(const struct sr_dev_inst *sdi,
 		g_free(scpi->actual_channel_name);
 		scpi->actual_channel_name = g_strdup(channel_name);
 		ret = scpi_send(scpi, channel_cmd, channel_name);
-		if (ret != SR_OK)
+		if (ret != SR_OK) {
+			/* Not selected: send the selection again next time. */
+			g_free(scpi->actual_channel_name);
+			scpi->actual_channel_name = NULL;
+			g_mutex_unlock(&scpi->scpi_mutex);
 			return ret;
+		}
 	}
 
 	va_start(args, command);
@@ -1366,8 +1381,13 @@ SR_PRIV int sr_scpi_cmd_resp(const struct sr_dev_inst *sdi,
 		g_free(scpi->actual_channel_name);
 		scpi->actual_channel_name = g_strdup(channel_name);
 		ret = scpi_send(scpi, channel_cmd, channel_name);
-		if (ret != SR_OK)
+		if (ret != SR_OK) {
+			/* Not selected: send the selection again next time. */
+			g_free(scpi->actual_channel_name);
+			scpi->actual_channel_name = NULL;
+			g_mutex_unlock(&scpi->scpi_mutex);
 			return ret;
+		}
 	}
 
 	va_start(args, command);

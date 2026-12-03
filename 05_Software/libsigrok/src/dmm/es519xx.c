@@ -176,6 +176,11 @@ static int parse_range(uint8_t b, float *floatval, struct es519xx_info *info)
 	}
 
 	if (info->is_vbar) {
+		/* VBAR has two current ranges only. */
+		if ((info->is_micro || info->is_milli) && idx > 1) {
+			sr_dbg("Invalid VBAR range index: %d.", idx);
+			return SR_ERR;
+		}
 		if (info->is_micro)
 			exponent = (const int[]){-1,  0}[idx];
 		else if (info->is_milli)

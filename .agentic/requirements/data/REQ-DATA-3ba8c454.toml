@@ -19,6 +19,8 @@ affected_paths = [
 linked_tests = [
     "05_Software/libsigrok/tests/atk_dl16_capture.c::test_transpose",
     "05_Software/libsigrok/tests/atk_dl16_api.c::test_buffered_session",
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_disabled_channel_silent",
+    "05_Software/libsigrok/tests/atk_dl16_capture.c::test_disabled_channel_ignored",
 ]
 
 
@@ -28,4 +30,4 @@ priority = "normal"   # low | normal | high
 rationale = ""        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

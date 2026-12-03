@@ -262,10 +262,15 @@ static void cleanup(struct sr_input *in)
 	g_free(in->priv);
 	in->priv = NULL;
 
-	g_variant_unref(options[0].def);
-	g_variant_unref(options[1].def);
-	g_variant_unref(options[2].def);
+	/* get_options() builds the defaults again when next needed. */
+	if (options[0].def) {
+		g_variant_unref(options[0].def);
+		g_variant_unref(options[1].def);
+		g_variant_unref(options[2].def);
+		options[0].def = options[1].def = options[2].def = NULL;
+	}
 	g_slist_free_full(options[2].values, (GDestroyNotify)g_variant_unref);
+	options[2].values = NULL;
 }
 
 static int reset(struct sr_input *in)

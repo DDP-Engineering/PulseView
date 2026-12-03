@@ -19,6 +19,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/libsigrok/tests/input_formats.c::test_raw_analog",
     "05_Software/libsigrok/tests/input_formats.c::test_input_options",
+    "05_Software/libsigrok/tests/input_formats.c::test_raw_analog_twice",
 ]
 
 
@@ -28,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = ""        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

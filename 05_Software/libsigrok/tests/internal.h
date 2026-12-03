@@ -105,5 +105,6 @@ Suite *suite_atk_dl16_proto(void);
 Suite *suite_atk_dl16_capture(void);
 Suite *suite_atk_dl16_api(void);
 Suite *suite_core_internal(void);
+Suite *suite_meter_parsers(void);
 
 #endif

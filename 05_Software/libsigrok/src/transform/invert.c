@@ -40,7 +40,7 @@ static int receive(const struct sr_transform *t,
 	switch (packet_in->type) {
 	case SR_DF_LOGIC:
 		logic = packet_in->payload;
-		for (i = 0; i <= logic->length - logic->unitsize; i += logic->unitsize) {
+		for (i = 0; i + logic->unitsize <= logic->length; i += logic->unitsize) {
 			for (j = 0; j < logic->unitsize; j++) {
 				/* For now invert every bit in every byte. */
 				b = (uint8_t *)logic->data + i + logic->unitsize - 1 - j;

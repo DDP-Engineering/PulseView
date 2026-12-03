@@ -350,8 +350,9 @@ SR_PRIV int hantek_dso3062l_set_htrigger_length(const struct sr_dev_inst *sdi,
 		a = DSO3062L_RING_LIMIT - buflen;
 		b = DSO3062L_RING_LIMIT;
 	} else {
+		/* Same split as the read path: post is what pre leaves. */
 		pre = (uint32_t)(position * (uint64_t)buflen / 100);
-		post = (uint32_t)((100 - position) * (uint64_t)buflen / 100);
+		post = buflen - pre;
 		a = (pre > DSO3062L_RING_LIMIT) ? 0 : DSO3062L_RING_LIMIT - pre;
 		b = (post > DSO3062L_RING_LIMIT) ? 0 : DSO3062L_RING_LIMIT - post;
 	}

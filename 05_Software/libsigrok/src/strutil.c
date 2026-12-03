@@ -1200,7 +1200,7 @@ SR_API int sr_parse_sizestring(const char *sizestring, uint64_t *size)
 	uint64_t multiplier;
 	int done;
 	double frac_part;
-	char *s;
+	char *s, *end;
 
 	*size = strtoull(sizestring, &s, 10);
 	multiplier = 0;
@@ -1211,8 +1211,12 @@ SR_API int sr_parse_sizestring(const char *sizestring, uint64_t *size)
 		case ' ':
 			break;
 		case '.':
-			frac_part = g_ascii_strtod(s, &s);
-			break;
+			/* Resume right after the fraction, at its suffix. */
+			frac_part = g_ascii_strtod(s, &end);
+			if (end == s)
+				done = TRUE;
+			s = end;
+			continue;
 		case 'k':
 		case 'K':
 			multiplier = SR_KHZ(1);

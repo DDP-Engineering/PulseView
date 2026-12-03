@@ -49,6 +49,18 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Drivers: DSO-3062L and DL16 select a threshold preset only on an exact pair; 1.0 V no longer becomes 0.9 V.
 - Drivers: atk-dl16 refuses thresholds beyond 12.7 V and computes PWM ticks from the exact frequency and duty.
 - Drivers: atk-dl16 ends a capture on a USB read error, keeps timed-out data, drains fully, checks every write.
+- libsigrok: libserialport ports get the parity asked for; `8e1` programmed odd parity and `7o1` even.
+- libsigrok: copying a logic packet reads only its bytes; copying a META packet no longer crashes.
+- libsigrok: a freed transform leaves its session, so later packets no longer reach freed memory.
+- libsigrok: SCPI commands release their lock after a failed channel select instead of deadlocking the next.
+- libsigrok: an empty SCPI block is returned empty, not as NULL; a signed or blank block length is refused.
+- libsigrok: a second WAV export or raw analog import no longer uses the freed option defaults of the first.
+- libsigrok: bits, hex and OLS outputs and the invert transform skip a packet shorter than one sample.
+- libsigrok: VCD export without a samplerate counts time in samples instead of dividing by zero.
+- libsigrok: `sr_parse_sizestring("1.5k")` gives 1500, not 1; with no channel enabled there is no next one.
+- Drivers: brymen-bm85x refuses a payload shorter than its flags; es519xx refuses a VBAR range above 1.
+- Drivers: atk-dl16 forwards the enabled channels when a disabled channel delivers no data.
+- Drivers: hantek-dso3062l programs the post-trigger length its read path assumes (33 %: 6861, not 6860).
 
 ### Added - September 2026
 

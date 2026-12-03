@@ -37,11 +37,15 @@ static void capture_analog(const struct sr_datafeed_analog *analog)
 
 	ch = analog->meaning->channels->data;
 	ck_assert(ch->index >= 0 && ch->index < 2);
-	values = g_malloc(analog->num_samples * sizeof(float));
-	ck_assert_int_eq(sr_analog_to_float(analog, values), SR_OK);
-	for (i = 0; i < analog->num_samples; i++)
-		g_array_append_val(feedcap.analog[ch->index], values[i]);
-	g_free(values);
+	/* An empty packet has nothing to convert (and g_malloc(0) is NULL). */
+	if (analog->num_samples) {
+		values = g_malloc(analog->num_samples * sizeof(float));
+		ck_assert_int_eq(sr_analog_to_float(analog, values), SR_OK);
+		for (i = 0; i < analog->num_samples; i++)
+			g_array_append_val(feedcap.analog[ch->index],
+				values[i]);
+		g_free(values);
+	}
 	feedcap.analog_packets++;
 	feedcap.analog_digits = analog->spec->spec_digits;
 	feedcap.analog_mq = analog->meaning->mq;

@@ -124,6 +124,65 @@ START_TEST(test_transpose)
 }
 END_TEST
 
+/* The diagonal, without data for channel `skip`. */
+static void push_diagonal_except(int skip)
+{
+	uint8_t bits[2];
+	int ch;
+
+	for (ch = 0; ch < 16; ch++) {
+		if (ch == skip)
+			continue;
+		bits[0] = ch < 8 ? 1u << ch : 0;
+		bits[1] = ch < 8 ? 0 : 1u << (ch - 8);
+		push_data(ch, bits, 2);
+	}
+}
+
+static void disable_channel(int index)
+{
+	struct sr_channel *ch = g_slist_nth_data(sdi->channels, index);
+
+	ch->enabled = FALSE;
+}
+
+/*
+ * REQ-DATA-3ba8c454: a disabled channel that delivers no data does not
+ * hold back the enabled ones; its bit stays clear.
+ */
+START_TEST(test_disabled_channel_silent)
+{
+	unsigned s;
+
+	disable_channel(3);
+	push_ack(ATK_DL16_ACK_OK);
+	push_trigpos(0, 2, 0);
+	push_diagonal_except(3);
+	poll_n(19);
+	ck_assert_uint_eq(feedcap.logic->len, 32);
+	for (s = 0; s < 16; s++)
+		ck_assert_uint_eq(sample(s), s == 3 ? 0 : 1u << s);
+	ck_assert_int_eq(devc.state, ATK_DL16_ACQ_DONE);
+}
+END_TEST
+
+/* Data the device sends for a disabled channel is not forwarded. */
+START_TEST(test_disabled_channel_ignored)
+{
+	unsigned s;
+
+	disable_channel(0);
+	push_ack(ATK_DL16_ACK_OK);
+	push_trigpos(0, 2, 0);
+	push_diagonal();
+	poll_n(19);
+	ck_assert_uint_eq(feedcap.logic->len, 32);
+	for (s = 0; s < 16; s++)
+		ck_assert_uint_eq(sample(s), s == 0 ? 0 : 1u << s);
+	ck_assert_int_eq(devc.state, ATK_DL16_ACQ_DONE);
+}
+END_TEST
+
 /* REQ-DATA-f6ea6d41: never more than the limit in buffered mode. */
 START_TEST(test_limit_clamps)
 {
@@ -415,6 +474,8 @@ Suite *suite_atk_dl16_capture(void)
 	tc = tcase_create("capture");
 	tcase_add_checked_fixture(tc, setup, teardown);
 	tcase_add_test(tc, test_transpose);
+	tcase_add_test(tc, test_disabled_channel_silent);
+	tcase_add_test(tc, test_disabled_channel_ignored);
 	tcase_add_test(tc, test_limit_clamps);
 	tcase_add_test(tc, test_limit_without_count);
 	tcase_add_test(tc, test_short_capture);

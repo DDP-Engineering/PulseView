@@ -519,7 +519,8 @@ SR_PRIV int serial_read_nonblocking(struct sr_serial_dev_inst *serial,
  * @param serial Previously initialized serial port structure.
  * @param[in] baudrate The baudrate to set.
  * @param[in] bits The number of data bits to use (5, 6, 7 or 8).
- * @param[in] parity The parity setting to use (0 = none, 1 = even, 2 = odd).
+ * @param[in] parity The parity setting to use (SP_PARITY_NONE,
+ *                   SP_PARITY_ODD or SP_PARITY_EVEN).
  * @param[in] stopbits The number of stop bits to use (1 or 2).
  * @param[in] flowcontrol The flow control settings to use (0 = none,
  *                        1 = RTS/CTS, 2 = XON/XOFF).

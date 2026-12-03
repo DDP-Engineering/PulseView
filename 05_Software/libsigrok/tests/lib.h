@@ -44,6 +44,9 @@ GArray *srtest_get_enabled_logic_channels(const struct sr_dev_inst *sdi);
 struct sr_config *srtest_config_new(uint32_t key, GVariant *data);
 void srtest_config_free(struct sr_config *src);
 
+uint8_t *srtest_guarded_alloc(size_t len);
+void srtest_guarded_free(uint8_t *p, size_t len);
+
 Suite *suite_core(void);
 Suite *suite_driver_all(void);
 Suite *suite_input_all(void);

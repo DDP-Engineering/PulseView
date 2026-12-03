@@ -21,6 +21,7 @@ linked_tests = [
     "05_Software/libsigrok/tests/hantek_dso3062l_capture.c::test_read_deep_record",
     "05_Software/libsigrok/tests/hantek_dso3062l_capture.c::test_read_short_stream",
     "05_Software/libsigrok/tests/hantek_dso3062l_session.c::test_one_shot_session",
+    "05_Software/libsigrok/tests/hantek_dso3062l_capture.c::test_read_matches_htrigger_length",
 ]
 
 
@@ -30,4 +31,4 @@ priority = "normal"   # low | normal | high
 rationale = ""        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

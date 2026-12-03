@@ -17,12 +17,19 @@
  * along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
 
+/* MAP_ANONYMOUS, for srtest_guarded_alloc(). */
+#define _DEFAULT_SOURCE
+
 #include <config.h>
 #include <stdio.h>
 #include <string.h>
 #include <glib.h>
 #include <glib/gstdio.h>
 #include <check.h>
+#ifdef HAVE_SYS_MMAN_H
+#include <sys/mman.h>
+#include <unistd.h>
+#endif
 #include <libsigrok/libsigrok.h>
 #include "lib.h"
 
@@ -178,4 +185,49 @@ void srtest_config_free(struct sr_config *src)
 {
 	g_variant_unref(src->data);
 	g_free(src);
+}
+
+#ifdef HAVE_SYS_MMAN_H
+static size_t guarded_span(size_t len, size_t *page)
+{
+	*page = (size_t)sysconf(_SC_PAGESIZE);
+
+	return (len + *page - 1) / *page * *page;
+}
+#endif
+
+/*
+ * `len` writable bytes that end right at an inaccessible page, so a read or
+ * write past them faults at once instead of going unnoticed. Without mmap
+ * they come from the heap and the guard is lost.
+ */
+uint8_t *srtest_guarded_alloc(size_t len)
+{
+#ifdef HAVE_SYS_MMAN_H
+	size_t page, span;
+	uint8_t *base;
+
+	span = guarded_span(len, &page);
+	base = mmap(NULL, span + page, PROT_READ | PROT_WRITE,
+		MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	ck_assert(base != MAP_FAILED);
+	ck_assert_int_eq(mprotect(base + span, page, PROT_NONE), 0);
+
+	return base + span - len;
+#else
+	return g_malloc0(len ? len : 1);
+#endif
+}
+
+void srtest_guarded_free(uint8_t *p, size_t len)
+{
+#ifdef HAVE_SYS_MMAN_H
+	size_t page, span;
+
+	span = guarded_span(len, &page);
+	munmap(p + len - span, span + page);
+#else
+	(void)len;
+	g_free(p);
+#endif
 }

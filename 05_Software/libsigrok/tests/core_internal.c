@@ -11,6 +11,9 @@
 #include <libsigrok/libsigrok.h>
 #include "libsigrok-internal.h"
 #include "scpi.h"
+#ifdef HAVE_HW_HAMEG_HMO
+#include "../src/hardware/hameg-hmo/protocol.h"
+#endif
 #include "internal.h"
 #include "lib.h"
 
@@ -226,6 +229,57 @@ START_TEST(test_serialcomm)
 }
 END_TEST
 
+#ifdef HAVE_LIBSERIALPORT
+/*
+ * The test program links with --wrap=sp_set_config, so the libserialport
+ * backend's final call lands here. The port is never touched; only the
+ * configuration libsigrok built is inspected.
+ */
+enum sp_return __wrap_sp_set_config(struct sp_port *port,
+	const struct sp_port_config *config);
+
+static enum sp_parity wrapped_parity;
+
+enum sp_return __wrap_sp_set_config(struct sp_port *port,
+	const struct sp_port_config *config)
+{
+	(void)port;
+	ck_assert_int_eq(sp_get_config_parity(config, &wrapped_parity), SP_OK);
+
+	return SP_OK;
+}
+
+/* The parity letter reaches libserialport as that parity. */
+START_TEST(test_serial_parity_libsp)
+{
+	static const struct {
+		const char *paramstr;
+		enum sp_parity parity;
+	} cases[] = {
+		{ "9600/8n1", SP_PARITY_NONE },
+		{ "9600/8e1", SP_PARITY_EVEN },
+		{ "2400/7o1", SP_PARITY_ODD },
+		{ "19200/7e1", SP_PARITY_EVEN },
+	};
+	struct sr_serial_dev_inst serial;
+	unsigned i;
+
+	memset(&serial, 0, sizeof(serial));
+	serial.port = "fake";
+	serial.lib_funcs = ser_lib_funcs_libsp;
+	/* Only checked for NULL: the wrapped sp_set_config ignores it. */
+	serial.sp_data = (struct sp_port *)&serial;
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		wrapped_parity = SP_PARITY_INVALID;
+		ck_assert_int_eq(serial_set_paramstr(&serial, cases[i].paramstr),
+			SR_OK);
+		ck_assert_msg(wrapped_parity == cases[i].parity, "%s: %d",
+			cases[i].paramstr, wrapped_parity);
+	}
+}
+END_TEST
+#endif
+
 static int failing_init(struct sr_transform *t, GHashTable *options)
 {
 	(void)t;
@@ -255,18 +309,107 @@ START_TEST(test_failed_transform_init)
 }
 END_TEST
 
+/* A freed transform leaves the session; later packets pass unchanged. */
+START_TEST(test_transform_free_unlinks)
+{
+	const uint8_t bytes[] = { 0x0f };
+	struct sr_datafeed_packet packet;
+	struct sr_datafeed_logic logic;
+	const struct sr_transform *t;
+	struct sr_session *session;
+	struct sr_dev_inst sdi;
+
+	memset(&sdi, 0, sizeof(sdi));
+	session = srtest_session_for(&sdi);
+	t = sr_transform_new(sr_transform_find("invert"), NULL, &sdi);
+	ck_assert_ptr_nonnull(t);
+	ck_assert_uint_eq(g_slist_length(session->transforms), 1);
+	ck_assert_int_eq(sr_transform_free(t), SR_OK);
+	ck_assert_ptr_null(session->transforms);
+
+	logic.length = sizeof(bytes);
+	logic.unitsize = 1;
+	logic.data = (void *)bytes;
+	packet.type = SR_DF_LOGIC;
+	packet.payload = &logic;
+	ck_assert_int_eq(sr_session_send(&sdi, &packet), SR_OK);
+	ck_assert_uint_eq(feedcap.logic->len, 1);
+	ck_assert_uint_eq(feedcap.logic->data[0], 0x0f);
+	srtest_session_free(session);
+}
+END_TEST
+
+/* invert leaves a logic packet shorter than one sample alone. */
+START_TEST(test_invert_short_packet)
+{
+	struct sr_datafeed_packet packet, *out;
+	struct sr_datafeed_logic logic;
+	const struct sr_transform *t;
+	struct sr_session *session;
+	struct sr_dev_inst sdi;
+	uint8_t *data;
+
+	memset(&sdi, 0, sizeof(sdi));
+	session = srtest_session_for(&sdi);
+	t = sr_transform_new(sr_transform_find("invert"), NULL, &sdi);
+	ck_assert_ptr_nonnull(t);
+	data = srtest_guarded_alloc(2);
+	data[0] = 0x00;
+	data[1] = 0x5a;
+	logic.length = 1;
+	logic.unitsize = 2;
+	logic.data = data + 1;
+	packet.type = SR_DF_LOGIC;
+	packet.payload = &logic;
+	ck_assert_int_eq(t->module->receive(t, &packet, &out), SR_OK);
+	ck_assert_ptr_eq(out, &packet);
+	ck_assert_uint_eq(data[1], 0x5a);
+	/* A whole sample is still inverted. */
+	logic.data = data;
+	logic.length = 2;
+	ck_assert_int_eq(t->module->receive(t, &packet, &out), SR_OK);
+	ck_assert(data[0] == 0xff && data[1] == 0xa5);
+	srtest_guarded_free(data, 2);
+	sr_transform_free(t);
+	srtest_session_free(session);
+}
+END_TEST
+
+/* With no channel enabled there is no next enabled channel. */
+START_TEST(test_next_enabled_channel)
+{
+	struct sr_dev_inst *sdi = srtest_usb_sdi_new(NULL, 0, 3);
+	struct sr_channel *ch0, *ch1, *ch2;
+
+	ch0 = g_slist_nth_data(sdi->channels, 0);
+	ch1 = g_slist_nth_data(sdi->channels, 1);
+	ch2 = g_slist_nth_data(sdi->channels, 2);
+	ch0->enabled = FALSE;
+	ck_assert_ptr_eq(sr_next_enabled_channel(sdi, NULL), ch1);
+	/* Wraps around past the end. */
+	ch1->enabled = FALSE;
+	ck_assert_ptr_eq(sr_next_enabled_channel(sdi, ch2), ch2);
+	ch2->enabled = FALSE;
+	ck_assert_ptr_null(sr_next_enabled_channel(sdi, NULL));
+	ck_assert_ptr_null(sr_next_enabled_channel(sdi, ch0));
+}
+END_TEST
+
 /* A SCPI transport that answers every query with the next scripted reply,
  * handed out a few bytes per read to exercise reassembly. */
 struct fake_scpi {
 	const char *reply;
 	size_t off;
 	GString *sent;
+	const char *fail_prefix;	/* sending a command with it fails */
 };
 
 static int fs_send(void *priv, const char *cmd)
 {
 	struct fake_scpi *f = priv;
 
+	if (f->fail_prefix && g_str_has_prefix(cmd, f->fail_prefix))
+		return SR_ERR;
 	g_string_append(f->sent, cmd);
 
 	return SR_OK;
@@ -368,6 +511,127 @@ START_TEST(test_scpi_block)
 }
 END_TEST
 
+/* A zero-length block is an empty result, not a missing one. */
+START_TEST(test_scpi_empty_block)
+{
+	struct fake_scpi f = { 0 };
+	struct sr_scpi_dev_inst *scpi = fake_scpi_new(&f);
+	GByteArray *b = NULL;
+
+	f.reply = "#10\n";
+	ck_assert_int_eq(sr_scpi_get_block(scpi, NULL, &b), SR_OK);
+	ck_assert_ptr_nonnull(b);
+	ck_assert_uint_eq(b->len, 0);
+	g_byte_array_free(b, TRUE);
+}
+END_TEST
+
+/* Block length digits are digits only: no sign, no blank. */
+START_TEST(test_scpi_block_length_digits)
+{
+	static const char *bad[] = {
+		"#2-1abc", "#3-10abcdefghij", "#2+5hello", "#2 5hello",
+	};
+	struct fake_scpi f = { 0 };
+	struct sr_scpi_dev_inst *scpi = fake_scpi_new(&f);
+	GByteArray *b;
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(bad); i++) {
+		b = NULL;
+		f.reply = bad[i];
+		ck_assert_msg(sr_scpi_get_block(scpi, NULL, &b) == SR_ERR_DATA,
+			"%s", bad[i]);
+		ck_assert_ptr_null(b);
+		/* The lock is free again for the next exchange. */
+		ck_assert(g_mutex_trylock(&scpi->scpi_mutex));
+		g_mutex_unlock(&scpi->scpi_mutex);
+	}
+}
+END_TEST
+
+enum { FAKE_CMD_SELECT = 1, FAKE_CMD_SET, FAKE_CMD_GET };
+
+static const struct scpi_command fake_cmds[] = {
+	{ FAKE_CMD_SELECT, "SEL %s" },
+	{ FAKE_CMD_SET, "SET %d" },
+	{ FAKE_CMD_GET, "GET?" },
+	ALL_ZERO
+};
+
+static void assert_scpi_unlocked(struct sr_scpi_dev_inst *scpi)
+{
+	ck_assert(g_mutex_trylock(&scpi->scpi_mutex));
+	g_mutex_unlock(&scpi->scpi_mutex);
+}
+
+/* A failed channel select releases the lock and is retried next time. */
+START_TEST(test_scpi_failed_select_unlocks)
+{
+	struct fake_scpi f = { 0 };
+	struct sr_scpi_dev_inst *scpi = fake_scpi_new(&f);
+	struct sr_dev_inst sdi;
+	GVariant *v = NULL;
+
+	memset(&sdi, 0, sizeof(sdi));
+	sdi.conn = scpi;
+	f.reply = "7\n";
+	f.fail_prefix = "SEL";
+
+	ck_assert_int_ne(sr_scpi_cmd(&sdi, fake_cmds, FAKE_CMD_SELECT, "CH1",
+		FAKE_CMD_SET, 5), SR_OK);
+	assert_scpi_unlocked(scpi);
+	ck_assert_int_ne(sr_scpi_cmd_resp(&sdi, fake_cmds, FAKE_CMD_SELECT,
+		"CH2", &v, G_VARIANT_TYPE_INT32, FAKE_CMD_GET), SR_OK);
+	assert_scpi_unlocked(scpi);
+	ck_assert_ptr_null(v);
+
+	/* The selection that never reached the device is sent again. */
+	f.fail_prefix = NULL;
+	ck_assert_int_eq(sr_scpi_cmd(&sdi, fake_cmds, FAKE_CMD_SELECT, "CH2",
+		FAKE_CMD_SET, 5), SR_OK);
+	ck_assert_str_eq(f.sent->str, "SEL CH2\nSET 5\n");
+}
+END_TEST
+
+#ifdef HAVE_HW_HAMEG_HMO
+/* An empty analog block from a Hameg HMO gives an empty packet, no crash. */
+START_TEST(test_hmo_empty_block)
+{
+	struct analog_channel_state analog;
+	struct scope_state state;
+	struct dev_context devc;
+	struct fake_scpi f = { 0 };
+	struct sr_session *session;
+	struct sr_dev_inst sdi;
+	struct sr_channel *ch;
+
+	memset(&analog, 0, sizeof(analog));
+	analog.probe_unit = 'V';
+	memset(&state, 0, sizeof(state));
+	state.analog_channels = &analog;
+	memset(&devc, 0, sizeof(devc));
+	memset(&sdi, 0, sizeof(sdi));
+	ch = sr_channel_new(&sdi, 0, SR_CHANNEL_ANALOG, TRUE, "CH1");
+	devc.model_state = &state;
+	devc.enabled_channels = g_slist_append(NULL, ch);
+	devc.current_channel = devc.enabled_channels;
+	devc.frame_limit = 1;
+	sdi.priv = &devc;
+	sdi.conn = fake_scpi_new(&f);
+	session = srtest_session_for(&sdi);
+	f.reply = "#10\n";
+
+	ck_assert(hmo_receive_data(-1, G_IO_IN, &sdi));
+	ck_assert_uint_eq(feedcap_count(SR_DF_ANALOG), 1);
+	ck_assert_uint_eq(feedcap.analog[0]->len, 0);
+	ck_assert_uint_eq(feedcap_count(SR_DF_FRAME_END), 1);
+	srtest_session_free(session);
+	g_slist_free(devc.enabled_channels);
+}
+END_TEST
+#endif
+
 Suite *suite_core_internal(void)
 {
 	Suite *s;
@@ -385,6 +649,18 @@ Suite *suite_core_internal(void)
 	tcase_add_test(tc, test_failed_transform_init);
 	tcase_add_test(tc, test_scpi_idn);
 	tcase_add_test(tc, test_scpi_block);
+	tcase_add_test(tc, test_scpi_empty_block);
+	tcase_add_test(tc, test_scpi_block_length_digits);
+	tcase_add_test(tc, test_scpi_failed_select_unlocks);
+#ifdef HAVE_HW_HAMEG_HMO
+	tcase_add_test(tc, test_hmo_empty_block);
+#endif
+	tcase_add_test(tc, test_transform_free_unlinks);
+	tcase_add_test(tc, test_invert_short_packet);
+	tcase_add_test(tc, test_next_enabled_channel);
+#ifdef HAVE_LIBSERIALPORT
+	tcase_add_test(tc, test_serial_parity_libsp);
+#endif
 	suite_add_tcase(s, tc);
 
 	return s;

@@ -274,6 +274,10 @@ static int dev_acquisition_start(const struct sr_dev_inst *sdi)
 
 	devc->cur_channel = sr_next_enabled_channel(sdi, NULL);
 	devc->cur_conf = sr_next_enabled_channel(sdi, NULL);
+	if (!devc->cur_channel) {
+		sr_err("No channel is enabled.");
+		return SR_ERR_ARG;
+	}
 	devc->cur_sample = 1;
 	devc->cur_mq[0] = -1;
 	if (devc->profile->nb_channels > 2)
