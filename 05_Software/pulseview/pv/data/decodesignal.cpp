@@ -62,7 +62,8 @@ DecodeSignal::DecodeSignal(pv::Session &session) :
 	srd_session_(nullptr),
 	logic_mux_data_invalid_(false),
 	stack_config_changed_(true),
-	current_segment_id_(0)
+	current_segment_id_(0),
+	decode_paused_(false)
 {
 	connect(&session_, SIGNAL(capture_state_changed(int)),
 		this, SLOT(on_capture_state_changed(int)));
@@ -251,13 +252,16 @@ void DecodeSignal::begin_decode()
 void DecodeSignal::stop_decode_threads()
 {
 	// Each flag is set under the lock its worker waits on, so the worker
-	// cannot miss it between its check and its wait
+	// cannot miss it between its check and its wait. The decode worker
+	// waits for input or, while paused, for resume.
 	if (decode_thread_.joinable()) {
 		{
 			lock_guard<mutex> input_wait_lock(input_mutex_);
+			lock_guard<mutex> pause_wait_lock(decode_pause_mutex_);
 			decode_interrupt_ = true;
 		}
 		decode_input_cond_.notify_one();
+		decode_pause_cond_.notify_one();
 		decode_thread_.join();
 	}
 
@@ -273,20 +277,22 @@ void DecodeSignal::stop_decode_threads()
 
 void DecodeSignal::pause_decode()
 {
+	lock_guard<mutex> pause_lock(decode_pause_mutex_);
 	decode_paused_ = true;
 }
 
 void DecodeSignal::resume_decode()
 {
-	// Manual unlocking is done before notifying, to avoid waking up the
-	// waiting thread only to block again (see notify_one for details)
-	decode_pause_mutex_.unlock();
+	{
+		lock_guard<mutex> pause_lock(decode_pause_mutex_);
+		decode_paused_ = false;
+	}
 	decode_pause_cond_.notify_one();
-	decode_paused_ = false;
 }
 
 bool DecodeSignal::is_paused() const
 {
+	lock_guard<mutex> pause_lock(decode_pause_mutex_);
 	return decode_paused_;
 }
 
@@ -1344,9 +1350,10 @@ void DecodeSignal::decode_data(
 		// possibly have new annotations as well
 		new_annotations();
 
-		if (decode_paused_) {
+		{
 			unique_lock<mutex> pause_wait_lock(decode_pause_mutex_);
-			decode_pause_cond_.wait(pause_wait_lock);
+			decode_pause_cond_.wait(pause_wait_lock,
+				[this]() { return !decode_paused_ || decode_interrupt_; });
 		}
 	}
 }

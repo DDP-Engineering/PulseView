@@ -67,6 +67,9 @@ is PulseView's whole interface to libsigrokdecode, built only with
 - Two worker threads per decode signal: `logic_mux_proc` produces the
   packed input, `decode_proc` consumes it; both stop and restart on
   `begin_decode`/`reset_decode`.
+- `pause_decode` makes `decode_proc` wait after its current chunk until
+  `resume_decode` or a stop; `decode_paused_` is guarded by
+  `decode_pause_mutex_`, and `reset_decode` clears the pause.
 - Channel `bit_id`s are assigned in `channels_` order over assigned
   channels only, and the mux and `create_decoder_inst` must agree on them.
 - `stack_config_changed_` forces a new `srd_session`; otherwise the session

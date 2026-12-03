@@ -184,7 +184,7 @@ IRMP_DLLEXPORT int irmp_instance_lock(struct irmp_instance *state, int wait)
 		g_mutex_lock(state->mutex);
 		rc = 0;
 	} else {
-		rc = g_mutex_trylock(state->mutex);
+		rc = g_mutex_trylock(state->mutex) ? 0 : -EBUSY;
 	}
 	Py_END_ALLOW_THREADS
 	PyGILState_Release(pyst);

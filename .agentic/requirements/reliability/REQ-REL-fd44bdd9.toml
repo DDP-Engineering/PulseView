@@ -7,10 +7,10 @@ title = "Serialize decoder access to the single IRMP state"
 status = "active"
 
 requirement = """
-While an ir_irmp decoder instance is decoding, libirmp shall let no other instance in the same process use the IRMP detector: each instance takes the library-wide mutex through irmp_instance_lock before irmp_reset_state() and holds it until decode() leaves its with-block, and irmp_instance_lock releases the Python GIL while it waits for the mutex.
+While an ir_irmp decoder instance is decoding, libirmp shall let no other instance in the same process use the IRMP detector: each instance takes the library-wide mutex through irmp_instance_lock before irmp_reset_state() and holds it until decode() leaves its with-block, and irmp_instance_lock releases the Python GIL while it waits for the mutex and returns 0 when it takes the lock or non-zero when a non-waiting call finds it held.
 """
 
-verification = "Untested. A settling test calls irmp_instance_lock(inst_a, 1) and then irmp_instance_lock(inst_b, 0) from a second thread and expects the non-waiting call to report the mutex as busy until inst_a unlocks."
+verification = "A test calls irmp_instance_lock(inst_a, 1) and then irmp_instance_lock(inst_b, 0) from a second thread and expects non-zero while inst_a holds the lock and 0 after it unlocks."
 
 affected_paths = [
     "05_Software/libsigrokdecode/irmp/irmp-main-sharedlib.c",
@@ -29,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = "irmp.c keeps its detector state in file-scope globals, so two instances interleaving samples would corrupt each other's frames."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

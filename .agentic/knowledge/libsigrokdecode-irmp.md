@@ -37,7 +37,8 @@ enabled, 12 disabled).
 ## Public interface
 
 - C (`irmp-main-sharedlib.h`, exported with default visibility):
-  `irmp_instance_alloc/free/id`, `irmp_instance_lock(inst, wait)`,
+  `irmp_instance_alloc/free/id`, `irmp_instance_lock(inst, wait)` (0 when taken, `-EBUSY` when
+  `wait` is 0 and the lock is held),
   `irmp_instance_unlock`, `irmp_get_sample_rate()` (returns
   `F_INTERRUPTS` = 20000), `irmp_reset_state()`,
   `irmp_add_one_sample(level)` (1 when a frame completed),

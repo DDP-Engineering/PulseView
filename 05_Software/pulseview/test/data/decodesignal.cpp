@@ -1,10 +1,12 @@
-// Characterizes REQ-FUNC-bd058283, REQ-FUNC-1b14d5ef, REQ-FUNC-66d523ed, REQ-FUNC-d28545cf, REQ-FUNC-3eaa0905, REQ-FUNC-03c605dc and REQ-UX-1125225a: pv::data::DecodeSignal with the uart and i2c decoders.
+// Characterizes REQ-FUNC-bd058283, REQ-FUNC-1b14d5ef, REQ-FUNC-66d523ed, REQ-FUNC-d28545cf, REQ-FUNC-3eaa0905, REQ-FUNC-03c605dc, REQ-UX-1125225a and REQ-UX-49a4d7c9: pv::data::DecodeSignal with the uart and i2c decoders.
 
 #include <atomic>
+#include <chrono>
 #include <cstdlib>
 #include <cstdint>
 #include <deque>
 #include <memory>
+#include <thread>
 #include <vector>
 
 #include <boost/test/unit_test.hpp>
@@ -99,6 +101,24 @@ struct DecodeFixture
 		return signal;
 	}
 
+	// Starts decoding a line of many chunks, pauses it and returns once the
+	// worker has stopped. A restart clears the pause, so it is set after
+	// the stack has started.
+	shared_ptr<DecodeSignal> add_paused_decoder(const char* id)
+	{
+		auto signal = add_decoder(id);
+		signal->pause_decode();
+		BOOST_REQUIRE(test::wait_until([&]() {
+			return signal->get_decoded_sample_count(0, false) > 0; }));
+		// The worker finishes the chunk in hand, then waits.
+		test::wait_until([]() { return false; }, 300);
+		paused_at = signal->get_decoded_sample_count(0, false);
+		BOOST_REQUIRE(!test::wait_until([&]() {
+			return signal->get_decoded_sample_count(0, false) != paused_at; }, 300));
+		BOOST_REQUIRE_EQUAL(finished.load(), 0);
+		return signal;
+	}
+
 	bool wait_for_decode()
 	{
 		const bool done = test::wait_until([&]() { return finished > 0; });
@@ -107,6 +127,7 @@ struct DecodeFixture
 
 	DemoSession demo;
 	std::atomic<int> finished{0};
+	int64_t paused_at = 0;
 };
 
 const Row* row_with_class(const shared_ptr<DecodeSignal>& signal, const char* name)
@@ -342,6 +363,51 @@ BOOST_AUTO_TEST_CASE(decode_restarts_without_input_never_hang)
 	for (int i = 0; i < 500; i++)
 		signal->begin_decode();
 	BOOST_CHECK_EQUAL(signal->get_error_message(), QString("No input data"));
+}
+
+BOOST_AUTO_TEST_CASE(paused_decode_waits_for_resume)
+{
+	DecodeFixture f;
+	const vector<uint8_t> line = uart_line(vector<uint8_t>(50000, 0x55));
+	f.add_logic("RX", line);
+	auto signal = f.add_paused_decoder("uart");
+
+	BOOST_CHECK(signal->is_paused());
+	BOOST_CHECK_LT(f.paused_at, (int64_t)line.size());
+	signal->resume_decode();
+	BOOST_CHECK(!signal->is_paused());
+	BOOST_REQUIRE(f.wait_for_decode());
+	BOOST_CHECK_EQUAL(signal->get_decoded_sample_count(0, false), (int64_t)line.size());
+}
+
+BOOST_AUTO_TEST_CASE(restarting_a_paused_decode_never_hangs)
+{
+	// Changing an option restarts the decode; the restart must stop a worker
+	// that waits for resume. If it does not, the watchdog resumes it after
+	// 5 s so the test fails instead of hanging.
+	DecodeFixture f;
+	const vector<uint8_t> line = uart_line(vector<uint8_t>(50000, 0x55));
+	f.add_logic("RX", line);
+	auto signal = f.add_paused_decoder("uart");
+
+	std::atomic<bool> restarted{false}, rescued{false};
+	std::thread watchdog([&]() {
+		for (int i = 0; (i < 50) && !restarted; i++)
+			std::this_thread::sleep_for(std::chrono::milliseconds(100));
+		if (!restarted) {
+			rescued = true;
+			signal->resume_decode();
+		}
+	});
+	signal->begin_decode();
+	restarted = true;
+	watchdog.join();
+	BOOST_CHECK(!rescued);
+
+	// The restart clears the pause and decodes the whole line.
+	BOOST_CHECK(!signal->is_paused());
+	BOOST_REQUIRE(f.wait_for_decode());
+	BOOST_CHECK_EQUAL(signal->get_decoded_sample_count(0, false), (int64_t)line.size());
 }
 
 BOOST_AUTO_TEST_SUITE_END()

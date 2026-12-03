@@ -7,16 +7,20 @@ title = "Copy, pause and delete from the decode trace menus"
 status = "active"
 
 requirement = """
-The decode trace's view context menu shall offer 'Pause decoding' or 'Resume decoding' and 'Copy annotation text to clipboard' (first text of the row's annotation at the clicked sample, also to the X11 selection), and its header menu and the Delete key shall remove the decode signal from the session.
+The decode trace's view context menu shall offer 'Pause decoding' or 'Resume decoding' (a paused decode stops after the chunk in progress until resumed, and a restart of the decode clears the pause instead of hanging) and 'Copy annotation text to clipboard' (first text of the row's annotation at the clicked sample, also to the X11 selection), and its header menu and the Delete key shall remove the decode signal from the session.
 """
 
 verification = "Right-click an annotation and copy it, paste elsewhere and compare; pause during a long decode and observe progress stop, resume and observe it continue; press Delete on the selected decode trace and observe it removed."
 
 affected_paths = [
     "05_Software/pulseview/pv/views/trace/decodetrace.cpp",
+    "05_Software/pulseview/pv/data/decodesignal.cpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/paused_decode_waits_for_resume",
+    "05_Software/pulseview/test/data/decodesignal.cpp::DecodeSignalTest/restarting_a_paused_decode_never_hangs",
+]
 
 spec = ""
 
@@ -24,4 +28,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

@@ -43,6 +43,8 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Decoders: modbus shows Modicon reference numbers (coils 00001, inputs 10001/30001, holding 40001).
 - Decoders: cec, swim, caliper, guess_bitrate, miller, ir_nec, ir_sirc and pjdl report a missing samplerate.
 - Decoders: spdif decodes without a samplerate again instead of stopping with an AttributeError.
+- PulseView: a paused decoder no longer freezes the program when its decode restarts.
+- libirmp: `irmp_instance_lock(inst, 0)` returns 0 when it takes the lock, as its header documents.
 
 ### Added - September 2026
 

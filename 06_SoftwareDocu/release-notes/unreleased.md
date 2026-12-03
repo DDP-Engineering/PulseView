@@ -26,3 +26,4 @@
 - The Modbus decoder numbers coils and registers the way device manuals do.
 - Eight decoders say that they need a sample rate instead of stopping with an internal error.
 - The S/PDIF decoder works on captures without a sample rate.
+- Changing a paused decoder's options or capturing again no longer freezes PulseView.

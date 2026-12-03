@@ -62,9 +62,8 @@ def test_irmp_instance_lock_is_exclusive():
     t = threading.Thread(target=try_b, args=('free',))
     t.start()
     t.join()
-    # Pinned: the non-waiting call returns g_mutex_trylock()'s TRUE (1) on
-    # success and 0 when busy, the opposite of the waiting call's 0 = OK.
-    expect(got == {'busy': 0, 'free': 1}, f'trylock results {got}')
+    # Both calls follow the header: 0 when the lock is taken, non-zero when not.
+    expect(got['busy'] != 0 and got['free'] == 0, f'trylock results {got}')
     lib.irmp_instance_unlock(b)
 
 
