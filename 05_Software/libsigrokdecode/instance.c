@@ -1290,6 +1290,9 @@ SRD_PRIV int srd_inst_flush(struct srd_decoder_inst *di)
 	if (PyObject_HasAttrString(di->py_inst, "flush")) {
 		srd_dbg("Calling flush() of instance %s", di->inst_id);
 		py_ret = PyObject_CallMethod(di->py_inst, "flush", NULL);
+		if (!py_ret)
+			srd_exception_catch("Protocol decoder instance %s flush(): ",
+				di->inst_id);
 		Py_XDECREF(py_ret);
 	}
 	PyGILState_Release(gstate);
@@ -1343,11 +1346,12 @@ SRD_PRIV int srd_inst_send_eof(struct srd_decoder_inst *di)
 	g_cond_signal(&di->got_new_samples_cond);
 	g_mutex_unlock(&di->data_mutex);
 
-	/* Only return from here when the condition was handled. */
-	g_mutex_lock(&di->data_mutex);
-	while (!di->handled_all_samples && !di->want_wait_terminate)
-		g_cond_wait(&di->handled_all_samples_cond, &di->data_mutex);
-	g_mutex_unlock(&di->data_mutex);
+	/*
+	 * Only return from here when decode() has handled EOF and
+	 * returned. Its EOFError handler may still put() data, so
+	 * flush() must not run concurrently with it.
+	 */
+	srd_inst_join_decode_thread(di);
 
 	/* Flush the decoder instance which handled EOF. */
 	srd_inst_flush(di);
@@ -1412,6 +1416,9 @@ SRD_PRIV int srd_inst_terminate_reset(struct srd_decoder_inst *di)
 	if (PyObject_HasAttrString(di->py_inst, "reset")) {
 		srd_dbg("Calling reset() of instance %s", di->inst_id);
 		py_ret = PyObject_CallMethod(di->py_inst, "reset", NULL);
+		if (!py_ret)
+			srd_exception_catch("Protocol decoder instance %s reset(): ",
+				di->inst_id);
 		Py_XDECREF(py_ret);
 	}
 	PyGILState_Release(gstate);

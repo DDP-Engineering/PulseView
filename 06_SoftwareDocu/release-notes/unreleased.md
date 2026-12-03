@@ -42,3 +42,18 @@
 - Brymen BM85x and ES519xx meters refuse malformed readings instead of misreading them.
 - DL16 captures with some channels disabled return their data.
 - The DSO-3062L reads back exactly the captured record at any trigger position.
+- Decoder output at the end of a capture is complete and in order.
+- A decoder error on sample rate, flush or restart is reported and no longer breaks the next step.
+- The CAN decoder reports frames with a wrong CRC and shows the correct CAN FD CRC value.
+- The SPI decoder warns when chip select ends in the middle of a data word.
+- The I2C demultiplexer no longer stops on a stop condition that follows no address.
+- The JTAG and cJTAG decoders no longer add a bit when a scan pauses.
+- The EJTAG decoder shows the register of the scan that just ended, not the previous one.
+- The SWD decoder no longer stops at the first line reset when told to wait for one.
+- The 24xx EEPROM decoder handles parts with two address bytes and sequential reads.
+- The SPI flash decoder decodes ID commands of Atmel parts and status-register writes correctly.
+- The SD card decoder shows R1 error flags correctly and decodes repeated block reads.
+- The SD card decoder no longer stops on an application command it does not know.
+- The USB request decoder reports short setup data instead of stopping with an error.
+- The EDID decoder no longer freezes on a 31-byte CEA data block.
+- The parallel decoder handles buses wider than 8 bits.

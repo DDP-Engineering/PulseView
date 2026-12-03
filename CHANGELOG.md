@@ -38,6 +38,16 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - Decoders: ethernet starts each frame at J/K and pads pcapng blocks to 32 bits; arp skips non-ARP payloads.
 - Decoders: onewire_link keeps a slot that starts on a window boundary; uart reports the expected parity bit.
 - Decoders: i2c `address_format=unshifted` changes only the display, not the address stacked decoders get.
+- libsigrokdecode: EOF waits for decode() to return before flush(); metadata/flush/reset exceptions are logged.
+- Decoders: can checks the CRC-15 of classic frames and shows the CAN FD CRC without the stuff count.
+- Decoders: spi warns when CS# ends a partial word; i2cdemux drops a STOP with no address instead of raising.
+- Decoders: jtag and cjtag add no bit for a PAUSE excursion; jtag sends a scan's bitstrings before UPDATE-*.
+- Decoders: swd with `strict_start=yes` survives the first line reset.
+- Decoders: eeprom24xx uses the part's address-byte count and decodes sequential current-address reads.
+- Decoders: spiflash names devices of vendors with no ID table and takes the WRSR status from MOSI.
+- Decoders: sdcard_spi reads R1 bits 5 and 6, accepts unknown ACMDs and decodes repeated CMD17 reads.
+- Decoders: usb_request flags SETUP data that is not 8 bytes; edid no longer hangs on a 31-byte CEA block.
+- Decoders: parallel emits binary items wider than 8 bits.
 - Decode tests: the Microwire generator changes SO on the rising SK edge, as a 93Cxx EEPROM does.
 - Decoders: lm75 takes the first written byte as the register pointer and reads negative temperatures.
 - Decoders: modbus shows Modicon reference numbers (coils 00001, inputs 10001/30001, holding 40001).

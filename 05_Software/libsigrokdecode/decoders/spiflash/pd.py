@@ -138,7 +138,7 @@ class Decoder(srd.Decoder):
         self.put(self.ss_cmd, self.es_cmd, self.out_ann, data)
 
     def device(self):
-        return device_name[self.vendor].get(self.device_id, 'Unknown')
+        return device_name.get(self.vendor, {}).get(self.device_id, 'Unknown')
 
     def vendor_device(self):
         return '%s %s' % (self.chip['vendor'], self.device())
@@ -250,7 +250,7 @@ class Decoder(srd.Decoder):
             self.putx([Ann.BIT, [decode_status_reg(mosi)]])
             self.putx([Ann.FIELD, ['Status register 1']])
             # Set write latch state.
-            self.writestate = 1 if (miso & (1 << 1)) else 0
+            self.writestate = 1 if (mosi & (1 << 1)) else 0
         elif self.cmdstate == 3:
             # Byte 3: Master sends status register 2.
             # TODO: Decode status register 2 correctly.

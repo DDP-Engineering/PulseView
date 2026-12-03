@@ -20,6 +20,8 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_buses.py::test_spiflash_commands",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_spiflash_atmel_device_name",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_spiflash_wrsr_takes_written_status_from_mosi",
 ]
 
 
@@ -29,4 +31,4 @@ priority = "normal"   # low | normal | high
 rationale = "SPI NOR flash firmware reads and writes are a frequent debugging target."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

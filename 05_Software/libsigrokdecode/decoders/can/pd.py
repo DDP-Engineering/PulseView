@@ -169,7 +169,18 @@ class Decoder(srd.Decoder):
         return True
 
     def is_valid_crc(self, crc_bits):
-        return True # TODO
+        # CAN FD CRCs also cover the stuff bits and the stuff count; they
+        # are not checked (yet).
+        if self.fd:
+            return True
+        # CRC-15 over the destuffed bits from SOF to the end of the data.
+        crc = 0
+        for bit in self.bits[:self.last_databit + 1]:
+            crc_next = bit ^ (crc >> 14)
+            crc = (crc << 1) & 0x7fff
+            if crc_next:
+                crc ^= 0x4599
+        return crc == bitpack_msb(crc_bits)
 
     def decode_error_frame(self, bits):
         pass # TODO
@@ -205,6 +216,10 @@ class Decoder(srd.Decoder):
 
             x = self.last_databit + 1
             crc_bits = self.bits[x:x + self.crc_len + 1]
+            if self.fd:
+                # Skip the leading fixed stuff bit and the 4-bit stuff
+                # count, then the fixed stuff bit before every 4 CRC bits.
+                crc_bits = [b for i, b in enumerate(crc_bits[5:]) if i % 5]
             self.crc = bitpack_msb(crc_bits)
             self.putb([11, ['%s sequence: 0x%04x' % (crc_type, self.crc),
                             '%s: 0x%04x' % (crc_type, self.crc), '%s' % crc_type]])

@@ -115,6 +115,7 @@ class Decoder(srd.Decoder):
         self.saved_item = None
         self.first = True
         self.first_bit = True
+        self.bit_open = False
 
     def start(self):
         self.out_python = self.register(srd.OUTPUT_PYTHON)
@@ -230,19 +231,22 @@ class Decoder(srd.Decoder):
                 self.putx([32, [str(self.oldtms)]])
         self.oldtms = tms
 
-        # Upon SHIFT-*/EXIT1-* collect the current TDI/TDO values.
-        if self.oldstate.value.startswith('SHIFT-') or \
-           self.oldstate.value.startswith('EXIT1-'):
+        # Data shifts on the TCK edges in SHIFT-*. The edge that leaves
+        # EXIT1-* only ends the last bit (EXIT1 -> PAUSE shifts nothing).
+        shifting = self.oldstate.value.startswith('SHIFT-')
+        if shifting or self.oldstate.value.startswith('EXIT1-'):
             if self.first_bit:
                 self.ss_bitstring = self.samplenum
                 self.first_bit = False
-            else:
+            elif self.bit_open:
                 self.putx([28, [str(self.bits_tdi[0])]])
                 self.putx([29, [str(self.bits_tdo[0])]])
                 # Use self.samplenum as ES of the previous bit.
                 self.bits_samplenums_tdi[0][1] = self.samplenum
                 self.bits_samplenums_tdo[0][1] = self.samplenum
+            self.bit_open = shifting
 
+        if shifting:
             self.bits_tdi.insert(0, tdi)
             self.bits_tdo.insert(0, tdo)
 
@@ -256,24 +260,25 @@ class Decoder(srd.Decoder):
             self.es_bitstring = self.samplenum
 
             t = self.state.value[-2:] + ' TDI'
-            b = ''.join(map(str, self.bits_tdi[1:]))
+            b = ''.join(map(str, self.bits_tdi))
             h = ' (0x%x' % int('0b0' + b, 2) + ')'
-            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdi[1:])) + ' bits'
+            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdi)) + ' bits'
             self.putx_bs([30, [s]])
-            self.putp_bs([t, [b, self.bits_samplenums_tdi[1:]]])
+            self.putp_bs([t, [b, self.bits_samplenums_tdi]])
             self.bits_tdi = []
             self.bits_samplenums_tdi = []
 
             t = self.state.value[-2:] + ' TDO'
-            b = ''.join(map(str, self.bits_tdo[1:]))
+            b = ''.join(map(str, self.bits_tdo))
             h = ' (0x%x' % int('0b0' + b, 2) + ')'
-            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdo[1:])) + ' bits'
+            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdo)) + ' bits'
             self.putx_bs([31, [s]])
-            self.putp_bs([t, [b, self.bits_samplenums_tdo[1:]]])
+            self.putp_bs([t, [b, self.bits_samplenums_tdo]])
             self.bits_tdo = []
             self.bits_samplenums_tdo = []
 
             self.first_bit = True
+            self.bit_open = False
 
             self.ss_bitstring = self.samplenum
 

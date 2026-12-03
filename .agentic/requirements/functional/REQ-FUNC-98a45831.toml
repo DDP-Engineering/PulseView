@@ -22,6 +22,7 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_logic.py::test_parallel_items_and_words",
     "02_Tools/test/libsigrokdecode/test_logic.py::test_microwire_and_eeprom93xx_read_then_write",
+    "02_Tools/test/libsigrokdecode/test_logic.py::test_parallel_items_wider_than_eight_bits",
 ]
 
 
@@ -31,4 +32,4 @@ priority = "normal"   # low | normal | high
 rationale = "eeprom93xx stacks on microwire; parallel is the generic bus view and feeds the z80 and mcs48 style use."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

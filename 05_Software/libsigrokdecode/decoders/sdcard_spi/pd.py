@@ -104,6 +104,10 @@ class Decoder(srd.Decoder):
 
         if len(self.cmd_token) == 0:
             self.ss_cmd = self.ss
+            # A new command ends any previous block transfer.
+            self.is_cmd17 = self.cmd17_start_token_found = False
+            self.is_cmd24 = self.cmd24_start_token_found = False
+            self.read_buf = []
 
         self.cmd_token.append(mosi)
         self.cmd_token_bits.append(self.mosi_bits)
@@ -324,11 +328,11 @@ class Decoder(srd.Decoder):
         putbit(4, ['%srror in the sequence of erase commands' % s])
 
         # Bit 5: 'Address error' bit
-        s = 'M' if (res & (1 << 4)) else 'No m'
+        s = 'M' if (res & (1 << 5)) else 'No m'
         putbit(5, ['%sisaligned address used in command' % s])
 
         # Bit 6: 'Parameter error' bit
-        s = '' if (res & (1 << 4)) else 'not '
+        s = '' if (res & (1 << 6)) else 'not '
         putbit(6, ['Command argument %soutside allowed range' % s])
 
         # Bit 7: Always set to 0
@@ -490,7 +494,9 @@ class Decoder(srd.Decoder):
             self.miso, self.mosi = miso, mosi
             # Call the respective handler method for the command.
             a, cmdstr = 'a' if self.is_acmd else '', self.state[10:].lower()
-            handle_cmd = getattr(self, 'handle_%scmd%s' % (a, cmdstr))
+            # Commands without a handler (most ACMDs) only get an R1.
+            handle_cmd = getattr(self, 'handle_%scmd%s' % (a, cmdstr),
+                                 self.handle_cmd999)
             handle_cmd()
             self.cmd_token = []
             self.cmd_token_bits = []

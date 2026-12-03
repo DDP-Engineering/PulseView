@@ -22,6 +22,7 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_buses.py::test_i2cfilter_by_address_and_direction",
     "02_Tools/test/libsigrokdecode/test_buses.py::test_i2cdemux_streams_per_address",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_i2cdemux_stop_without_address",
 ]
 
 
@@ -31,4 +32,4 @@ priority = "low"   # low | normal | high
 rationale = "Lets a chip decoder see only its own device on a shared bus."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

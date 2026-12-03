@@ -128,6 +128,9 @@ static int srd_inst_send_meta(struct srd_decoder_inst *di, int key,
 		py_ret = PyObject_CallMethod(di->py_inst, "metadata", "lK",
 				(long)SRD_CONF_SAMPLERATE,
 				(unsigned long long)g_variant_get_uint64(data));
+		if (!py_ret)
+			srd_exception_catch("Protocol decoder instance %s metadata(): ",
+				di->inst_id);
 		Py_XDECREF(py_ret);
 	}
 

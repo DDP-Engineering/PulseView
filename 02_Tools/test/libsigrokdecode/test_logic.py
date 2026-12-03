@@ -222,6 +222,20 @@ def test_parallel_items_and_words():
                [p for p in py if p.startswith("['WORD'")], f'{endian} words {py}', res)
 
 
+def test_parallel_items_wider_than_eight_bits():
+    items = [0x1FF, 0x100, 0x0AB]
+    out = [0] * 4
+    for it in items:
+        out += [it] * 4 + [it | 0x200] * 4
+    out += [0] * 4
+    chans = ':'.join('d%d=%d' % (i, i) for i in range(9))
+    res = run('parallel:clk=9:%s' % chans, out, samplerate=MHZ, unitsize=2)
+    py = [p for p in res.python('parallel-1') if p.startswith("['ITEM'")]
+    expect(py == ["['ITEM', (%d, 9)]" % i for i in items], f'items {py}', res)
+    blobs = [i.text for i in res.of('B', 'parallel-1')]
+    expect(blobs == ['01ff', '0100', '00ab'], f'binary {blobs}', res)
+
+
 def test_counter_edges_and_words():
     res = run('counter:divider=4', ([0] * 5 + [1] * 5) * 5, samplerate=MHZ)
     expect(res.texts('counter-1', 'edge_count')[-1:] == ['9'], 'edge count', res)

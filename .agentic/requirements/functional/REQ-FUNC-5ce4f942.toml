@@ -20,6 +20,8 @@ affected_paths = [
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_core.py::test_decode_runs_in_worker_thread_and_flushes_per_chunk",
     "02_Tools/test/libsigrokdecode/test_core.py::test_send_after_decode_returned_is_term_req",
+    "02_Tools/test/libsigrokdecode/test_engine.py::test_send_eof_flushes_after_decode_handled_eof",
+    "02_Tools/test/libsigrokdecode/test_engine.py::test_flush_exception_is_logged_and_cleared",
 ]
 
 
@@ -29,4 +31,4 @@ priority = "high"   # low | normal | high
 rationale = "PulseView and sigrok-cli reuse the caller's buffer after srd_session_send() returns; the decoder must be done with it."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

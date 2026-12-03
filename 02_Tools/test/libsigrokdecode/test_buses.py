@@ -99,6 +99,14 @@ def test_spi_without_cs():
     expect_log(res, r'CS# pin required')
 
 
+def test_spi_cs_deasserted_mid_word_is_warned():
+    partial = spi([([0xA], [0x5])], bits=4)
+    res = run('spi:clk=0:mosi=1:miso=2:cs=3', partial + spi([([0xA5], [0x5A])]),
+              samplerate=RATE)
+    expect_seq(res, ['CS# was deasserted during this data word!'], cls='warning')
+    expect_seq(res, ['A5'], cls='mosi-data')
+
+
 def i2c_write_read() -> list:
     bus = I2C().write(0x50, b'\x00\x10', stop=False).read(0x50, b'\xab\xcd')
     return bus.samples()
@@ -147,6 +155,16 @@ def test_i2cdemux_streams_per_address():
     protos = sorted({i.cls for i in res.of('P', 'i2cdemux-1')})
     expect(protos == ['i2c-0x50', 'i2c-0x51'], f'demux streams {protos}', res)
     expect("['DATA WRITE', 1]" in res.python('i2cdemux-1', 'i2c-0x50'), 'stream 0x50', res)
+
+
+def test_i2cdemux_stop_without_address():
+    # Without a samplerate i2c keeps decoding after a STOP, so a stray SCL
+    # pulse and a second STOP reach i2cdemux with no address since the first.
+    bus = I2C().write(0x50, b'').stop().write(0x50, b'')
+    res = run('i2c,i2cdemux', bus.samples())
+    expect(not res.log_text(), f'log {res.log_text()}', res)
+    data = [p for p in res.python('i2cdemux-1', 'i2c-0x50') if 'DATA WRITE' in p]
+    expect(data == ["['DATA WRITE', 1]", "['DATA WRITE', 2]"], f'stream 0x50 {data}', res)
 
 
 def eeprom_traffic() -> list:

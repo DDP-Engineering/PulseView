@@ -19,7 +19,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/jtag_stm32/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_debug.py::test_jtag_ejtag_parses_the_scan_that_just_ended",
+]
 
 
 spec = ""
@@ -28,4 +30,4 @@ priority = "low"   # low | normal | high
 rationale = "Target-specific views of raw JTAG scans."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

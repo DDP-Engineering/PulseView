@@ -138,7 +138,6 @@ class Decoder(srd.Decoder):
         self.mosibytes = []
         self.ss_block = -1
         self.ss_transfer = -1
-        self.cs_was_deasserted = False
         self.have_cs = self.have_miso = self.have_mosi = None
 
     def start(self):
@@ -209,8 +208,6 @@ class Decoder(srd.Decoder):
         # If this is the first bit of a dataword, save its sample number.
         if self.bitcount == 0:
             self.ss_block = self.samplenum
-            self.cs_was_deasserted = \
-                not self.cs_asserted(cs) if self.have_cs else False
 
         ws = self.options['wordsize']
         bo = self.options['bitorder']
@@ -262,9 +259,6 @@ class Decoder(srd.Decoder):
             bitrate = int(1 / elapsed * ws)
             self.put(self.ss_block, self.samplenum, self.out_bitrate, bitrate)
 
-        if self.have_cs and self.cs_was_deasserted:
-            self.putw([4, ['CS# was deasserted during this data word!']])
-
         self.reset_decoder_state()
 
     def find_clk_edge(self, miso, mosi, clk, cs, first):
@@ -287,6 +281,10 @@ class Decoder(srd.Decoder):
                         [6, [' '.join(format(x.val, '02X') for x in self.mosibytes)]])
                 self.put(self.ss_transfer, self.samplenum, self.out_python,
                     ['TRANSFER', self.mosibytes, self.misobytes])
+
+            # A CS# change ends a partial word: warn, then drop it.
+            if self.bitcount > 0:
+                self.putw([4, ['CS# was deasserted during this data word!']])
 
             # Reset decoder state when CS# changes (and the CS# pin is used).
             self.reset_decoder_state()

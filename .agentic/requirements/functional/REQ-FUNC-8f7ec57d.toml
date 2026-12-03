@@ -20,6 +20,7 @@ affected_paths = [
 linked_tests = [
     "05_Software/libsigrokdecode/tests/session.c::test_session_reset_nodata",
     "05_Software/libsigrokdecode/tests/session.c::test_session_reset_after_data",
+    "02_Tools/test/libsigrokdecode/test_engine.py::test_reset_exception_is_logged_and_cleared",
 ]
 
 
@@ -29,4 +30,4 @@ priority = "normal"   # low | normal | high
 rationale = "PulseView re-runs decoding after every capture or settings change on the same session."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03
