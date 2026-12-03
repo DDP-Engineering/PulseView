@@ -18,6 +18,8 @@ affected_paths = [
 
 linked_tests = [
     "05_Software/libsigrok/tests/core_internal.c::test_scpi_block",
+    "05_Software/libsigrok/tests/core_internal.c::test_scpi_empty_block",
+    "05_Software/libsigrok/tests/core_internal.c::test_scpi_block_length_digits",
 ]
 
 
@@ -27,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = ""        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

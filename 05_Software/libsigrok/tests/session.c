@@ -19,6 +19,7 @@
 
 #include <config.h>
 #include <stdlib.h>
+#include <string.h>
 #include <check.h>
 #include <libsigrok/libsigrok.h>
 #include "lib.h"
@@ -185,6 +186,62 @@ START_TEST(test_session_trigger_get_null)
 }
 END_TEST
 
+/*
+ * A logic packet's length counts bytes, not samples: the copy holds exactly
+ * those bytes and reads none past them.
+ */
+START_TEST(test_packet_copy_logic)
+{
+	static const uint8_t bytes[] = { 0x12, 0x34, 0x56, 0x78 };
+	struct sr_datafeed_packet packet, *copy;
+	struct sr_datafeed_logic logic;
+	const struct sr_datafeed_logic *lc;
+	uint8_t *data;
+
+	data = srtest_guarded_alloc(sizeof(bytes));
+	memcpy(data, bytes, sizeof(bytes));
+	logic.length = sizeof(bytes);
+	logic.unitsize = 2;
+	logic.data = data;
+	packet.type = SR_DF_LOGIC;
+	packet.payload = &logic;
+
+	ck_assert_int_eq(sr_packet_copy(&packet, &copy), SR_OK);
+	lc = copy->payload;
+	ck_assert_uint_eq(lc->length, sizeof(bytes));
+	ck_assert_uint_eq(lc->unitsize, 2);
+	ck_assert(!memcmp(lc->data, bytes, sizeof(bytes)));
+	sr_packet_free(copy);
+	srtest_guarded_free(data, sizeof(bytes));
+}
+END_TEST
+
+/* A META copy carries the same config items, each holding its own ref. */
+START_TEST(test_packet_copy_meta)
+{
+	struct sr_datafeed_packet packet, *copy;
+	struct sr_datafeed_meta meta;
+	const struct sr_datafeed_meta *mc;
+	struct sr_config *src, *c;
+
+	src = srtest_config_new(SR_CONF_SAMPLERATE, g_variant_new_uint64(1000));
+	meta.config = g_slist_append(NULL, src);
+	packet.type = SR_DF_META;
+	packet.payload = &meta;
+
+	ck_assert_int_eq(sr_packet_copy(&packet, &copy), SR_OK);
+	mc = copy->payload;
+	ck_assert_uint_eq(g_slist_length(mc->config), 1);
+	c = mc->config->data;
+	ck_assert_uint_eq(c->key, SR_CONF_SAMPLERATE);
+	ck_assert_uint_eq(g_variant_get_uint64(c->data), 1000);
+	sr_packet_free(copy);
+	/* The original's value survives the copy's release. */
+	ck_assert_uint_eq(g_variant_get_uint64(src->data), 1000);
+	g_slist_free_full(meta.config, (GDestroyNotify)srtest_config_free);
+}
+END_TEST
+
 Suite *suite_session(void)
 {
 	Suite *s;
@@ -207,6 +264,12 @@ Suite *suite_session(void)
 	tcase_add_test(tc, test_session_trigger_set_get_null);
 	tcase_add_test(tc, test_session_trigger_set_null);
 	tcase_add_test(tc, test_session_trigger_get_null);
+	suite_add_tcase(s, tc);
+
+	tc = tcase_create("packet_copy");
+	tcase_add_checked_fixture(tc, srtest_setup, srtest_teardown);
+	tcase_add_test(tc, test_packet_copy_logic);
+	tcase_add_test(tc, test_packet_copy_meta);
 	suite_add_tcase(s, tc);
 
 	return s;

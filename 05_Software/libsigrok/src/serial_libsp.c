@@ -247,16 +247,17 @@ static int sr_ser_libsp_set_params(struct sr_serial_dev_inst *serial,
 	sp_set_config_baudrate(config, baudrate);
 	sp_set_config_bits(config, bits);
 	switch (parity) {
-	case 0:
+	case SP_PARITY_NONE:
 		sp_set_config_parity(config, SP_PARITY_NONE);
 		break;
-	case 1:
+	case SP_PARITY_EVEN:
 		sp_set_config_parity(config, SP_PARITY_EVEN);
 		break;
-	case 2:
+	case SP_PARITY_ODD:
 		sp_set_config_parity(config, SP_PARITY_ODD);
 		break;
 	default:
+		sp_free_config(config);
 		return SR_ERR_ARG;
 	}
 	sp_set_config_stopbits(config, stopbits);

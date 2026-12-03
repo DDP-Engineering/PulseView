@@ -854,6 +854,10 @@ static int dev_acquisition_start(const struct sr_dev_inst *sdi)
 
 	/* Prime the pipe with the first channel. */
 	devc->cur_acquisition_channel = sr_next_enabled_channel(sdi, NULL);
+	if (!devc->cur_acquisition_channel) {
+		sr_err("No channel is enabled.");
+		return SR_ERR_ARG;
+	}
 
 	/* Device specific initialization before acquisition starts. */
 	if (devc->device->init_acquisition)

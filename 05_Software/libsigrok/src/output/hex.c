@@ -160,7 +160,7 @@ static int receive(const struct sr_output *o, const struct sr_datafeed_packet *p
 			*out = g_string_sized_new(512);
 
 		logic = packet->payload;
-		for (i = 0; i <= logic->length - logic->unitsize; i += logic->unitsize) {
+		for (i = 0; i + logic->unitsize <= logic->length; i += logic->unitsize) {
 			ctx->spl_cnt++;
 			pos = ctx->spl_cnt & 7;
 			for (j = 0; j < ctx->num_enabled_channels; j++) {

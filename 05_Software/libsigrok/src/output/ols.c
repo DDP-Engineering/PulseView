@@ -118,7 +118,7 @@ static int receive(const struct sr_output *o, const struct sr_datafeed_packet *p
 			*out = gen_header(o->sdi, ctx);
 		} else
 			*out = g_string_sized_new(512);
-		for (i = 0; i <= logic->length - logic->unitsize; i += logic->unitsize) {
+		for (i = 0; i + logic->unitsize <= logic->length; i += logic->unitsize) {
 			for (j = 0; j < logic->unitsize; j++) {
 				/* The OLS format wants the samples presented MSB first. */
 				c = *((uint8_t *)logic->data + i + logic->unitsize - 1 - j);

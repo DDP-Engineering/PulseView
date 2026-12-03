@@ -311,6 +311,10 @@ static uint64_t get_timescale_freq(uint64_t samplerate)
 	uint64_t timescale;
 	size_t max_up_scale;
 
+	/* No samplerate: one time unit per sample, see snum_to_ts(). */
+	if (!samplerate)
+		return 1;
+
 	/* Go to the next full decade. */
 	timescale = 1;
 	while (timescale < samplerate) {
@@ -789,6 +793,8 @@ static double snum_to_ts(struct context *ctx, uint64_t snum)
 	double ts;
 
 	ts = (double)snum;
+	if (!ctx->samplerate)
+		return ts;
 	ts /= ctx->samplerate;
 	ts *= ctx->period;
 

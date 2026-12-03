@@ -925,9 +925,12 @@ tests_internal_SOURCES = \
 	tests/atk_dl16_proto.c \
 	tests/atk_dl16_capture.c \
 	tests/atk_dl16_api.c \
-	tests/core_internal.c
+	tests/core_internal.c \
+	tests/meter_parsers.c
 
-tests_internal_LDFLAGS = -static
+# --wrap=sp_set_config: tests/core_internal.c sees the port configuration
+# the libserialport backend builds, and no port is ever configured.
+tests_internal_LDFLAGS = -static -Wl,--wrap=sp_set_config
 tests_internal_LDADD = libsigrok.la $(SR_EXTRA_LIBS) $(TESTS_LIBS)
 
 BUILD_EXTRA =

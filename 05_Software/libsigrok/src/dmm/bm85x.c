@@ -328,6 +328,8 @@ static int bm85x_parse_payload(const uint8_t *p, size_t l,
 	char *parse;
 
 	/* Get a bfunc bits reference, and a writable value text. */
+	if (l < PKT_BFUNC_LEN || l - PKT_BFUNC_LEN >= sizeof(text_buf))
+		return SR_ERR_DATA;
 	bfunc = &p[0];
 	text_len = l - PKT_BFUNC_LEN;
 	memcpy(text_buf, &p[PKT_BFUNC_LEN], text_len);
@@ -452,7 +454,7 @@ SR_PRIV int brymen_bm85x_parse(void *st, const uint8_t *buf, size_t len,
 	if (brymen_bm85x_packet_valid(NULL, buf, len, NULL) != SR_PACKET_VALID)
 		return SR_ERR_DATA;
 	pl_ptr = &buf[PKT_HEAD_LEN];
-	pl_len = len - PKT_HEAD_LEN - PKT_TAIL_LEN;
+	pl_len = buf[PKT_HEAD_LEN - 1];
 
 	return bm85x_parse_payload(pl_ptr, pl_len, val, analog);
 }

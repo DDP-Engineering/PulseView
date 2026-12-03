@@ -235,19 +235,17 @@ START_TEST(test_vcd)
 }
 END_TEST
 
-/* REQ-DATA-fc97e338: IEEE float RIFF header, then float32 samples. */
-START_TEST(test_wav)
+static const float wav_values[] = { 0.25f, -1.5f, 3.0f };
+
+/* Export wav_values as one WAV stream into `text`. */
+static void wav_export(void)
 {
-	static const float values[] = { 0.25f, -1.5f, 3.0f };
 	struct sr_datafeed_analog analog;
 	struct sr_analog_encoding enc;
 	struct sr_analog_meaning meaning;
 	struct sr_analog_spec spec;
 	const struct sr_output *o;
-	const uint8_t *h;
-	float tail[3];
 
-	make_dev(0, 1);
 	memset(&enc, 0, sizeof(enc));
 	enc.unitsize = sizeof(float);
 	enc.is_signed = TRUE;
@@ -261,7 +259,7 @@ START_TEST(test_wav)
 	meaning.unit = SR_UNIT_VOLT;
 	meaning.channels = sr_dev_inst_channels_get(sdi);
 	memset(&spec, 0, sizeof(spec));
-	analog.data = (void *)values;
+	analog.data = (void *)wav_values;
 	analog.num_samples = 3;
 	analog.encoding = &enc;
 	analog.meaning = &meaning;
@@ -274,16 +272,89 @@ START_TEST(test_wav)
 	send(o, SR_DF_ANALOG, &analog);
 	send(o, SR_DF_END, NULL);
 	sr_output_free(o);
+}
 
-	ck_assert_uint_ge(text->len, 44 + sizeof(values));
+/* The last len bytes of `text` are wav_values, unscaled. */
+static void assert_wav_tail(void)
+{
+	float tail[3];
+
+	ck_assert_uint_ge(text->len, 44 + sizeof(tail));
+	memcpy(tail, text->str + text->len - sizeof(tail), sizeof(tail));
+	ck_assert(!memcmp(tail, wav_values, sizeof(tail)));
+}
+
+/* REQ-DATA-fc97e338: IEEE float RIFF header, then float32 samples. */
+START_TEST(test_wav)
+{
+	const uint8_t *h;
+
+	make_dev(0, 1);
+	wav_export();
+
+	ck_assert_uint_ge(text->len, 44 + sizeof(wav_values));
 	h = (const uint8_t *)text->str;
 	ck_assert(!memcmp(h, "RIFF", 4) && !memcmp(h + 8, "WAVEfmt ", 8));
 	ck_assert_uint_eq(h[20] | (h[21] << 8), 3);
 	ck_assert_uint_eq(h[22] | (h[23] << 8), 1);
 	ck_assert_uint_eq(h[24] | (h[25] << 8) | (h[26] << 16), 8000);
 	ck_assert_uint_eq(h[34] | (h[35] << 8), 32);
-	memcpy(tail, h + text->len - sizeof(tail), sizeof(tail));
-	ck_assert(!memcmp(tail, values, sizeof(values)));
+	assert_wav_tail();
+}
+END_TEST
+
+/* A second WAV export still has its default scale of 1 after the first
+ * instance was freed. */
+START_TEST(test_wav_twice)
+{
+	make_dev(0, 1);
+	wav_export();
+	assert_wav_tail();
+	g_string_truncate(text, 0);
+	wav_export();
+	assert_wav_tail();
+}
+END_TEST
+
+static const char *short_packet_ids[] = { "bits", "hex", "ols" };
+
+/* A logic packet shorter than one sample yields no samples, and nothing
+ * past its bytes is read. Runs once per module in short_packet_ids. */
+START_TEST(test_short_logic_packet)
+{
+	const struct sr_output *o;
+	uint8_t *data;
+
+	make_dev(16, 0);
+	data = srtest_guarded_alloc(1);
+	data[0] = 0xff;
+	o = output(short_packet_ids[_i], NULL, NULL);
+	ck_assert_ptr_nonnull(o);
+	send_header(o);
+	send_logic(o, data, 1, 2);
+	send_logic(o, data, 0, 2);
+	send(o, SR_DF_END, NULL);
+	sr_output_free(o);
+	srtest_guarded_free(data, 1);
+}
+END_TEST
+
+/* Without a samplerate VCD counts time in samples: one unit per sample. */
+START_TEST(test_vcd_no_samplerate)
+{
+	const struct sr_output *o;
+
+	make_dev(2, 0);
+	o = output("vcd", NULL, NULL);
+	ck_assert_ptr_nonnull(o);
+	send_header(o);
+	send_logic(o, counting, 4, 1);
+	send(o, SR_DF_END, NULL);
+	sr_output_free(o);
+	ck_assert_msg(strstr(text->str, "$timescale 1 s $end") != NULL, "%s",
+		text->str);
+	ck_assert_msg(strstr(text->str, "#1") != NULL, "%s", text->str);
+	ck_assert_msg(g_str_has_suffix(text->str, "#4\n"), "%s", text->str);
 }
 END_TEST
 
@@ -369,6 +440,10 @@ Suite *suite_output_formats(void)
 	tcase_add_test(tc, test_ols);
 	tcase_add_test(tc, test_vcd);
 	tcase_add_test(tc, test_wav);
+	tcase_add_test(tc, test_wav_twice);
+	tcase_add_loop_test(tc, test_short_logic_packet, 0,
+		ARRAY_SIZE(short_packet_ids));
+	tcase_add_test(tc, test_vcd_no_samplerate);
 	tcase_add_test(tc, test_srzip_roundtrip);
 	suite_add_tcase(s, tc);
 

@@ -32,3 +32,11 @@
 - The DL16 refuses thresholds above 12.7 V instead of sending the device a wrong value.
 - The DL16 generates PWM with the exact frequency and duty cycle entered.
 - Unplugging a DL16 during a capture stops the capture with an error.
+- Serial meters that use even or odd parity get the parity they need again.
+- Exporting to WAV twice, or importing raw analog data twice, no longer crashes.
+- Exporting very short logic data as bits, hex or OLS no longer crashes.
+- Exporting to VCD without a sample rate no longer crashes.
+- A value such as 1.5k for a sample rate or limit means 1500, not 1.
+- SCPI instruments keep responding after a failed channel selection.
+- SCPI oscilloscopes no longer crash on an empty or malformed waveform from the instrument.
+- Brymen BM85x and ES519xx meters refuse malformed readings instead of misreading them.

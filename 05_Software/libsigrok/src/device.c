@@ -172,7 +172,8 @@ SR_API int sr_dev_channel_enable(struct sr_channel *channel, gboolean state)
  *                Must not be NULL.
  * @param[in] cur_channel The current channel.
  *
- * @return A pointer to the next enabled channel of this device.
+ * @return A pointer to the next enabled channel of this device, or NULL
+ *         when no channel is enabled.
  *
  * @private
  */
@@ -181,17 +182,21 @@ SR_PRIV struct sr_channel *sr_next_enabled_channel(const struct sr_dev_inst *sdi
 {
 	struct sr_channel *next_channel;
 	GSList *l;
+	guint n;
 
+	/* One full turn around the list visits every channel once. */
 	next_channel = cur_channel;
-	do {
+	for (n = g_slist_length(sdi->channels); n; n--) {
 		l = g_slist_find(sdi->channels, next_channel);
 		if (l && l->next)
 			next_channel = l->next->data;
 		else
 			next_channel = sdi->channels->data;
-	} while (!next_channel->enabled);
+		if (next_channel->enabled)
+			return next_channel;
+	}
 
-	return next_channel;
+	return NULL;
 }
 
 /**

@@ -284,6 +284,25 @@ START_TEST(test_raw_analog)
 }
 END_TEST
 
+/* A second raw_analog instance still gets the module defaults (one S8
+ * channel) after the first instance was freed. */
+START_TEST(test_raw_analog_twice)
+{
+	static const char bytes[] = { 0x40, (char)0xc0 };
+	struct sr_input *in;
+	int i;
+
+	for (i = 0; i < 2; i++) {
+		reset();
+		in = input("raw_analog", NULL);
+		ck_assert_int_eq(feed(in, bytes, sizeof(bytes), NULL), SR_OK);
+		ck_assert_uint_eq(analog->len, 2);
+		ck_assert(analog_at(0) == 0.5f && analog_at(1) == -0.5f);
+		sr_input_free(in);
+	}
+}
+END_TEST
+
 static void le(uint8_t *p, uint32_t v, int bytes)
 {
 	while (bytes--) {
@@ -426,6 +445,7 @@ Suite *suite_input_formats(void)
 	tcase_add_test(tc, test_csv_short_line);
 	tcase_add_test(tc, test_csv_timestamps);
 	tcase_add_test(tc, test_raw_analog);
+	tcase_add_test(tc, test_raw_analog_twice);
 	tcase_add_test(tc, test_wav);
 	tcase_add_test(tc, test_vcd);
 	tcase_add_test(tc, test_vcd_backwards);

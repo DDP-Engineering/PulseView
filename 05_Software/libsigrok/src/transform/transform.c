@@ -277,6 +277,11 @@ SR_API int sr_transform_free(const struct sr_transform *t)
 	if (!t)
 		return SR_ERR_ARG;
 
+	/* The session must not run a freed transform. */
+	if (t->sdi && t->sdi->session)
+		t->sdi->session->transforms = g_slist_remove(
+			t->sdi->session->transforms, t);
+
 	ret = SR_OK;
 	if (t->module->cleanup)
 		ret = t->module->cleanup((struct sr_transform *)t);
