@@ -226,6 +226,12 @@ class Decoder(srd.Decoder):
 
         # CONTROL, SETUP stage
         elif request['type'] is None and self.transaction_type == 'SETUP':
+            if len(self.transaction_data) != 8:
+                self.putr(self.ss_transaction, self.es_transaction, [4,
+                    ['ERR: SETUP data has %d bytes, expected 8' %
+                     len(self.transaction_data)]])
+                del self.request[(addr, ep)]
+                return
             request['setup_data'] = self.transaction_data
             request['wLength'] = struct.unpack('<H',
                 bytes(self.transaction_data[6:8]))[0]

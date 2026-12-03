@@ -208,7 +208,8 @@ class Decoder(srd.Decoder):
 
     def reset_state(self):
         '''Line reset (or equivalent), wait for a new pending SWD request.'''
-        if self.state != 'REQ': # Emit a Python data item.
+        # Emit a Python data item for an interrupted request.
+        if self.state not in ('UNKNOWN', 'REQ'):
             self.put_python_data()
         # Clear state.
         self.bits = ''

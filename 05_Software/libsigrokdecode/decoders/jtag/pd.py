@@ -101,6 +101,7 @@ class Decoder(srd.Decoder):
         self.saved_item = None
         self.first = True
         self.first_bit = True
+        self.bit_open = False
 
     def start(self):
         self.out_python = self.register(srd.OUTPUT_PYTHON)
@@ -165,30 +166,25 @@ class Decoder(srd.Decoder):
         # Rising TCK edges always advance the state machine.
         self.advance_state_machine(tms)
 
-        if self.first:
-            # Save the start sample and item for later (no output yet).
-            self.ss_item = self.samplenum
-            self.first = False
-        else:
-            # Output the saved item (from the last CLK edge to the current).
-            self.es_item = self.samplenum
-            # Output the old state (from last rising TCK edge to current one).
-            self.putx([jtag_states.index(self.oldstate.value), [self.oldstate.value]])
-            self.putp(['NEW STATE', self.state.value])
+        # The saved item ends here (from the last CLK edge to the current).
+        self.es_item = self.samplenum
 
-        # Upon SHIFT-*/EXIT1-* collect the current TDI/TDO values.
-        if self.oldstate.value.startswith('SHIFT-') or \
-           self.oldstate.value.startswith('EXIT1-'):
+        # Data shifts on the TCK edges in SHIFT-*. The edge that leaves
+        # EXIT1-* only ends the last bit (EXIT1 -> PAUSE shifts nothing).
+        shifting = self.oldstate.value.startswith('SHIFT-')
+        if shifting or self.oldstate.value.startswith('EXIT1-'):
             if self.first_bit:
                 self.ss_bitstring = self.samplenum
                 self.first_bit = False
-            else:
+            elif self.bit_open:
                 self.putx([16, [str(self.bits_tdi[-1])]])
                 self.putx([17, [str(self.bits_tdo[-1])]])
                 # Use self.samplenum as ES of the previous bit.
                 self.bits_samplenums_tdi[-1][1] = self.samplenum
                 self.bits_samplenums_tdo[-1][1] = self.samplenum
+            self.bit_open = shifting
 
+        if shifting:
             self.bits_tdi.append(tdi)
             self.bits_tdo.append(tdo)
 
@@ -204,28 +200,38 @@ class Decoder(srd.Decoder):
             t = self.state.value[-2:] + ' TDI'
             self.bits_tdi.reverse()
             self.bits_samplenums_tdi.reverse()
-            b = ''.join(map(str, self.bits_tdi[1:]))
+            b = ''.join(map(str, self.bits_tdi))
             h = ' (0x%x' % int('0b0' + b, 2) + ')'
-            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdi[1:])) + ' bits'
+            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdi)) + ' bits'
             self.putx_bs([18, [s]])
-            self.putp_bs([t, [b, self.bits_samplenums_tdi[1:]]])
+            self.putp_bs([t, [b, self.bits_samplenums_tdi]])
             self.bits_tdi = []
             self.bits_samplenums_tdi = []
 
             t = self.state.value[-2:] + ' TDO'
             self.bits_tdo.reverse()
             self.bits_samplenums_tdo.reverse()
-            b = ''.join(map(str, self.bits_tdo[1:]))
+            b = ''.join(map(str, self.bits_tdo))
             h = ' (0x%x' % int('0b0' + b, 2) + ')'
-            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdo[1:])) + ' bits'
+            s = t + ': ' + b + h + ', ' + str(len(self.bits_tdo)) + ' bits'
             self.putx_bs([19, [s]])
-            self.putp_bs([t, [b, self.bits_samplenums_tdo[1:]]])
+            self.putp_bs([t, [b, self.bits_samplenums_tdo]])
             self.bits_tdo = []
             self.bits_samplenums_tdo = []
 
             self.first_bit = True
+            self.bit_open = False
 
             self.ss_bitstring = self.samplenum
+
+        # Publish the state after the bitstrings of the scan it ends, so
+        # stacked decoders see UPDATE-* with that scan's data.
+        if self.first:
+            self.first = False
+        else:
+            # Output the old state (from last rising TCK edge to current one).
+            self.putx([jtag_states.index(self.oldstate.value), [self.oldstate.value]])
+            self.putp(['NEW STATE', self.state.value])
 
         self.ss_item = self.samplenum
 

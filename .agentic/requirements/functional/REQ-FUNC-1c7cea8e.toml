@@ -17,7 +17,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/swd/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_debug.py::test_swd_strict_start_decodes_after_line_reset",
+]
 
 
 spec = ""
@@ -26,4 +28,4 @@ priority = "normal"   # low | normal | high
 rationale = "SWD is the default debug port of Cortex-M targets."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

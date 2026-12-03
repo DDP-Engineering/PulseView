@@ -20,6 +20,9 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_buses.py::test_eeprom24xx_generic_transfers",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_eeprom24xx_two_address_byte_transfers",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_eeprom24xx_address_only_write_on_two_address_byte_part",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_eeprom24xx_sequential_current_address_read",
 ]
 
 
@@ -29,4 +32,4 @@ priority = "normal"   # low | normal | high
 rationale = "24xx EEPROMs are the most common I2C memory; the chip table decides how addresses are parsed."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

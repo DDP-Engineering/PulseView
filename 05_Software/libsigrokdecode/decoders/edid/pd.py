@@ -665,7 +665,7 @@ class Decoder(srd.Decoder):
     def decode_data_block_collection(self, cache, sn):
         offset = 0
         while offset < len(cache):
-            length = 1 + cache[offset] & 0x1f
+            length = 1 + (cache[offset] & 0x1f)
             tag = cache[offset] >> 5
             self.decode_data_block(tag, cache[offset:offset + length], sn[offset:])
             offset += length

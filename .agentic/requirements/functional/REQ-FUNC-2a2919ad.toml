@@ -17,7 +17,10 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/can/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_can.py::test_can_crc_mismatch_is_reported",
+    "02_Tools/test/libsigrokdecode/test_can.py::test_can_fd_crc_value_excludes_stuff_count",
+]
 
 
 spec = ""
@@ -26,4 +29,4 @@ priority = "normal"   # low | normal | high
 rationale = "CAN is the main automotive and industrial bus users analyse."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

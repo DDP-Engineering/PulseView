@@ -21,7 +21,11 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/common/sdcard/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_sdcard_spi_r1_error_flags",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_sdcard_spi_unknown_acmd",
+    "02_Tools/test/libsigrokdecode/test_memory.py::test_sdcard_spi_two_single_block_reads",
+]
 
 
 spec = ""
@@ -30,4 +34,4 @@ priority = "normal"   # low | normal | high
 rationale = "Card initialization failures are diagnosed from exactly this command/response sequence."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

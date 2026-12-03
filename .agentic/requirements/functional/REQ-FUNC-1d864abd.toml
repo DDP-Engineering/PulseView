@@ -21,6 +21,7 @@ linked_tests = [
     "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_mode0_with_cs",
     "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_mode3_wordsize_and_bitorder",
     "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_without_cs",
+    "02_Tools/test/libsigrokdecode/test_buses.py::test_spi_cs_deasserted_mid_word_is_warned",
 ]
 
 
@@ -30,4 +31,4 @@ priority = "high"   # low | normal | high
 rationale = "spi is the base of every SPI chip decoder (spiflash, sdcard_spi, avr_isp, adxl345, cc1101, nrf24l01, ...)."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

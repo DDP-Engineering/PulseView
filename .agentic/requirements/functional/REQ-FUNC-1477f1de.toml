@@ -21,6 +21,8 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_logic.py::test_jtag_idcode_scan",
+    "02_Tools/test/libsigrokdecode/test_debug.py::test_jtag_pause_excursion_adds_no_bits",
+    "02_Tools/test/libsigrokdecode/test_debug.py::test_cjtag_pause_excursion_adds_no_bits",
 ]
 
 
@@ -30,4 +32,4 @@ priority = "normal"   # low | normal | high
 rationale = "jtag_ejtag and jtag_stm32 stack on these packets."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

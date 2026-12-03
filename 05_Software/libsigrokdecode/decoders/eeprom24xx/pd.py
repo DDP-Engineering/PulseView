@@ -100,6 +100,7 @@ class Decoder(srd.Decoder):
         self.packets = []
         self.bytebuf = []
         self.is_cur_addr_read = False
+        self.is_seq_cur_addr_read = False
         self.is_random_access_read = False
         self.is_seq_random_read = False
         self.is_byte_write = False
@@ -183,10 +184,12 @@ class Decoder(srd.Decoder):
         return 'addr=%s, %s' % (a, d)
 
     def decide_on_seq_or_rnd_read(self):
-        if len(self.bytebuf) < 2:
+        # Word address bytes, then the bytes read.
+        n = self.chip['addr_bytes'] + 1
+        if len(self.bytebuf) < n:
             self.reset_variables()
             return
-        if len(self.bytebuf) == 2:
+        if len(self.bytebuf) == n:
             self.is_random_access_read = True
         else:
             self.is_seq_random_read = True
@@ -221,6 +224,18 @@ class Decoder(srd.Decoder):
                        'Current address read', 'Cur addr read', 'CAR', 'C']])
             self.putbin([0, bytes([self.bytebuf[0]])])
             self.addr_counter += 1
+        elif self.is_seq_cur_addr_read:
+            # Sequential current address read: no word address, two or
+            # more data bytes.
+            for p in self.packets[1:]:
+                self.put_data_byte(p)
+                self.addr_counter += 1
+            self.put(self.packets[1][0], self.packets[-1][1], self.out_ann,
+                [8, ['Data', 'D']])
+            self.putb([14, ['Sequential current address read: %s' % \
+                       self.hexbytes(0), 'Sequential current address read',
+                       'Seq cur addr read', 'SCAR', 'S']])
+            self.putbin([0, bytes(self.bytebuf)])
         elif self.is_random_access_read:
             # Random access read: word address, one data byte.
             self.put_control_word(self.packets[idx][4])
@@ -272,16 +287,12 @@ class Decoder(srd.Decoder):
 
     def handle_r_get_ack_nack_after_word_addr_or_byte(self):
         if self.cmd == 'ACK':
-            self.state = 'R GET RESTART'
+            # The master reads on: sequential current address read.
+            self.is_seq_cur_addr_read = True
+            self.state = 'R READ BYTE'
         elif self.cmd == 'NACK':
             self.is_cur_addr_read = True
             self.state = 'GET STOP AFTER LAST BYTE'
-        else:
-            self.reset_variables()
-
-    def handle_r_get_restart(self):
-        if self.cmd == 'RESTART':
-            self.state = 'R READ BYTE'
         else:
             self.reset_variables()
 
@@ -344,11 +355,13 @@ class Decoder(srd.Decoder):
             self.packet_append()
             self.state = 'W GET ACK NACK AFTER BYTE WAS WRITTEN'
         elif self.cmd == 'STOP':
-            if len(self.bytebuf) < 2:
+            # Word address bytes, then the bytes written.
+            n = self.chip['addr_bytes'] + 1
+            if len(self.bytebuf) < n:
                 self.reset_variables()
                 return
             self.es_block = self.es
-            if len(self.bytebuf) == 2:
+            if len(self.bytebuf) == n:
                 self.is_byte_write = True
             else:
                 self.is_page_write = True

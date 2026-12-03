@@ -21,7 +21,9 @@ affected_paths = [
     "05_Software/libsigrokdecode/decoders/usb_request/__init__.py",
 ]
 
-linked_tests = []
+linked_tests = [
+    "02_Tools/test/libsigrokdecode/test_usb_edid.py::test_usb_request_short_setup_data_is_an_error",
+]
 
 
 spec = ""
@@ -30,4 +32,4 @@ priority = "normal"   # low | normal | high
 rationale = "USB 1.x enumeration problems are diagnosed with this stack; the pcap export opens in Wireshark."        # why this behavior exists, if not obvious
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

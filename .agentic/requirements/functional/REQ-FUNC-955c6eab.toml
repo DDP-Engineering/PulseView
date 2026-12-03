@@ -26,6 +26,7 @@ affected_paths = [
 
 linked_tests = [
     "02_Tools/test/libsigrokdecode/test_samplerate.py::test_remaining_timing_decoders_refuse_without_samplerate",
+    "02_Tools/test/libsigrokdecode/test_usb_edid.py::test_edid_cea_data_block_of_31_bytes",
 ]
 
 
