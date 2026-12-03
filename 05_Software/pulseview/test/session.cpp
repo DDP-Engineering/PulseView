@@ -1,6 +1,7 @@
 // Characterizes REQ-FUNC-3c35d17b, REQ-FUNC-5659d427, REQ-FUNC-1251a29b and REQ-FUNC-e43f7a9d: pv::Session with libsigrok's demo driver.
 
 #include <memory>
+#include <unordered_set>
 #include <vector>
 
 #include <boost/test/unit_test.hpp>
@@ -21,10 +22,14 @@
 
 using pv::DeviceManager;
 using pv::Session;
+using pv::data::Logic;
+using pv::data::LogicSegment;
 using pv::data::SignalBase;
+using pv::data::SignalData;
 using pv::devices::HardwareDevice;
 using std::make_shared;
 using std::shared_ptr;
+using std::unordered_set;
 using std::vector;
 using test::DemoSession;
 
@@ -238,6 +243,30 @@ BOOST_AUTO_TEST_CASE(signal_index_counters_count_per_type)
 	BOOST_CHECK_EQUAL(session.get_next_signal_index(SignalBase::MathChannel), 1U);
 	BOOST_CHECK_EQUAL(session.get_next_signal_index(SignalBase::MathChannel), 2U);
 	BOOST_CHECK_EQUAL(session.get_next_signal_index(SignalBase::DecodeChannel), 1U);
+}
+
+BOOST_AUTO_TEST_CASE(trigger_position_counts_only_its_own_segment)
+{
+	// PV-011: the trigger position was the sample count summed over all
+	// segments, so a trigger in segment 1 or later was placed too late.
+	auto logic = make_shared<Logic>(8);
+	const vector<uint8_t> samples(1000, 0);
+	for (uint32_t id = 0; id < 3; id++) {
+		auto segment = make_shared<LogicSegment>(*logic, id, 1, 1000);
+		logic->push_segment(segment);
+		// Segment 2 is still being filled: 250 samples so far.
+		segment->append_payload((void*)samples.data(), (id < 2) ? 1000 : 250);
+	}
+	auto short_logic = make_shared<Logic>(8);
+	auto short_segment = make_shared<LogicSegment>(*short_logic, 0, 1, 1000);
+	short_logic->push_segment(short_segment);
+	short_segment->append_payload((void*)samples.data(), 400);
+
+	const unordered_set< shared_ptr<SignalData> > all_data = {logic, short_logic};
+	BOOST_CHECK_EQUAL(Session::trigger_sample_in_segment(all_data, 0), 1000U);
+	BOOST_CHECK_EQUAL(Session::trigger_sample_in_segment(all_data, 2), 250U);
+	// A frame whose first samples have not arrived yet starts at 0.
+	BOOST_CHECK_EQUAL(Session::trigger_sample_in_segment(all_data, 3), 0U);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

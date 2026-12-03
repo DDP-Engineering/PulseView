@@ -7,10 +7,10 @@ title = "Save sample data through a libsigrok output format"
 status = "active"
 
 requirement = """
-When saving, the store session shall write the first segment of every enabled logic and analog channel, limited to the given sample range in either order and clipped to the segment length (the whole segment for an empty range), through the chosen libsigrok output format preceded by a samplerate meta packet and a header with the acquisition start time, in blocks of at most 10 MiB per channel type, reporting progress and stopping early on cancel; if a channel has no data, none is enabled, or the range starts beyond the data, then it shall fail with 'Can't save logic channel without data.', 'Can't save analog channel without data.', 'No channels enabled.' or 'Can't save range without sample data.' respectively.
+When saving, the store session shall write every segment of every enabled logic and analog channel one after the other, up to the smallest segment count among those channels and each clipped to the shortest of its channels, or only the first segment when a sample range with two different ends is given, limited to that range in either order and clipped to the shortest of its channels (a range with equal ends counts as no range), through the chosen libsigrok output format preceded by a samplerate meta packet and a header with the acquisition start time, in blocks of at most 10 MiB per channel type, reporting progress and stopping early on cancel; if a channel has no data, none is enabled, or the range starts beyond the data, then it shall fail with 'Can't save logic channel without data.', 'Can't save analog channel without data.', 'No channels enabled.' or 'Can't save range without sample data.' respectively.
 """
 
-verification = "Save a demo capture to srzip and to csv and reload both; save a cursor range and check the sample count; try to save with all channels disabled and observe the error."
+verification = "Capture three demo frames of 1000 samples and save them: through binary with eight logic channels the file holds 3000 bytes, through analog with one analog channel it holds 3000 sample lines; an unframed capture of 500 samples saves 500 sample lines. Save the three frames with the range (900, 100) and get 800 bytes, with (500, 5000) and get 500, with (500, 500) and get 3000; the range (1500, 2000) fails with 'Can't save range without sample data.'. Manual: try to save with all channels disabled and observe 'No channels enabled.'."
 
 affected_paths = [
     "05_Software/pulseview/pv/storesession.cpp",
@@ -18,6 +18,10 @@ affected_paths = [
 ]
 
 linked_tests = [
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/every_logic_segment_is_saved",
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/sample_range_is_taken_from_the_first_segment",
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/range_beyond_the_data_is_an_error",
+    "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/every_analog_segment_is_saved",
     "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/analog_channel_keeps_its_quantity_and_unit",
     "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/unopenable_file_is_an_error",
     "05_Software/pulseview/test/storesession.cpp::StoreSessionTest/failed_write_is_not_reported_as_success",
@@ -26,7 +30,7 @@ linked_tests = [
 spec = ""
 
 priority = "normal"
-rationale = ""
+rationale = "Segments follow each other in the file without a mark between them: srzip has no segment concept and libsigrokcxx cannot create frame packets."
 
 created = 2026-12-02
 updated = 2026-12-03

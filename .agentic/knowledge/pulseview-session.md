@@ -86,10 +86,10 @@ data to a file on its own thread.
 | Change requested | Start with | Focused verification |
 |---|---|---|
 | Acquisition start/stop or state | `Session::start_capture`, `sample_thread_proc` | none automated |
-| Datafeed, segments, triggers | `Session::data_feed_in`, `feed_in_*` | none automated |
+| Datafeed, segments, triggers | `Session::data_feed_in`, `feed_in_*`, `trigger_sample_in_segment` | `test/session.cpp` |
 | What a `.pvs` / saved session contains | `Session::save_setup`, `save_settings` | none automated |
 | File loading and `-I` options | `Session::load_file`, `input_format_options` | none automated |
-| Saving / export | `StoreSession::start`, `store_proc` | none automated |
+| Saving / export | `StoreSession::start`, `store_proc` | `test/storesession.cpp` |
 | Device scan, `-d` spec, matching | `DeviceManager` constructor, `find_device_from_info` | none automated |
 
 ## Key behaviors

@@ -7,17 +7,23 @@ title = "Edit marker times in a timestamp spin box"
 status = "active"
 
 requirement = """
-The timestamp spin box shall display its value in seconds with the configured number of decimals (default 9) and a '+' sign for positive values, step by its single step (default 1 µs) without limits, accept an optionally signed decimal number of seconds when editing finishes (restoring the previous text when the input does not start with a number), and emit valueChanged only when the value changes.
+The timestamp spin box shall display its value in seconds with the configured number of decimals (default 9) and a '+' sign for positive values, step by its single step (default 1 µs) without limits, take the text as a time in seconds when editing finishes if the whole text is an optional sign, a decimal number, an optional exponent, an optional SI prefix from y to Y (u, µ or the Greek mu for micro) and an optional unit 's' whose exponent and prefix together make a power of ten from -30 to 30, restoring the previous text for any other input, and emit valueChanged only when the value changes.
 """
 
-verification = "Open a flag's popup, type '-0.25' and observe the flag move to -250 ms; use the arrows and observe 1 µs steps."
+verification = "Type '250', ' +2.5 s' and '-0.125' and read 250 s, 2.5 s and -0.125 s; type '1 ms', '-3 us', '5 µs' (micro sign), '20 n', '2 ks', '1e-3', '2.5E2 ms' and '1e33 y' and read 1 ms, -3 µs, 5 µs, 20 ns, 2000 s, 1 ms, 250 ms and 1e9 s; type '1 xs', 'abc 5', '5 s 5', '', '1e99999999999', '1e2147483647 k', '1e31' and '1e-28 n' and see the previous value kept. Manual: in a flag's popup, type '-0.25' and see the flag move to -250 ms; use the arrows and see 1 µs steps."
 
 affected_paths = [
     "05_Software/pulseview/pv/widgets/timestampspinbox.cpp",
     "05_Software/pulseview/pv/widgets/timestampspinbox.hpp",
 ]
 
-linked_tests = []
+linked_tests = [
+    "05_Software/pulseview/test/view/timestampspinbox.cpp::TimestampSpinBoxTest/plain_numbers_are_seconds",
+    "05_Software/pulseview/test/view/timestampspinbox.cpp::TimestampSpinBoxTest/si_prefix_scales_the_value",
+    "05_Software/pulseview/test/view/timestampspinbox.cpp::TimestampSpinBoxTest/exponent_is_honoured",
+    "05_Software/pulseview/test/view/timestampspinbox.cpp::TimestampSpinBoxTest/malformed_text_keeps_the_old_value",
+    "05_Software/pulseview/test/view/timestampspinbox.cpp::TimestampSpinBoxTest/out_of_range_exponent_keeps_the_old_value",
+]
 
 spec = ""
 
@@ -25,4 +31,4 @@ priority = "normal"
 rationale = ""
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03

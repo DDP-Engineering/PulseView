@@ -79,6 +79,9 @@ analog signal into a one-bit logic signal.
 - A container's sample rate defaults to 1 Hz so time math never divides by
   zero.
 - Converted logic data has unit size 1 and one segment per analog segment.
+- An `AnalogSegment`'s range starts empty (min above max) and reports
+  (0, 0) until a sample is counted; the trace view's autorange adds 0
+  itself, the A2L Signal-average threshold does not.
 
 ## Change map
 
@@ -86,7 +89,7 @@ analog signal into a one-bit logic signal.
 |---|---|---|
 | Chunk storage, iterators, memory | `Segment::append_samples`, `get_raw_samples` | `test/data/segment.cpp` |
 | Logic edge extraction / mip-maps | `LogicSegment::get_subsampled_edges`, `append_payload_to_mipmap` | none live (`test/data/logicsegment.cpp` disabled) |
-| Analog envelope / min-max | `AnalogSegment::append_payload_to_envelope_levels` | none live (`test/data/analogsegment.cpp` disabled) |
+| Analog envelope / min-max | `AnalogSegment::append_payload_to_envelope_levels` | `test/data/analogsegment_envelope.cpp` |
 | Signal names, colours, saved attributes | `SignalBase::set_name`, `save_settings` | none automated |
 | A2L conversion and presets | `SignalBase::get_conversion_thresholds`, `conversion_thread_proc` | none automated |
 

@@ -194,6 +194,15 @@ public:
 
 	vector<util::Timestamp> get_triggers(uint32_t segment_id) const;
 
+	/**
+	 * Returns the sample number at which a trigger that arrives now lies
+	 * within the given segment: the highest sample count that any of the
+	 * signal data containers holds for that segment.
+	 */
+	static uint64_t trigger_sample_in_segment(
+		const unordered_set< shared_ptr<data::SignalData> >& all_data,
+		uint32_t segment_id);
+
 	void register_view(shared_ptr<views::ViewBase> view);
 	void deregister_view(shared_ptr<views::ViewBase> view);
 	bool has_view(shared_ptr<views::ViewBase> view);

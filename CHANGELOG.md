@@ -31,6 +31,8 @@ vendored sigrok stack. Entries before December 2026 keep their original form.
 - PulseView: a failed chunk allocation no longer double-frees; appending after a memory trim is safe.
 - PulseView: replacing a signal's data stops forwarding the old data; `split_string("")` no longer loops.
 - PulseView: metadata value names list `end_sample` and `text` separately.
+- PulseView: a save writes every segment, not only the first; a trigger is timed within its own segment.
+- PulseView: an analog segment's range no longer includes 0; a typed time honours SI prefixes and exponents.
 - libsigrok: a serialcomm option without `=` is rejected instead of crashing; a failed transform init adds nothing.
 - libsigrokdecode: `srd_inst_new()` with NULL options applies the defaults; `SRD_ERR_TERM_REQ` has a name.
 - Decoders: ipv4 reads DF and MF from the flag bits; ipv4 and udp drop the Ethernet padding after the packet.

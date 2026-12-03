@@ -1450,26 +1450,27 @@ void Session::feed_in_meta(shared_ptr<Meta> meta)
 	signals_changed();
 }
 
-void Session::feed_in_trigger()
+uint64_t Session::trigger_sample_in_segment(
+	const unordered_set< shared_ptr<data::SignalData> >& all_data,
+	uint32_t segment_id)
 {
-	// The channel containing most samples should be most accurate
+	// The channel containing most samples should be most accurate. Only the
+	// trigger's own segment counts, as each segment starts at sample 0.
 	uint64_t sample_count = 0;
 
-	{
-		for (const shared_ptr<pv::data::SignalData>& d : all_signal_data_) {
-			assert(d);
-			uint64_t temp_count = 0;
+	for (const shared_ptr<pv::data::SignalData>& d : all_data) {
+		assert(d);
 
-			const vector< shared_ptr<pv::data::Segment> > segments =
-				d->segments();
-			for (const shared_ptr<pv::data::Segment> &s : segments)
-				temp_count += s->get_sample_count();
-
-			if (temp_count > sample_count)
-				sample_count = temp_count;
-		}
+		for (const shared_ptr<pv::data::Segment> &s : d->segments())
+			if (s->segment_id() == segment_id)
+				sample_count = max(sample_count, s->get_sample_count());
 	}
 
+	return sample_count;
+}
+
+void Session::feed_in_trigger()
+{
 	uint32_t segment_id = 0;  // Default segment when no frames are used
 
 	// If a frame began, we'd ideally be able to use the highest segment ID for
@@ -1484,7 +1485,9 @@ void Session::feed_in_trigger()
 			segment_id++;
 	}
 
-	// TODO Create timestamp from segment start time + segment's current sample count
+	const uint64_t sample_count =
+		trigger_sample_in_segment(all_signal_data_, segment_id);
+
 	util::Timestamp timestamp = sample_count / get_samplerate();
 	trigger_list_.emplace_back(segment_id, timestamp);
 	trigger_event(segment_id, timestamp);

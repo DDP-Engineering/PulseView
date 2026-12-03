@@ -84,6 +84,10 @@ public:
 	float get_sample(int64_t sample_num) const;
 	void get_samples(int64_t start_sample, int64_t end_sample, float* dest) const;
 
+	/**
+	 * Returns the lowest and highest sample value counted so far, or (0, 0)
+	 * when none has been counted yet.
+	 */
 	const pair<float, float> get_min_max() const;
 
 	float* get_iterator_value_ptr(SegmentDataIterator* it);

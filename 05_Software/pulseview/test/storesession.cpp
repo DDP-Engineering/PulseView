@@ -1,10 +1,12 @@
-// Tests pv::StoreSession: saving demo captures through libsigrok's analog
-// output module (one text line per sample, with its unit).
+// Tests pv::StoreSession: saving demo captures through libsigrok's binary
+// (raw logic) and analog (one text line per sample, with unit) output modules.
 
 #include <atomic>
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>
+#include <utility>
 
 #include <boost/test/unit_test.hpp>
 
@@ -25,6 +27,7 @@ using pv::StoreSession;
 using std::atomic;
 using std::make_pair;
 using std::map;
+using std::pair;
 using std::shared_ptr;
 using std::string;
 using test::DemoSession;
@@ -33,9 +36,10 @@ namespace {
 
 struct Store
 {
-	Store(DemoSession& d, const string& format, const string& file_name) :
+	Store(DemoSession& d, const string& format, const string& file_name,
+			pair<uint64_t, uint64_t> range = make_pair(0, 0)) :
 		store(file_name, Session::sr_context->output_formats().at(format),
-			map<string, Glib::VariantBase>(), make_pair(0, 0), d.session)
+			map<string, Glib::VariantBase>(), range, d.session)
 	{
 		QObject::connect(&store, &StoreSession::store_successful,
 			[&]() { successful = true; });
@@ -67,6 +71,83 @@ QStringList analog_lines(const QString& file_name)
 }  // namespace
 
 BOOST_AUTO_TEST_SUITE(StoreSessionTest)
+
+BOOST_AUTO_TEST_CASE(every_logic_segment_is_saved)
+{
+	// PV-007: only the first segment of a multi-frame capture was saved.
+	DemoSession d(8, 0);
+	d.session.set_device(d.device);
+	d.configure(0, 3);
+	d.capture();
+
+	QTemporaryDir dir;
+	const QString file_name = dir.filePath("logic.bin");
+	Store s(d, "binary", file_name.toStdString());
+	BOOST_REQUIRE(s.run());
+	BOOST_CHECK(s.successful);
+
+	// Three frames of 1000 samples, one byte per sample.
+	BOOST_CHECK_EQUAL(QFile(file_name).size(), 3000);
+}
+
+BOOST_AUTO_TEST_CASE(sample_range_is_taken_from_the_first_segment)
+{
+	DemoSession d(8, 0);
+	d.session.set_device(d.device);
+	d.configure(0, 3);
+	d.capture();
+
+	QTemporaryDir dir;
+	// Either order; only the first of the three frames.
+	const QString file_name = dir.filePath("range.bin");
+	Store s(d, "binary", file_name.toStdString(), make_pair(900, 100));
+	BOOST_REQUIRE(s.run());
+	BOOST_CHECK(s.successful);
+	BOOST_CHECK_EQUAL(QFile(file_name).size(), 800);
+
+	// A range clipped at the end of the first frame.
+	const QString clipped = dir.filePath("clipped.bin");
+	Store c(d, "binary", clipped.toStdString(), make_pair(500, 5000));
+	BOOST_REQUIRE(c.run());
+	BOOST_CHECK_EQUAL(QFile(clipped).size(), 500);
+
+	// Equal ends are no range: every frame is saved.
+	const QString empty = dir.filePath("empty.bin");
+	Store e(d, "binary", empty.toStdString(), make_pair(500, 500));
+	BOOST_REQUIRE(e.run());
+	BOOST_CHECK_EQUAL(QFile(empty).size(), 3000);
+}
+
+BOOST_AUTO_TEST_CASE(range_beyond_the_data_is_an_error)
+{
+	DemoSession d(8, 0);
+	d.session.set_device(d.device);
+	d.configure(0, 3);
+	d.capture();
+
+	QTemporaryDir dir;
+	// The first frame holds 1000 samples; the later frames do not count.
+	Store s(d, "binary", dir.filePath("beyond.bin").toStdString(),
+		make_pair(1500, 2000));
+	BOOST_CHECK(!s.run());
+	BOOST_CHECK(!s.successful);
+	BOOST_CHECK(s.store.error() == "Can't save range without sample data.");
+}
+
+BOOST_AUTO_TEST_CASE(every_analog_segment_is_saved)
+{
+	DemoSession d(0, 1);
+	d.session.set_device(d.device);
+	d.configure(0, 3);
+	d.capture();
+
+	QTemporaryDir dir;
+	const QString file_name = dir.filePath("analog.txt");
+	Store s(d, "analog", file_name.toStdString());
+	BOOST_REQUIRE(s.run());
+
+	BOOST_CHECK_EQUAL(analog_lines(file_name).size(), 3000);
+}
 
 BOOST_AUTO_TEST_CASE(analog_channel_keeps_its_quantity_and_unit)
 {

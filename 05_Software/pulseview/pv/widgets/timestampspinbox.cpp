@@ -20,14 +20,36 @@
 #include "timestampspinbox.hpp"
 
 #include <QLineEdit>
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <QRegularExpression>
-#else
-#include <QRegExp>
-#endif
 
 namespace pv {
 namespace widgets {
+
+namespace {
+
+// The largest power of ten a typed time may have, either way; yocto and
+// yotta are 24, so this leaves room for a mantissa written with an exponent
+const int MaxExponent = 30;
+
+// Returns the power of ten that an SI prefix character stands for.
+int prefix_exponent(QChar prefix)
+{
+	static const QString prefixes = QString("yzafpn%1m").arg(QChar(0x03BC));
+
+	// Accept the Latin micro sign that keyboards type and plain u for the
+	// Greek mu that PulseView prints
+	if ((prefix == 'u') || (prefix == QChar(0x00B5)))
+		prefix = QChar(0x03BC);
+
+	const int below = prefixes.indexOf(prefix);
+	if (below >= 0)
+		return 3 * (below - prefixes.size());
+
+	const int above = QString("kMGTPEZY").indexOf(prefix);
+	return (above >= 0) ? 3 * (above + 1) : 0;
+}
+
+}  // namespace
 
 TimestampSpinBox::TimestampSpinBox(QWidget* parent)
 	: QAbstractSpinBox(parent)
@@ -97,33 +119,43 @@ void TimestampSpinBox::setValue(const pv::util::Timestamp& val)
 
 void TimestampSpinBox::on_editingFinished()
 {
-	static const auto re_pattern = R"(\s*([-+]?)\s*([0-9]+\.?[0-9]*).*)";
+	// The whole text must be a number with an optional exponent, followed
+	// by an optional SI prefix and an optional unit "s", e.g. "+1.5 ms",
+	// "2e-3" or "20 n". Captures: sign, mantissa, exponent, prefix.
+	static const QRegularExpression re(QString(
+		R"(^\s*([-+]?)\s*([0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE]([-+]?[0-9]+))?)"
+		R"(\s*([yzafpnu%1%2mkMGTPEZY]?)s?\s*$)").arg(QChar(0x03BC)).arg(QChar(0x00B5)));
 
-	bool has_match;
-	QStringList captures;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-	QRegularExpression re(re_pattern);
-	has_match = re.match(text()).hasMatch();
-	if (has_match) {
-		captures = re.match(text()).capturedTexts();
-	}
-#else
-	QRegExp re(re_pattern);
-	has_match = re.exactMatch(text());
-	if (has_match) {
-		captures = re.capturedTexts();
-	}
-#endif
+	const QRegularExpressionMatch match = re.match(text());
 
-	if (has_match) {
-		captures.removeFirst(); // remove entire match
-		QString str = captures.join("");
-		setValue(pv::util::Timestamp(str.toStdString()));
-
-	} else {
+	if (!match.hasMatch()) {
 		// replace the malformed entered string with the old value
 		updateEdit();
+		return;
 	}
+
+	QString mantissa = match.captured(2);
+	if (mantissa.startsWith('.'))
+		mantissa.prepend('0');
+	if (mantissa.endsWith('.'))
+		mantissa.append('0');
+
+	// 64 bits, so that adding the prefix to any int exponent cannot overflow
+	bool ok = true;
+	qint64 exponent = match.captured(3).isEmpty() ? 0 : match.captured(3).toInt(&ok);
+	if (!match.captured(4).isEmpty())
+		exponent += prefix_exponent(match.captured(4).at(0));
+
+	// An exponent that does not fit, or a power of ten beyond MaxExponent
+	// either way, keeps the old value like any other malformed input
+	if (!ok || (exponent < -MaxExponent) || (exponent > MaxExponent)) {
+		updateEdit();
+		return;
+	}
+
+	// Build the value in decimal so that it is exact
+	const QString str = match.captured(1) + mantissa + "e" + QString::number(exponent);
+	setValue(pv::util::Timestamp(str.toStdString()));
 }
 
 void TimestampSpinBox::updateEdit()

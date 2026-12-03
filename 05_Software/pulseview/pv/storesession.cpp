@@ -18,6 +18,8 @@
  */
 
 #include <cassert>
+#include <climits>
+#include <cstdint>
 
 #include "storesession.hpp"
 
@@ -40,6 +42,7 @@ using std::ios_base;
 using std::lock_guard;
 using std::make_pair;
 using std::map;
+using std::max;
 using std::min;
 using std::mutex;
 using std::pair;
@@ -97,79 +100,98 @@ bool StoreSession::start()
 {
 	const vector< shared_ptr<data::SignalBase> > sigs(session_.signalbases());
 
-	shared_ptr<data::Segment> any_segment;
-	shared_ptr<data::LogicSegment> lsegment;
+	// All logic channels share the same data segments, each analog channel
+	// has its own segments
+	deque< shared_ptr<data::LogicSegment> > lsegments;
+	bool have_logic = false;
 	vector< shared_ptr<data::SignalBase> > achannel_list;
-	vector< shared_ptr<data::AnalogSegment> > asegment_list;
+	vector< deque< shared_ptr<data::AnalogSegment> > > asegment_lists;
 
 	for (const shared_ptr<data::SignalBase>& signal : sigs) {
 		if (!signal->enabled())
 			continue;
 
 		if (signal->type() == data::SignalBase::LogicChannel) {
-			// All logic channels share the same data segments
-			shared_ptr<data::Logic> ldata = signal->logic_data();
-
-			const deque< shared_ptr<data::LogicSegment> > &lsegments =
-				ldata->logic_segments();
+			lsegments = signal->logic_data()->logic_segments();
 
 			if (lsegments.empty()) {
 				error_ = tr("Can't save logic channel without data.");
 				return false;
 			}
 
-			lsegment = lsegments.front();
-			any_segment = lsegment;
+			have_logic = true;
 		}
 
 		if (signal->type() == data::SignalBase::AnalogChannel) {
-			// Each analog channel has its own segments
-			shared_ptr<data::Analog> adata = signal->analog_data();
-
 			const deque< shared_ptr<data::AnalogSegment> > &asegments =
-				adata->analog_segments();
+				signal->analog_data()->analog_segments();
 
 			if (asegments.empty()) {
 				error_ = tr("Can't save analog channel without data.");
 				return false;
 			}
 
-			asegment_list.push_back(asegments.front());
-			any_segment = asegments.front();
-
+			asegment_lists.push_back(asegments);
 			achannel_list.push_back(signal);
 		}
 	}
 
-	if (!any_segment) {
+	if (!have_logic && achannel_list.empty()) {
 		error_ = tr("No channels enabled.");
 		return false;
 	}
 
-	// Check whether the user wants to export a certain sample range
-	uint64_t end_sample;
+	// Save every segment in turn, unless the user wants to export a certain
+	// sample range, which refers to the first segment
+	const bool save_all = (sample_range_.first == sample_range_.second);
 
-	if (sample_range_.first == sample_range_.second) {
-		// No sample range specified, save everything we have
-		start_sample_ = 0;
-		sample_count_ =	any_segment->get_sample_count();
-	} else {
-		if (sample_range_.first > sample_range_.second) {
-			start_sample_ = sample_range_.second;
-			end_sample = min(sample_range_.first, any_segment->get_sample_count());
-			sample_count_ = end_sample - start_sample_;
-		} else {
-			start_sample_ = sample_range_.first;
-			end_sample = min(sample_range_.second, any_segment->get_sample_count());
-			sample_count_ = end_sample - start_sample_;
+	size_t segment_count = have_logic ? lsegments.size() : SIZE_MAX;
+	for (const deque< shared_ptr<data::AnalogSegment> >& asegments : asegment_lists)
+		segment_count = min(segment_count, asegments.size());
+	if (!save_all)
+		segment_count = 1;
+
+	vector<Part> parts;
+	sample_count_ = 0;
+
+	for (size_t i = 0; i < segment_count; i++) {
+		Part part;
+		uint64_t available = UINT64_MAX;
+
+		if (have_logic) {
+			part.lsegment = lsegments[i];
+			available = part.lsegment->get_sample_count();
 		}
+
+		for (const deque< shared_ptr<data::AnalogSegment> >& asegments : asegment_lists) {
+			part.asegments.push_back(asegments[i]);
+			available = min(available, asegments[i]->get_sample_count());
+		}
+
+		if (save_all) {
+			part.start_sample = 0;
+			part.sample_count = available;
+		} else {
+			const uint64_t first = min(sample_range_.first, sample_range_.second);
+			const uint64_t last = max(sample_range_.first, sample_range_.second);
+
+			// Make sure the sample range is valid
+			if (first > available) {
+				error_ = tr("Can't save range without sample data.");
+				return false;
+			}
+
+			part.start_sample = first;
+			part.sample_count = min(last, available) - first;
+		}
+
+		sample_count_ += part.sample_count;
+		parts.push_back(part);
 	}
 
-	// Make sure the sample range is valid
-	if (start_sample_ > any_segment->get_sample_count()) {
-		error_ = tr("Can't save range without sample data.");
-		return false;
-	}
+	const uint64_t samplerate = have_logic ?
+		parts.front().lsegment->samplerate() :
+		parts.front().asegments.front()->samplerate();
 
 	// Begin storing
 	try {
@@ -191,8 +213,7 @@ bool StoreSession::start()
 
 		output_ = output_format_->create_output(file_name_, device, options);
 		auto meta = context->create_meta_packet(
-			{{ConfigKey::SAMPLERATE, Glib::Variant<guint64>::create(
-				any_segment->samplerate())}});
+			{{ConfigKey::SAMPLERATE, Glib::Variant<guint64>::create(samplerate)}});
 		output_->receive(meta);
 
 		auto header = context->create_header_packet(session_.get_acquisition_start_time());
@@ -202,8 +223,7 @@ bool StoreSession::start()
 		return false;
 	}
 
-	thread_ = std::thread(&StoreSession::store_proc, this,
-		achannel_list, asegment_list, lsegment);
+	thread_ = std::thread(&StoreSession::store_proc, this, achannel_list, parts);
 
 	// Save session setup if we're saving to srzip and the user wants it
 	GlobalSettings settings;
@@ -233,8 +253,7 @@ void StoreSession::cancel()
 }
 
 void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_list,
-	vector< shared_ptr<data::AnalogSegment> > asegment_list,
-	shared_ptr<data::LogicSegment> lsegment)
+	vector<Part> parts)
 {
 	unsigned progress_scale = 0;
 
@@ -243,13 +262,13 @@ void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_li
 	unsigned int lsamples_per_block = INT_MAX;
 	unsigned int asamples_per_block = INT_MAX;
 
-	if (!asegment_list.empty()) {
+	if (!parts.front().asegments.empty()) {
 		// We assume all analog channels use the sample unit size
-		aunit_size = asegment_list.front()->unit_size();
+		aunit_size = parts.front().asegments.front()->unit_size();
 		asamples_per_block = BlockSize / aunit_size;
 	}
-	if (lsegment) {
-		lunit_size = lsegment->unit_size();
+	if (parts.front().lsegment) {
+		lunit_size = parts.front().lsegment->unit_size();
 		lsamples_per_block = BlockSize / lunit_size;
 	}
 
@@ -278,55 +297,61 @@ void StoreSession::store_proc(vector< shared_ptr<data::SignalBase> > achannel_li
 	const auto context = session_.device_manager().context();
 	bool failed = false;
 
-	while (!interrupt_ && sample_count_) {
-		progress_updated();
+	for (const Part& part : parts) {
+		uint64_t start_sample = part.start_sample;
+		uint64_t part_left = part.sample_count;
 
-		const uint64_t packet_len =
-			min((uint64_t)samples_per_block, sample_count_);
+		while (!interrupt_ && !failed && part_left) {
+			progress_updated();
 
-		try {
-			for (unsigned int i = 0; i < achannel_list.size(); i++) {
-				shared_ptr<sigrok::Channel> achannel = (achannel_list.at(i))->channel();
-				shared_ptr<data::AnalogSegment> asegment = asegment_list.at(i);
+			const uint64_t packet_len =
+				min((uint64_t)samples_per_block, part_left);
 
-				float *adata = new float[packet_len];
-				asegment->get_samples(start_sample_, start_sample_ + packet_len, adata);
+			try {
+				for (unsigned int i = 0; i < achannel_list.size(); i++) {
+					shared_ptr<sigrok::Channel> achannel = (achannel_list.at(i))->channel();
+					shared_ptr<data::AnalogSegment> asegment = part.asegments.at(i);
 
-				auto analog = context->create_analog_packet(
-					vector<shared_ptr<sigrok::Channel> >{achannel},
-					(float *)adata, packet_len,
-					aquantities.at(i), aunits.at(i), aflags.at(i));
-				const string adata_str = output_->receive(analog);
+					float *adata = new float[packet_len];
+					asegment->get_samples(start_sample, start_sample + packet_len, adata);
 
-				if (output_stream_.is_open())
-					output_stream_ << adata_str;
+					auto analog = context->create_analog_packet(
+						vector<shared_ptr<sigrok::Channel> >{achannel},
+						(float *)adata, packet_len,
+						aquantities.at(i), aunits.at(i), aflags.at(i));
+					const string adata_str = output_->receive(analog);
 
-				delete[] adata;
+					if (output_stream_.is_open())
+						output_stream_ << adata_str;
+
+					delete[] adata;
+				}
+
+				if (part.lsegment) {
+					const size_t data_size = packet_len * lunit_size;
+					uint8_t* ldata = new uint8_t[data_size];
+					part.lsegment->get_samples(start_sample, start_sample + packet_len, ldata);
+
+					auto logic = context->create_logic_packet((void*)ldata, data_size, lunit_size);
+					const string ldata_str = output_->receive(logic);
+
+					if (output_stream_.is_open())
+						output_stream_ << ldata_str;
+
+					delete[] ldata;
+				}
+			} catch (Error& error) {
+				lock_guard<mutex> lock(mutex_);
+				error_ = tr("Error while saving: ") + error.what();
+				failed = true;
+				break;
 			}
 
-			if (lsegment) {
-				const size_t data_size = packet_len * lunit_size;
-				uint8_t* ldata = new uint8_t[data_size];
-				lsegment->get_samples(start_sample_, start_sample_ + packet_len, ldata);
-
-				auto logic = context->create_logic_packet((void*)ldata, data_size, lunit_size);
-				const string ldata_str = output_->receive(logic);
-
-				if (output_stream_.is_open())
-					output_stream_ << ldata_str;
-
-				delete[] ldata;
-			}
-		} catch (Error& error) {
-			lock_guard<mutex> lock(mutex_);
-			error_ = tr("Error while saving: ") + error.what();
-			failed = true;
-			break;
+			part_left -= packet_len;
+			start_sample += packet_len;
+			sample_count_ -= packet_len;
+			units_stored_ = unit_count_ - (sample_count_ >> progress_scale);
 		}
-
-		sample_count_ -= packet_len;
-		start_sample_ += packet_len;
-		units_stored_ = unit_count_ - (sample_count_ >> progress_scale);
 	}
 
 	try {

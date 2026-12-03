@@ -23,6 +23,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <limits>
 #include <memory>
 
 #include <algorithm>
@@ -37,6 +38,7 @@ using std::max;
 using std::max_element;
 using std::min;
 using std::min_element;
+using std::numeric_limits;
 using std::pair;
 using std::unique_ptr;
 
@@ -51,8 +53,9 @@ const uint64_t AnalogSegment::EnvelopeDataUnit = 64 * 1024;	// bytes
 AnalogSegment::AnalogSegment(Analog& owner, uint32_t segment_id, uint64_t samplerate) :
 	Segment(segment_id, samplerate, sizeof(float)),
 	owner_(owner),
-	min_value_(0),
-	max_value_(0)
+	// An empty range: the first sample sets both ends
+	min_value_(numeric_limits<float>::infinity()),
+	max_value_(-numeric_limits<float>::infinity())
 {
 	lock_guard<recursive_mutex> lock(mutex_);
 	memset(envelope_levels_, 0, sizeof(envelope_levels_));
@@ -123,6 +126,10 @@ void AnalogSegment::get_samples(int64_t start_sample, int64_t end_sample,
 
 const pair<float, float> AnalogSegment::get_min_max() const
 {
+	// Before the first sample is counted the range is empty
+	if (min_value_ > max_value_)
+		return make_pair(0.0f, 0.0f);
+
 	return make_pair(min_value_, max_value_);
 }
 

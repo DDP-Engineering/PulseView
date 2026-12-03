@@ -85,9 +85,16 @@ public:
 	void cancel();
 
 private:
+	/// One segment to store: the logic segment and one analog segment per
+	/// analog channel, all with the same segment index, and the sample range.
+	struct Part {
+		shared_ptr<pv::data::LogicSegment> lsegment;
+		vector< shared_ptr<pv::data::AnalogSegment> > asegments;
+		uint64_t start_sample, sample_count;
+	};
+
 	void store_proc(vector< shared_ptr<data::SignalBase> > achannel_list,
-		vector< shared_ptr<pv::data::AnalogSegment> > asegment_list,
-		shared_ptr<pv::data::LogicSegment> lsegment);
+		vector<Part> parts);
 
 Q_SIGNALS:
 	void progress_updated();
@@ -113,7 +120,7 @@ private:
 	mutable mutex mutex_;
 	QString error_;
 
-	uint64_t start_sample_, sample_count_;
+	uint64_t sample_count_;
 };
 
 }  // namespace pv

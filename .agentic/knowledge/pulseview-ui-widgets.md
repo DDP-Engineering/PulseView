@@ -17,7 +17,8 @@ bubble) and `PopupToolButton`, `ColorButton`/`ColorPopup`/`WellArray`,
 time editor), and `FlowLayout`.
 
 Start at the widget's own file under `05_Software/pulseview/pv/widgets/`.
-No automated test covers this component; the test build only compiles it.
+Only `TimestampSpinBox` has automated tests (`test/view/timestampspinbox.cpp`);
+the test build only compiles the other widgets.
 
 Nearby: the decoder widgets `DecoderGroupBox` and `DecoderMenu` in the same
 directory belong to `pulseview-decoder-views`; the toolbar and popups that
@@ -94,5 +95,7 @@ boxes. All run on the GUI thread.
   `sweeptimingwidget.hpp` - sample rate/count control.
 - `05_Software/pulseview/pv/widgets/timestampspinbox.cpp`,
   `timestampspinbox.hpp` - time editor.
+- `05_Software/pulseview/test/view/timestampspinbox.cpp` -
+  `TimestampSpinBoxTest`: how typed text becomes a time.
 - `05_Software/pulseview/pv/widgets/flowlayout.cpp`, `flowlayout.hpp` -
   wrapping layout.

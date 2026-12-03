@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -67,11 +68,35 @@ BOOST_AUTO_TEST_CASE(interleaved_samples_are_taken_at_stride)
 	BOOST_CHECK_EQUAL(t.segment->get_sample(1), 2);
 }
 
-BOOST_AUTO_TEST_CASE(range_starts_at_zero_for_positive_signals)
+BOOST_AUTO_TEST_CASE(range_is_that_of_the_samples)
 {
+	// PV-019: the range started at 0, so a signal that stays on one side of
+	// 0 had 0 in its range.
 	Trace t;
 	t.append(vector<float>(32, 2.5f));
-	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(0, 2.5f)));
+	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(2.5f, 2.5f)));
+	BOOST_REQUIRE_EQUAL(t.changes.size(), 1U);
+	BOOST_CHECK((t.changes[0] == pair<float, float>(2.5f, 2.5f)));
+
+	Trace n;
+	n.append(vector<float>(32, -1.5f));
+	BOOST_CHECK((n.segment->get_min_max() == pair<float, float>(-1.5f, -1.5f)));
+
+	Trace s;
+	s.append({3.0f, 4.0f});
+	BOOST_CHECK((s.segment->get_min_max() == pair<float, float>(3, 4)));
+
+	// A meter's overload reading is infinite.
+	Trace o;
+	const float inf = std::numeric_limits<float>::infinity();
+	o.append(vector<float>(32, inf));
+	BOOST_CHECK((o.segment->get_min_max() == pair<float, float>(inf, inf)));
+}
+
+BOOST_AUTO_TEST_CASE(empty_segment_reports_zero_range)
+{
+	Trace t;
+	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(0, 0)));
 }
 
 BOOST_AUTO_TEST_CASE(short_segment_updates_range_without_notifying)
@@ -104,11 +129,11 @@ BOOST_AUTO_TEST_CASE(incomplete_trailing_block_is_left_out_of_range)
 	vector<float> samples(20, 1.0f);
 	samples[18] = 100.0f;
 	t.append(samples);
-	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(0, 1)));
+	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(1, 1)));
 
 	t.append(vector<float>(12, 1.0f));
-	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(0, 100)));
-	BOOST_CHECK((t.changes.back() == pair<float, float>(0, 100)));
+	BOOST_CHECK((t.segment->get_min_max() == pair<float, float>(1, 100)));
+	BOOST_CHECK((t.changes.back() == pair<float, float>(1, 100)));
 }
 
 BOOST_AUTO_TEST_CASE(envelope_scale_follows_minimum_length)

@@ -106,6 +106,7 @@ set(pulseview_TEST_SOURCES
 	data/signalbase.cpp
 	view/ruler.cpp
 	view/ruler_format.cpp
+	view/timestampspinbox.cpp
 	cmdline.cpp
 	demo_session.cpp
 	devices.cpp

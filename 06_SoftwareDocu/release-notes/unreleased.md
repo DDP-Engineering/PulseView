@@ -58,6 +58,8 @@
 - The EDID decoder no longer freezes on a 31-byte CEA data block.
 - The parallel decoder handles buses wider than 8 bits.
 - Starting PulseView with the log-to-stdout option no longer crashes it.
+- Captures of several frames save every frame and show each frame's trigger at the right time.
+- Signal-average conversion uses the signal's real range; a typed 1 ms or 1e-3 means 1 ms, not 1 s.
 - Saved analog channels keep what they measure, such as current, instead of always showing volts.
 - Saving to a file that cannot be written now shows an error instead of reporting success.
 - Decoder logic outputs with more than eight channels show every channel correctly.

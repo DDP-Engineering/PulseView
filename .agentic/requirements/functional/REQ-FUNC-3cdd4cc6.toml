@@ -7,10 +7,10 @@ title = "Build analog min/max envelopes and track the value range"
 status = "active"
 
 requirement = """
-When samples are appended to an analog segment, it shall extend min/max envelopes at levels of 16, 256, ... samples per entry (up to 10 levels), update the segment's minimum and maximum (both starting at 0), and notify the analog data container when either changes; an envelope section request shall return the finest level coarser than half the minimum length for the requested range.
+When samples are appended to an analog segment, it shall extend min/max envelopes at levels of 16, 256, ... samples per entry (up to 10 levels), update the segment's minimum and maximum from the appended samples alone (a segment without samples reports 0 for both), and notify the analog data container when either changes; an envelope section request shall return the finest level coarser than half the minimum length for the requested range.
 """
 
-verification = "Append 4096 samples of a known sine to an AnalogSegment, check get_min_max and an envelope section at min_length 32 against a brute-force min/max per 16 samples (the disabled AnalogSegmentTest describes the basic case)."
+verification = "Append 32 samples of 2.5 and read the range (2.5, 2.5); append 32 samples of -1.5 to another segment and read (-1.5, -1.5); 32 samples of +infinity read (inf, inf); a segment without samples reads (0, 0). Append 8192 samples of a known ramp and check envelope sections at minimum lengths of 20, 300 and 5000 against a brute-force min/max per 16, 256 and 4096 samples."
 
 affected_paths = [
     "05_Software/pulseview/pv/data/analogsegment.cpp",
@@ -20,7 +20,8 @@ affected_paths = [
 ]
 
 linked_tests = [
-    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/range_starts_at_zero_for_positive_signals",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/range_is_that_of_the_samples",
+    "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/empty_segment_reports_zero_range",
     "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/short_segment_updates_range_without_notifying",
     "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/range_change_is_notified_once_a_block_is_complete",
     "05_Software/pulseview/test/data/analogsegment_envelope.cpp::AnalogSegmentEnvelopeTest/incomplete_trailing_block_is_left_out_of_range",
@@ -32,7 +33,7 @@ linked_tests = [
 spec = ""
 
 priority = "normal"
-rationale = ""
+rationale = "A range that always included 0 moved the Signal average threshold of a signal that stays on one side of 0."
 
 created = 2026-12-02
-updated = 2026-12-02
+updated = 2026-12-03
